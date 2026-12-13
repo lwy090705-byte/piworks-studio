@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import Studio from "@/components/studio";
-import { pickLang } from "@/lib/i18n";
+import { getDict, pickLang } from "@/lib/i18n";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: Props) {
   const piMode =
     modeParam === "pi" ? true : modeParam === "web" ? false : /pibrowser|pi\sbrowser/i.test(ua);
 
-  const lang = langParam || pickLang(h.get("accept-language"));
+  const lang = getDict(langParam || pickLang(h.get("accept-language"))).code;
   const piConfigured = Boolean(process.env.PI_API_KEY?.trim());
 
   return <Studio initialLang={lang} initialPiMode={piMode} piConfigured={piConfigured} />;

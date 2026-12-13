@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { saveInquiry } from "@/lib/store";
+import { listInquiries, saveInquiry } from "@/lib/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,18 +85,6 @@ export async function GET(request: Request) {
   if (!token || request.headers.get("x-admin-token") !== token) {
     return NextResponse.json({ ok: false, code: "forbidden" }, { status: 403 });
   }
-  try {
-    const fs = await import("fs/promises");
-    const path = await import("path");
-    const file = process.env.INQUIRY_FILE || path.join("/tmp", "piworks-inquiries.jsonl");
-    const raw = await fs.readFile(file, "utf8");
-    const rows = raw
-      .split("\n")
-      .filter(Boolean)
-      .slice(-100)
-      .map((line) => JSON.parse(line) as Record<string, unknown>);
-    return NextResponse.json({ ok: true, count: rows.length, rows });
-  } catch {
-    return NextResponse.json({ ok: true, count: 0, rows: [] });
-  }
+  const rows = await listInquiries(30);
+  return NextResponse.json({ ok: true, count: rows.length, rows });
 }
