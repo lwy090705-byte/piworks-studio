@@ -3,6 +3,23 @@ export type Dict = {
   label: string;
   meta: { title: string; desc: string };
   nav: { sub: string; live: string; piLogin: string; piLinked: string; viewPi: string; viewWeb: string };
+  tab: { label: string; home: string; quote: string; inquiry: string; info: string };
+  quote: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    platformLabel: string;
+    platformHint: string;
+    platforms: [string, string, string];
+    featureLabel: string;
+    featureHint: string;
+    features: [string, string, string, string];
+    totalLabel: string;
+    totalNote: string;
+    baseLabel: string;
+    cta: string;
+    prefill: { title: string; platform: string; features: string; total: string; none: string };
+  };
   hero: {
     eyebrow: string;
     l1: string;

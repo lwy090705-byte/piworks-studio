@@ -13,6 +13,16 @@ export const KRW: Record<PkgKey | "revision", number> = {
 
 export const FALLBACK_PI_KRW = 75.2;
 
+/**
+ * 1-minute quote calculator (KRW).
+ * base = the smallest package, platforms are add-ons, features are optional toggles.
+ */
+export const QUOTE = {
+  base: 30000,
+  platforms: [0, 49000, 69000] as number[],
+  features: [30000, 25000, 15000, 20000] as number[],
+};
+
 export const PKG_KEYS: PkgKey[] = ["starter", "build", "full"];
 
 export function toPi(krw: number, piKrw: number): number {
@@ -34,4 +44,10 @@ export function krwPrice(amount: number, code: string, open: boolean): string {
 export function piPrice(amount: number, piKrw: number, open: boolean): string {
   const value = `${fmtInt(toPi(amount, piKrw))} π`;
   return open ? `${value}~` : value;
+}
+
+/** Add-on amount in the active mode: "+49,000원" (web) / "+652 π" (Pi mode) */
+export function addonPrice(amount: number, code: string, piMode: boolean, piKrw: number): string {
+  if (amount <= 0) return piMode ? "+0 π" : `+${krwPrice(0, code, false)}`;
+  return piMode ? `+${fmtInt(toPi(amount, piKrw))} π` : `+${krwPrice(amount, code, false)}`;
 }

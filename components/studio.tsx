@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import QuoteCalculator from "@/components/quote";
+import TabBar from "@/components/tab-bar";
 import { getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
 import {
@@ -199,6 +201,7 @@ export default function Studio({
   const [piUser, setPiUser] = useState<string | null>(null);
   const [payMsg, setPayMsg] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
+  const [quoteFlash, setQuoteFlash] = useState(false);
 
   const dict = getDict(lang);
   const piKrw = price?.piKrw ?? FALLBACK_PI_KRW;
@@ -405,6 +408,19 @@ export default function Studio({
     }
   }
 
+  /** Carry the calculator's quote into the inquiry form and jump to it. */
+  function applyQuote(text: string) {
+    setErr(null);
+    setDone(null);
+    setMessage(text);
+    setQuoteFlash(true);
+    document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      (document.getElementById("f-msg") as HTMLTextAreaElement | null)?.focus({ preventScroll: true });
+    }, 520);
+    window.setTimeout(() => setQuoteFlash(false), 1800);
+  }
+
   const policyItems = piMode ? dict.policy.items.slice(0, 3) : dict.policy.items;
   const faqItems = piMode ? dict.faq.items.filter((_, i) => i !== 2) : dict.faq.items;
 
@@ -490,14 +506,12 @@ export default function Studio({
 
             <div className="rate">
               <span className="rate-dot" aria-hidden="true" />
-              {price ? (
-                piMode ? (
-                  <>1 π ≈ ${price.piUsd ? price.piUsd.toFixed(4) : (piKrw / 1325).toFixed(4)}</>
-                ) : (
-                  <>1 π ≈ ₩{Math.round(piKrw)} · {dict.pi.rateLive}</>
-                )
+              {piMode || !price ? (
+                <>{price ? dict.pi.rateLive : dict.pi.rateFallback}</>
               ) : (
-                dict.pi.rateFallback
+                <>
+                  1 π ≈ ₩{Math.round(piKrw)} · {dict.pi.rateLive}
+                </>
               )}
             </div>
 
@@ -563,6 +577,21 @@ export default function Studio({
               </a>
             ))}
           </div>
+        </section>
+
+        <section className="sec wrap" id="quote">
+          <div className="sec-head">
+            <div>
+              <div className="sec-eyebrow">{dict.quote.eyebrow}</div>
+              <h2>{dict.quote.title}</h2>
+            </div>
+            <span className="sec-note">
+              <Icon name="spark" size={11} />
+              {piMode ? dict.pi.rateLive : price ? `1 π ≈ ₩${Math.round(piKrw)} · ${dict.pi.rateLive}` : dict.pi.rateFallback}
+            </span>
+          </div>
+          <p className="sec-lead">{dict.quote.sub}</p>
+          <QuoteCalculator dict={dict} piMode={piMode} piKrw={piKrw} onSend={applyQuote} />
         </section>
 
         <section className="sec wrap" id="packages">
@@ -781,6 +810,7 @@ export default function Studio({
                   <textarea
                     id="f-msg"
                     name="message"
+                    className={quoteFlash ? "flash" : undefined}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={dict.form.messagePh}
@@ -878,6 +908,11 @@ export default function Studio({
           {piMode ? dict.nav.viewWeb : dict.nav.viewPi}
         </a>
       </footer>
+
+      <TabBar
+        label={dict.tab.label}
+        labels={[dict.tab.home, dict.tab.quote, dict.tab.inquiry, dict.tab.info]}
+      />
     </>
   );
 }
