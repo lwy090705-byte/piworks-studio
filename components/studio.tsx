@@ -909,6 +909,8 @@ export default function Studio({
         </a>
       </footer>
 
+      <div className="tabbar-gap" aria-hidden="true" />
+
       <TabBar
         label={dict.tab.label}
         labels={[dict.tab.home, dict.tab.quote, dict.tab.inquiry, dict.tab.info]}

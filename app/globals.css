@@ -1951,8 +1951,9 @@ footer {
 }
 
 /* ---------- fixed bottom tab bar ---------- */
-body {
-  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+/* keeps the end of the page clear of the fixed bar (home page only) */
+.tabbar-gap {
+  height: calc(82px + env(safe-area-inset-bottom));
 }
 
 #top,
@@ -2037,8 +2038,8 @@ body {
 }
 
 @media (min-width: 900px) {
-  body {
-    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  .tabbar-gap {
+    height: calc(112px + env(safe-area-inset-bottom));
   }
   .tabbar {
     left: 50%;
