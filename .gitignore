@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+*.log
+inquiries.jsonl
+tsconfig.tsbuildinfo
+next-env.d.ts
