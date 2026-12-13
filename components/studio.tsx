@@ -7,9 +7,8 @@ import {
   FALLBACK_PI_KRW,
   KRW,
   PKG_KEYS,
-  fmtInt,
-  krwRange,
-  piRange,
+  krwPrice,
+  piPrice,
   toPi,
   type PkgKey,
 } from "@/lib/prices";
@@ -148,23 +147,25 @@ function Icon({ name, size = 14 }: { name: string; size?: number }) {
 }
 
 function Price({
-  range,
+  amount,
+  open = true,
   dict,
   piMode,
   piKrw,
 }: {
-  range: [number, number];
+  amount: number;
+  open?: boolean;
   dict: Dict;
   piMode: boolean;
   piKrw: number;
 }) {
   if (piMode) {
-    return <div className="price-pi">{piRange(range, piKrw)}</div>;
+    return <div className="price-pi">{piPrice(amount, piKrw, open)}</div>;
   }
   return (
     <div className="price-row">
-      <span className="price-main">{krwRange(range, dict.code)}</span>
-      <span className="price-ref">≈ {piRange(range, piKrw)}</span>
+      <span className="price-main">{krwPrice(amount, dict.code, open)}</span>
+      <span className="price-ref">≈ {piPrice(amount, piKrw, open)}</span>
     </div>
   );
 }
@@ -174,10 +175,12 @@ type Done = { ticket: string; queue: number; call: boolean };
 export default function Studio({
   initialLang,
   initialPiMode,
+  initialModeParam,
   piConfigured,
 }: {
   initialLang: string;
   initialPiMode: boolean;
+  initialModeParam: string;
   piConfigured: boolean;
 }) {
   const [lang, setLang] = useState(initialLang);
@@ -293,7 +296,7 @@ export default function Studio({
       setPayMsg(dict.pi.needLogin);
       return;
     }
-    const amount = toPi(KRW.revision[0], piKrw);
+    const amount = toPi(KRW.revision, piKrw);
     setPaying(true);
     setPayMsg(null);
     try {
@@ -586,7 +589,7 @@ export default function Studio({
                   )}
                 </div>
                 {key === "build" && <span className="pkg-dur pkg-dur-inline">{dict.pkg.durations[i]}</span>}
-                <Price range={KRW[key]} dict={dict} piMode={piMode} piKrw={piKrw} />
+                <Price amount={KRW[key]} dict={dict} piMode={piMode} piKrw={piKrw} />
                 <ul className="pkg-list">
                   {dict.pkg.descs[i].map((d) => (
                     <li key={d}>
@@ -613,11 +616,11 @@ export default function Studio({
             </div>
             <div className="addon-price">
               {piMode ? (
-                <span className="price-pi">{piRange(KRW.revision, piKrw)}</span>
+                <span className="price-pi">{piPrice(KRW.revision, piKrw, false)}</span>
               ) : (
                 <>
-                  <span className="price-main addon-main">{krwRange(KRW.revision, dict.code)}</span>
-                  <span className="price-ref">≈ {piRange(KRW.revision, piKrw)}</span>
+                  <span className="price-main addon-main">{krwPrice(KRW.revision, dict.code, false)}</span>
+                  <span className="price-ref">≈ {piPrice(KRW.revision, piKrw, false)}</span>
                 </>
               )}
             </div>
@@ -861,6 +864,15 @@ export default function Studio({
         <div className="foot-tag">{dict.footer.tagline}</div>
         <div className="foot-co">{dict.footer.company}</div>
         <div className="foot-dis">{dict.footer.disclaimer}</div>
+        <div className="foot-links">
+          <a href={`/terms?lang=${dict.code}${initialModeParam ? `&mode=${initialModeParam}` : ""}`}>
+            {dict.footer.terms}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href={`/privacy?lang=${dict.code}${initialModeParam ? `&mode=${initialModeParam}` : ""}`}>
+            {dict.footer.privacy}
+          </a>
+        </div>
         <div className="foot-co">{dict.footer.copy}</div>
         <a className="foot-mode" href={piMode ? "?mode=web" : "?mode=pi"}>
           {piMode ? dict.nav.viewWeb : dict.nav.viewPi}

@@ -63,7 +63,7 @@ const zh: Dict = {
         "Google 广告位一并设置好",
       ],
     ],
-    durations: ["1~3 天", "1~2 周", "2~4 周"],
+    durations: ["当天~1天", "2~4天", "3~5天（不含商店审核）"],
     cta: "预约这个套餐",
     addonTitle: "额外修改 1 次",
     addonDesc: "两次基础修改用完后，增加功能或调整界面按次收费。",
@@ -122,7 +122,7 @@ const zh: Dict = {
     items: [
       {
         q: "做一个应用要多久？",
-        a: "入门 1~3 天、制作 1~2 周、全套 2~4 周。内容复杂可能更久，开始前会先和您确认时间。",
+        a: "入门当天~1天、制作2~4天、全套3~5天。不含商店审核时间；内容复杂可能稍久，开始前会先告知日程。",
       },
       {
         q: "可以修改几次？",
@@ -144,6 +144,8 @@ const zh: Dict = {
     company: "The More Co., Ltd.（주식회사 더모아）",
     disclaimer: "本工作室独立运营，并非 Pi Network 官方合作伙伴。",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "服务条款",
+    privacy: "隐私政策",
   },
   pi: {
     modeBadge: "Pi 模式",

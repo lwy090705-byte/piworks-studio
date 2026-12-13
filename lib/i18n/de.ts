@@ -63,7 +63,7 @@ const de: Dict = {
         "Google-Werbeflächen gleich mit eingerichtet",
       ],
     ],
-    durations: ["1–3 Tage", "1–2 Wochen", "2–4 Wochen"],
+    durations: ["Am selben Tag – 1 Tag", "2–4 Tage", "3–5 Tage (ohne Store-Prüfung)"],
     cta: "Dieses Paket anfragen",
     addonTitle: "Eine Änderung extra",
     addonDesc: "Nach den zwei enthaltenen Änderungen werden neue Funktionen oder Seiten einzeln berechnet.",
@@ -122,7 +122,7 @@ const de: Dict = {
     items: [
       {
         q: "Wie lange dauert eine App?",
-        a: "Einstieg 1–3 Tage, Erstellung 1–2 Wochen, Komplettpaket 2–4 Wochen. Komplexe Arbeiten dauern länger; den Zeitplan bestätigen wir vor dem Start.",
+        a: "Einstieg am selben Tag bis 1 Tag, Erstellung 2–4 Tage, Komplettpaket 3–5 Tage. Die Store-Prüfung ist nicht enthalten; komplexe Arbeit kann etwas länger dauern, den Zeitplan bestätigen wir vor dem Start.",
       },
       {
         q: "Wie viele Änderungen sind drin?",
@@ -144,6 +144,8 @@ const de: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "Ein unabhängiges Studio, kein offizieller Pi-Network-Partner.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "AGB",
+    privacy: "Datenschutzerklärung",
   },
   pi: {
     modeBadge: "Pi-Modus",

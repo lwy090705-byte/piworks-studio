@@ -19,5 +19,12 @@ export default async function Page({ searchParams }: Props) {
   const lang = getDict(langParam || pickLang(h.get("accept-language"))).code;
   const piConfigured = Boolean(process.env.PI_API_KEY?.trim());
 
-  return <Studio initialLang={lang} initialPiMode={piMode} piConfigured={piConfigured} />;
+  return (
+    <Studio
+      initialLang={lang}
+      initialPiMode={piMode}
+      initialModeParam={modeParam === "pi" || modeParam === "web" ? modeParam : ""}
+      piConfigured={piConfigured}
+    />
+  );
 }

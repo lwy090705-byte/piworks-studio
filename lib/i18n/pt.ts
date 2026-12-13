@@ -63,7 +63,7 @@ const pt: Dict = {
         "Espaços de anúncios do Google já configurados",
       ],
     ],
-    durations: ["1–3 dias", "1–2 semanas", "2–4 semanas"],
+    durations: ["No mesmo dia – 1 dia", "2–4 dias", "3–5 dias (sem análise da loja)"],
     cta: "Falar deste pacote",
     addonTitle: "Um ajuste extra",
     addonDesc: "Depois dos dois ajustes incluídos, funções ou telas novas são pagas por unidade.",
@@ -122,7 +122,7 @@ const pt: Dict = {
     items: [
       {
         q: "Quanto tempo leva um app?",
-        a: "Inicial 1–3 dias, Criação 1–2 semanas, Pacote completo 2–4 semanas. Projetos complexos levam mais; confirmamos o prazo antes de começar.",
+        a: "Inicial no mesmo dia ou 1 dia, Criação 2–4 dias, Pacote completo 3–5 dias. Não inclui o tempo de análise da loja; projetos complexos levam um pouco mais e confirmamos o prazo antes de começar.",
       },
       {
         q: "Quantos ajustes tenho?",
@@ -144,6 +144,8 @@ const pt: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "Estúdio independente, não é parceiro oficial da Pi Network.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "Termos de serviço",
+    privacy: "Política de privacidade",
   },
   pi: {
     modeBadge: "Modo Pi",

@@ -63,7 +63,7 @@ const vi: Dict = {
         "Cài sẵn cả vị trí quảng cáo Google",
       ],
     ],
-    durations: ["1–3 ngày", "1–2 tuần", "2–4 tuần"],
+    durations: ["Trong ngày – 1 ngày", "2–4 ngày", "3–5 ngày (không gồm duyệt cửa hàng)"],
     cta: "Hỏi về gói này",
     addonTitle: "Thêm 1 lần sửa",
     addonDesc: "Sau 2 lần sửa cơ bản, việc thêm tính năng hoặc đổi màn hình sẽ tính phí từng lần.",
@@ -122,7 +122,7 @@ const vi: Dict = {
     items: [
       {
         q: "Làm một ứng dụng mất bao lâu?",
-        a: "Khởi đầu 1–3 ngày, Sáng tạo 1–2 tuần, Gói trọn bộ 2–4 tuần. Việc phức tạp có thể lâu hơn; chúng tôi xác nhận lịch trước khi bắt đầu.",
+        a: "Khởi đầu trong ngày đến 1 ngày, Sáng tạo 2–4 ngày, Gói trọn bộ 3–5 ngày. Không gồm thời gian duyệt cửa hàng; việc phức tạp có thể lâu hơn một chút và chúng tôi xác nhận lịch trước khi bắt đầu.",
       },
       {
         q: "Được sửa mấy lần?",
@@ -144,6 +144,8 @@ const vi: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "Studio độc lập, không phải đối tác chính thức của Pi Network.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "Điều khoản dịch vụ",
+    privacy: "Chính sách quyền riêng tư",
   },
   pi: {
     modeBadge: "Chế độ Pi",

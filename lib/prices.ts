@@ -1,10 +1,14 @@
 export type PkgKey = "starter" | "build" | "full";
 
-export const KRW: Record<PkgKey | "revision", [number, number]> = {
-  starter: [50000, 90000],
-  build: [190000, 390000],
-  full: [490000, 690000],
-  revision: [20000, 20000],
+/**
+ * Base KRW prices. Packages are "from" prices (shown with ~);
+ * an extra revision has a fixed price.
+ */
+export const KRW: Record<PkgKey | "revision", number> = {
+  starter: 30000,
+  build: 99000,
+  full: 250000,
+  revision: 10000,
 };
 
 export const FALLBACK_PI_KRW = 75.2;
@@ -20,18 +24,14 @@ export function fmtInt(n: number): string {
   return new Intl.NumberFormat("en-US").format(n);
 }
 
-/** KRW range for regular web: "50,000~90,000원" (ko) / "₩50,000–90,000" */
-export function krwRange(range: [number, number], code: string): string {
-  const [a, b] = range;
-  if (code === "ko") {
-    return a === b ? `${fmtInt(a)}원` : `${fmtInt(a)}~${fmtInt(b)}원`;
-  }
-  return a === b ? `₩${fmtInt(a)}` : `₩${fmtInt(a)}–${fmtInt(b)}`;
+/** Base KRW price: "30,000원~" (ko) / "₩30,000~" */
+export function krwPrice(amount: number, code: string, open: boolean): string {
+  const base = code === "ko" ? `${fmtInt(amount)}원` : `₩${fmtInt(amount)}`;
+  return open ? `${base}~` : base;
 }
 
-/** π range: "667~1,200 π" */
-export function piRange(range: [number, number], piKrw: number): string {
-  const a = toPi(range[0], piKrw);
-  const b = toPi(range[1], piKrw);
-  return a === b ? `${fmtInt(a)} π` : `${fmtInt(a)}~${fmtInt(b)} π`;
+/** π price converted from the KRW base at the live rate: "367 π~" / "122 π" */
+export function piPrice(amount: number, piKrw: number, open: boolean): string {
+  const value = `${fmtInt(toPi(amount, piKrw))} π`;
+  return open ? `${value}~` : value;
 }

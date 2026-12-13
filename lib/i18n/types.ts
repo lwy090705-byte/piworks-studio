@@ -67,7 +67,14 @@ export type Dict = {
   };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   trust: string[];
-  footer: { tagline: string; company: string; disclaimer: string; copy: string };
+  footer: {
+    tagline: string;
+    company: string;
+    disclaimer: string;
+    copy: string;
+    terms: string;
+    privacy: string;
+  };
   pi: {
     modeBadge: string;
     onlyNote: string;

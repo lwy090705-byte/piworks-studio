@@ -63,7 +63,7 @@ const id: Dict = {
         "Slot iklan Google ikut disiapkan",
       ],
     ],
-    durations: ["1–3 hari", "1–2 minggu", "2–4 minggu"],
+    durations: ["Hari yang sama–1 hari", "2–4 hari", "3–5 hari (di luar peninjauan toko)"],
     cta: "Tanya paket ini",
     addonTitle: "Satu revisi tambahan",
     addonDesc: "Setelah dua revisi dasar, tambahan fitur atau perubahan layar dibayar per item.",
@@ -122,7 +122,7 @@ const id: Dict = {
     items: [
       {
         q: "Berapa lama membuat aplikasi?",
-        a: "Pemula 1–3 hari, Pembuatan 1–2 minggu, Paket lengkap 2–4 minggu. Bila rumit bisa lebih lama; jadwal kami pastikan sebelum mulai.",
+        a: "Pemula pada hari yang sama sampai 1 hari, Pembuatan 2–4 hari, Paket lengkap 3–5 hari. Waktu peninjauan toko tidak termasuk; pekerjaan rumit bisa sedikit lebih lama dan jadwal kami pastikan sebelum mulai.",
       },
       {
         q: "Berapa kali bisa revisi?",
@@ -144,6 +144,8 @@ const id: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "Studio independen, bukan mitra resmi Pi Network.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "Ketentuan Layanan",
+    privacy: "Kebijakan Privasi",
   },
   pi: {
     modeBadge: "Mode Pi",

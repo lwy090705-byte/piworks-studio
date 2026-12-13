@@ -63,7 +63,7 @@ const fr: Dict = {
         "Emplacements publicitaires Google configurés",
       ],
     ],
-    durations: ["1–3 jours", "1–2 semaines", "2–4 semaines"],
+    durations: ["Jour même – 1 jour", "2–4 jours", "3–5 jours (hors examen du store)"],
     cta: "Demander cette formule",
     addonTitle: "Une retouche en plus",
     addonDesc: "Après les deux retouches incluses, les ajouts de fonctions ou de pages sont facturés à l'unité.",
@@ -122,7 +122,7 @@ const fr: Dict = {
     items: [
       {
         q: "Combien de temps pour une app ?",
-        a: "Découverte 1–3 jours, Création 1–2 semaines, Formule complète 2–4 semaines. Un projet complexe peut prendre plus ; nous confirmons le planning avant de commencer.",
+        a: "Découverte le jour même ou 1 jour, Création 2–4 jours, Formule complète 3–5 jours. Le délai d'examen du store n'est pas inclus ; un projet complexe peut prendre un peu plus et nous confirmons le planning avant de commencer.",
       },
       {
         q: "Combien de retouches ?",
@@ -144,6 +144,8 @@ const fr: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "Studio indépendant, non partenaire officiel de Pi Network.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "Conditions d'utilisation",
+    privacy: "Politique de confidentialité",
   },
   pi: {
     modeBadge: "Mode Pi",

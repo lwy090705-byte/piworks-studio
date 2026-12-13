@@ -63,7 +63,7 @@ const en: Dict = {
         "Google ad spots set up for you",
       ],
     ],
-    durations: ["1–3 days", "1–2 weeks", "2–4 weeks"],
+    durations: ["Same day–1 day", "2–4 days", "3–5 days (store review excluded)"],
     cta: "Ask about this package",
     addonTitle: "One extra revision",
     addonDesc: "After the two included revisions, extra features or screen changes are paid per item.",
@@ -122,7 +122,7 @@ const en: Dict = {
     items: [
       {
         q: "How long does an app take?",
-        a: "Starter 1–3 days, Build 1–2 weeks, Full package 2–4 weeks. Complex work can take longer; we confirm the schedule before starting.",
+        a: "Starter same day–1 day, Build 2–4 days, Full package 3–5 days. These exclude store review time; complex work can take a little longer, and we confirm the schedule before starting.",
       },
       {
         q: "How many revisions do I get?",
@@ -144,6 +144,8 @@ const en: Dict = {
     company: "The More Co., Ltd. (주식회사 더모아)",
     disclaimer: "An independent studio, not an official Pi Network partner.",
     copy: "© 2026 The More Co., Ltd.",
+    terms: "Terms of Service",
+    privacy: "Privacy Policy",
   },
   pi: {
     modeBadge: "Pi mode",
