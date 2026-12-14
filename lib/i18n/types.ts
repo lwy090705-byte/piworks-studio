@@ -106,4 +106,26 @@ export type Dict = {
     payFail: string;
     addonHint: string;
   };
+  /**
+   * Everything that reads differently in web mode (default site / Play Store build).
+   * Web mode carries no Pi reference at all, so every string that mentions Pi, π or the
+   * Pi rate lives in the base dict (Pi mode) and has a Pi-free twin here.
+   */
+  web: WebCopy;
 };
+
+export type WebCopy = {
+  meta: { title: string; desc: string };
+  nav: { sub: string };
+  hero: { eyebrow: string; l2: string; sub: string; note: string };
+  quote: { platforms: [string, string, string]; features: [string, string, string, string]; note: string };
+  pf: { badge: string; items: { name: string; desc: string }[] };
+  pkg: { descs: [string[], string[], string[]] };
+  policy: { items: string[] };
+  process: { steps: { t: string; d: string }[] };
+  faq: { items: { q: string; a: string }[] };
+  footer: { tagline: string; disclaimer: string };
+};
+
+/** A language pack: the Pi-mode dictionary completed with its web-mode overlay. */
+export type LocalizedDict = Dict;

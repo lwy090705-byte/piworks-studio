@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import QuoteCalculator from "@/components/quote";
 import TabBar from "@/components/tab-bar";
-import { getDict, LANGS } from "@/lib/i18n";
+import { brandOf } from "@/lib/brand";
+import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
 import {
   FALLBACK_PI_KRW,
@@ -164,10 +165,10 @@ function Price({
   if (piMode) {
     return <div className="price-pi">{piPrice(amount, piKrw, open)}</div>;
   }
+  // Web mode: fiat only — no π reference at all.
   return (
     <div className="price-row">
       <span className="price-main">{krwPrice(amount, dict.code, open)}</span>
-      <span className="price-ref">≈ {piPrice(amount, piKrw, open)}</span>
     </div>
   );
 }
@@ -203,7 +204,9 @@ export default function Studio({
   const [paying, setPaying] = useState(false);
   const [quoteFlash, setQuoteFlash] = useState(false);
 
-  const dict = getDict(lang);
+  const base = getDict(lang);
+  const dict = useMemo(() => forMode(base, piMode), [base, piMode]);
+  const brand = brandOf(piMode);
   const piKrw = price?.piKrw ?? FALLBACK_PI_KRW;
 
   useEffect(() => {
@@ -428,12 +431,12 @@ export default function Studio({
     <>
       <header className="top">
         <div className="wrap top-in">
-          <a className="brand" href="#top" aria-label="PIWORKS STUDIO">
+          <a className="brand" href="#top" aria-label={brand.name}>
             <span className="mark" aria-hidden="true">
-              π
+              {brand.mark}
             </span>
             <span className="brand-txt">
-              <span className="brand-en">PIWORKS STUDIO</span>
+              <span className="brand-en">{brand.name}</span>
               <span className="brand-sub">{dict.nav.sub}</span>
             </span>
           </a>
@@ -477,7 +480,7 @@ export default function Studio({
           <div className="ring r2" aria-hidden="true" />
           <div className="ring r3" aria-hidden="true" />
           <span className="pi-ghost" aria-hidden="true">
-            π
+            {brand.mark}
           </span>
 
           <div className="wrap hero-in">
@@ -506,13 +509,7 @@ export default function Studio({
 
             <div className="rate">
               <span className="rate-dot" aria-hidden="true" />
-              {piMode || !price ? (
-                <>{price ? dict.pi.rateLive : dict.pi.rateFallback}</>
-              ) : (
-                <>
-                  1 π ≈ ₩{Math.round(piKrw)} · {dict.pi.rateLive}
-                </>
-              )}
+              {piMode ? <>{price ? dict.pi.rateLive : dict.pi.rateFallback}</> : <>{base.web.hero.note}</>}
             </div>
 
             <div className="band">
@@ -587,7 +584,11 @@ export default function Studio({
             </div>
             <span className="sec-note">
               <Icon name="spark" size={11} />
-              {piMode ? dict.pi.rateLive : price ? `1 π ≈ ₩${Math.round(piKrw)} · ${dict.pi.rateLive}` : dict.pi.rateFallback}
+              {piMode
+                ? price
+                  ? dict.pi.rateLive
+                  : dict.pi.rateFallback
+                : base.web.quote.note}
             </span>
           </div>
           <p className="sec-lead">{dict.quote.sub}</p>
@@ -647,10 +648,7 @@ export default function Studio({
               {piMode ? (
                 <span className="price-pi">{piPrice(KRW.revision, piKrw, false)}</span>
               ) : (
-                <>
-                  <span className="price-main addon-main">{krwPrice(KRW.revision, dict.code, false)}</span>
-                  <span className="price-ref">≈ {piPrice(KRW.revision, piKrw, false)}</span>
-                </>
+                <span className="price-main addon-main">{krwPrice(KRW.revision, dict.code, false)}</span>
               )}
             </div>
             {piMode && (
@@ -887,9 +885,9 @@ export default function Studio({
       <footer className="wrap">
         <a className="foot-brand" href="#top">
           <span className="mark" aria-hidden="true">
-            π
+            {brand.mark}
           </span>
-          PIWORKS STUDIO
+          {brand.name}
         </a>
         <div className="foot-tag">{dict.footer.tagline}</div>
         <div className="foot-co">{dict.footer.company}</div>
@@ -904,9 +902,11 @@ export default function Studio({
           </a>
         </div>
         <div className="foot-co">{dict.footer.copy}</div>
-        <a className="foot-mode" href={piMode ? "?mode=web" : "?mode=pi"}>
-          {piMode ? dict.nav.viewWeb : dict.nav.viewPi}
-        </a>
+        {piMode && (
+          <a className="foot-mode" href="?mode=web">
+            {dict.nav.viewWeb}
+          </a>
+        )}
       </footer>
 
       <div className="tabbar-gap" aria-hidden="true" />

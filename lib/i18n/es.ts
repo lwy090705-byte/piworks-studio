@@ -4,7 +4,7 @@ const es: Dict = {
   code: "es",
   label: "Español",
   meta: {
-    title: "PIWORKS STUDIO — Ayuda para crear apps de Pi y de Play Store",
+    title: "{brand} — Ayuda para crear apps de Pi y de Play Store",
     desc: "Desde añadir inicio de sesión y pagos con Pi hasta registrar la app en Pi y publicarla en Google Play. Tú pones la idea y la creamos contigo. 12 idiomas · Atención en línea 24 h.",
   },
   nav: {
@@ -189,6 +189,83 @@ const es: Dict = {
     paySuccess: "Pago completado. Te avisaremos por orden de llegada.",
     payFail: "El pago no se completó. Inténtalo de nuevo en un momento.",
     addonHint: "Úsalo cuando tengas un proyecto en curso.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Webs, apps web y apps de Play Store",
+      desc: "Desde una web de una página o landing hasta una app web a medida y la publicación en Google Play. Tú pones la idea y la creamos contigo. 12 idiomas · Atención en línea 24 h.",
+    },
+    nav: { sub: "Webs, apps web y apps de Play Store" },
+    hero: {
+      eyebrow: "4 apps propias en marcha · Sin saber programar",
+      l2: "y llegamos a la web o app terminada",
+      sub: "Desde una web de una página hasta una app web con reservas y consultas, y la publicación en Google Play: planificación, diseño, idiomas y pagos en un solo sitio.",
+      note: "Presupuesto gratis · atención 24 h",
+    },
+    quote: {
+      platforms: ["Web · landing", "App de Play Store", "Web + app"],
+      features: ["Reservas y consultas", "12 idiomas", "Espacios de anuncios", "Panel de administración"],
+      note: "Pulsa y calcula",
+    },
+    pf: {
+      badge: "App Studio nº 8",
+      items: [
+        { name: "Destino y Tarot", desc: "Horóscopo, tarot y sueños en 12 idiomas" },
+        { name: "¡Hamjjippang!", desc: "Arcade de juegos mentales de 1 minuto y minijuegos" },
+        { name: "Global Robot Hub", desc: "Elige robots y compara presupuestos" },
+        { name: "World Travel", desc: "Encuentra destinos y vuelos en un solo lugar" },
+      ],
+    },
+    pkg: {
+      descs: [
+        ["Una web de una página o landing page, hecha para ti", "Convertimos tu web actual en una app móvil"],
+        [
+          "Una web o app web a medida con reservas, consultas y 12 idiomas",
+          "Sin tecnicismos: ves el diseño de pantallas antes de empezar",
+        ],
+        ["Web o app web y app de Play Store publicadas a la vez", "Espacios de anuncios y panel de administración configurados"],
+      ],
+    },
+    policy: {
+      items: [
+        "Todos los paquetes incluyen 2 cambios básicos",
+        "Después, las funciones o cambios nuevos se pagan por unidad",
+        "Atención 24 h y trabajo por orden de llegada",
+        "Las webs normales se pagan en wones o dólares",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Atención en línea 24 h", d: "Escríbenos a cualquier hora, incluso de noche." },
+        { t: "Presupuesto y diseño", d: "Ves el diseño de pantallas antes de pagar." },
+        { t: "Creación y conexión de funciones", d: "Revisamos cada paso: reservas, pagos e idiomas." },
+        { t: "Fin y publicación", d: "Publicamos con tu propia cuenta." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "¿Cuánto tarda una app?",
+          a: "Inicial el mismo día o 1 día, Creación 2–4 días, Paquete completo 3–5 días. No incluye el tiempo de revisión de la tienda; si es complejo puede tardar algo más y confirmamos el calendario antes de empezar.",
+        },
+        {
+          q: "¿Cuántos cambios tengo?",
+          a: "Dos cambios básicos en todos los paquetes. Después, funciones o cambios extra se pagan por unidad.",
+        },
+        {
+          q: "¿Cómo se paga?",
+          a: "Las webs normales se pagan en wones o dólares, por transferencia o tarjeta. El importe y el calendario se confirman en la consulta.",
+        },
+        {
+          q: "¿De quién es la app?",
+          a: "Tuya. La app y las cuentas se registran con tu cuenta y tú mantienes el control.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Webs, apps web y apps de Play Store",
+      disclaimer: "Estudio independiente. Google Play es una marca de Google LLC.",
+    },
   },
 };
 

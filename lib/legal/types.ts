@@ -1,9 +1,15 @@
 export type LegalSection = {
   h: string;
+  /** Heading used instead of `h` in Pi mode, when the section itself is about Pi. */
+  hPi?: string;
+  /** A section that only exists in Pi mode (for example Pi login and payments). */
+  piOnly?: boolean;
   p?: string[];
   /** Paragraphs used instead of `p` in Pi mode, when a section mentions money. */
   pPi?: string[];
   ul?: string[];
+  /** List items used instead of `ul` in Pi mode, when the list mentions Pi. */
+  ulPi?: string[];
   p2?: string[];
 };
 

@@ -1,12 +1,14 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Studio from "@/components/studio";
-import { getDict, pickLang } from "@/lib/i18n";
+import { brandOf, fillBrand } from "@/lib/brand";
+import { forMode, getDict, pickLang } from "@/lib/i18n";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function Page({ searchParams }: Props) {
+async function resolve(searchParams: Props["searchParams"]) {
   const sp = await searchParams;
   const h = await headers();
   const ua = h.get("user-agent") ?? "";
@@ -16,12 +18,40 @@ export default async function Page({ searchParams }: Props) {
   const piMode =
     modeParam === "pi" ? true : modeParam === "web" ? false : /pibrowser|pi\sbrowser/i.test(ua);
 
-  const lang = getDict(langParam || pickLang(h.get("accept-language"))).code;
+  const dict = forMode(getDict(langParam || pickLang(h.get("accept-language"))), piMode);
+  return { piMode, modeParam, dict };
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { piMode, dict } = await resolve(searchParams);
+  const brand = brandOf(piMode);
+  const title = fillBrand(dict.meta.title, piMode);
+
+  return {
+    title,
+    description: dict.meta.desc,
+    applicationName: brand.name,
+    alternates: { canonical: "/" },
+    ...(piMode
+      ? {}
+      : { icons: { icon: "/icon-web.svg", shortcut: "/icon-web.svg", apple: "/icon-web.svg" } }),
+    openGraph: {
+      title,
+      description: dict.meta.desc,
+      siteName: brand.name,
+      type: "website",
+      images: ["/shots/tarot_full.png"],
+    },
+  };
+}
+
+export default async function Page({ searchParams }: Props) {
+  const { piMode, modeParam, dict } = await resolve(searchParams);
   const piConfigured = Boolean(process.env.PI_API_KEY?.trim());
 
   return (
     <Studio
-      initialLang={lang}
+      initialLang={dict.code}
       initialPiMode={piMode}
       initialModeParam={modeParam === "pi" || modeParam === "web" ? modeParam : ""}
       piConfigured={piConfigured}

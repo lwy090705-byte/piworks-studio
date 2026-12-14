@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL, type LegalDict } from "@/lib/legal";
-import { getDict } from "@/lib/i18n";
+import { brandOf, fillBrand } from "@/lib/brand";
+import { forMode, getDict } from "@/lib/i18n";
 import LangSync from "./lang-sync";
 import LegalLang from "./legal-lang";
 
@@ -30,8 +31,11 @@ export default function LegalPage({
   piMode: boolean;
   modeParam: string;
 }) {
-  const site = getDict(dict.code);
+  const site = forMode(getDict(dict.code), piMode);
+  const brand = brandOf(piMode);
   const doc = kind === "privacy" ? dict.privacy : dict.terms;
+  // A Pi-only section (Pi login and payments) is left out of the store-facing web version.
+  const sections = piMode ? doc.sections : doc.sections.filter((s) => !s.piOnly);
 
   const params = new URLSearchParams();
   params.set("lang", dict.code);
@@ -49,12 +53,12 @@ export default function LegalPage({
 
       <header className="top">
         <div className="wrap top-in">
-          <a className="brand" href={`/${qs}`} aria-label="PIWORKS STUDIO">
+          <a className="brand" href={`/${qs}`} aria-label={brand.name}>
             <span className="mark" aria-hidden="true">
-              π
+              {brand.mark}
             </span>
             <span className="brand-txt">
-              <span className="brand-en">PIWORKS STUDIO</span>
+              <span className="brand-en">{brand.name}</span>
               <span className="brand-sub">{site.nav.sub}</span>
             </span>
           </a>
@@ -95,7 +99,7 @@ export default function LegalPage({
         <section className="legal-hero">
           <div className="legal-hero-bg" aria-hidden="true" />
           <span className="pi-ghost" aria-hidden="true">
-            π
+            {brand.mark}
           </span>
           <div className="wrap">
             <a className="legal-back" href={`/${qs}`}>
@@ -106,7 +110,7 @@ export default function LegalPage({
               {doc.eyebrow}
             </span>
             <h1 className="legal-title">{doc.title}</h1>
-            <p className="legal-lead">{doc.lead}</p>
+            <p className="legal-lead">{fillBrand(doc.lead, piMode)}</p>
             <div className="legal-meta">
               <span className="legal-pill">{doc.updated}</span>
             </div>
@@ -123,20 +127,20 @@ export default function LegalPage({
 
         <section className="wrap legal-body">
           <article className="legal-card">
-            {doc.sections.map((s, i) => (
+            {sections.map((s, i) => (
               <section className="legal-sec" key={s.h}>
                 <h2>
                   <span className="legal-n" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span>{s.h.replace(/^\d+\.\s*/, "")}</span>
+                  <span>{((piMode && s.hPi) || s.h).replace(/^\d+\.\s*/, "")}</span>
                 </h2>
                 {(piMode && s.pPi ? s.pPi : s.p ?? []).map((t) => (
                   <p key={t}>{t}</p>
                 ))}
                 {s.ul && (
                   <ul>
-                    {s.ul.map((t) => (
+                    {(piMode && s.ulPi ? s.ulPi : s.ul).map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
@@ -181,9 +185,9 @@ export default function LegalPage({
       <footer className="wrap">
         <a className="foot-brand" href={`/${qs}`}>
           <span className="mark" aria-hidden="true">
-            π
+            {brand.mark}
           </span>
-          PIWORKS STUDIO
+          {brand.name}
         </a>
         <div className="foot-tag">{site.footer.tagline}</div>
         <div className="foot-links">
@@ -194,9 +198,11 @@ export default function LegalPage({
         <div className="foot-co">{site.footer.company}</div>
         <div className="foot-dis">{site.footer.disclaimer}</div>
         <div className="foot-co">{site.footer.copy}</div>
-        <a className="foot-mode" href={`/?${modeParams.toString()}`}>
-          {piMode ? site.nav.viewWeb : site.nav.viewPi}
-        </a>
+        {piMode && (
+          <a className="foot-mode" href={`/?${modeParams.toString()}`}>
+            {site.nav.viewWeb}
+          </a>
+        )}
       </footer>
     </>
   );

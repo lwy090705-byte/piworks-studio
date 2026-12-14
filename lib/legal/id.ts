@@ -18,13 +18,13 @@ const id: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Kebijakan Privasi",
-    lead: "PIWORKS STUDIO hanya mengumpulkan informasi yang diperlukan untuk permintaan pembuatan aplikasi dan menghapusnya begitu konsultasi selesai.",
+    lead: "{brand} hanya mengumpulkan informasi yang diperlukan untuk permintaan pembuatan aplikasi dan menghapusnya begitu konsultasi selesai.",
     updated: "Berlaku 13 Desember 2026",
     sections: [
       {
         h: "1. Ruang lingkup",
         p: [
-          "Kebijakan ini menjelaskan cara PIWORKS STUDIO (piworks-studio.vercel.app, «Layanan»), yang dijalankan oleh The More Co., Ltd. («Perusahaan»), memproses informasi yang Anda kirim melalui formulir konsultasi online 24 jam.",
+          "Kebijakan ini menjelaskan cara {brand} (piworks-studio.vercel.app, «Layanan»), yang dijalankan oleh The More Co., Ltd. («Perusahaan»), memproses informasi yang Anda kirim melalui formulir konsultasi online 24 jam.",
           "Kami mematuhi hukum privasi yang berlaku dan hanya mengumpulkan yang diperlukan. Jika kebijakan ini berubah, kami menampilkan perubahan dan tanggal berlakunya di halaman ini.",
         ],
       },
@@ -37,7 +37,7 @@ const id: LegalDict = {
           "Wajib — deskripsi aplikasi yang Anda inginkan",
           "Wajib — paket yang Anda minati",
           "Opsional — apakah Anda ingin dihubungi lewat telepon (hanya jika dicentang)",
-          "Otomatis — bahasa dan mode tampilan (Pi atau web)",
+          "Otomatis — bahasa dan mode tampilan",
         ],
         p2: [
           "Alamat IP dan informasi peramban dapat tercatat singkat di log penyedia hosting. Kami hanya memakainya untuk menjalankan Layanan dan mencegah penyalahgunaan.",
@@ -86,6 +86,7 @@ const id: LegalDict = {
       },
       {
         h: "9. Login dan pembayaran Pi",
+        piOnly: true,
         p: [
           "Jika masuk dengan Pi di Pi Browser, kami hanya melihat nama pengguna Pi Anda. Kami tidak pernah meminta atau menyimpan frasa pemulihan dompet (24 kata) atau kunci privat.",
           "Pembayaran revisi tambahan diproses oleh Pi Network. Kami tidak pernah menerima nomor kartu atau rahasia dompet.",
@@ -103,13 +104,13 @@ const id: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Ketentuan Layanan",
-    lead: "PIWORKS STUDIO mengubah ide menjadi aplikasi Pi dan aplikasi Play Store. Berikut cara kerja, biaya, dan siapa pemilik hasilnya.",
+    lead: "{brand} mengubah ide menjadi situs web, web app, dan aplikasi Play Store. Berikut cara kerja, biaya, dan siapa pemilik hasilnya.",
     updated: "Berlaku 13 Desember 2026",
     sections: [
       {
         h: "1. Tujuan dan definisi",
         p: [
-          "Ketentuan ini mengatur penggunaan PIWORKS STUDIO («Layanan») yang dijalankan The More Co., Ltd. («Perusahaan»), serta hak dan kewajiban Perusahaan dan klien.",
+          "Ketentuan ini mengatur penggunaan {brand} («Layanan») yang dijalankan The More Co., Ltd. («Perusahaan»), serta hak dan kewajiban Perusahaan dan klien.",
           "«Klien» adalah siapa pun yang bertanya atau memesan aplikasi melalui Layanan. «Hasil kerja» adalah aplikasi, layar, kode, dan pengaturan yang dibuat dan diserahkan Perusahaan.",
         ],
       },
@@ -117,6 +118,11 @@ const id: LegalDict = {
         h: "2. Isi Layanan",
         p: ["Kami membantu hal berikut."],
         ul: [
+          "Membuat situs satu halaman, landing page, atau web app buatan khusus",
+          "Mengubah situs Anda menjadi aplikasi ponsel dan menerbitkannya di Google Play",
+          "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 12 bahasa",
+        ],
+        ulPi: [
           "Menambahkan login dan pembayaran Pi ke situs atau aplikasi Anda",
           "Mengubah situs Anda menjadi aplikasi ponsel dan menerbitkannya di Google Play",
           "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 12 bahasa",
@@ -134,8 +140,7 @@ const id: LegalDict = {
       {
         h: "4. Harga dan pembayaran",
         p: [
-          "Harga paket mulai dari Pemula ₩30,000~, Pembuatan ₩99,000~, Paket lengkap ₩250,000~. Di situs biasa pembayaran dalam KRW atau USD, dan jumlah Pi dikonversi dari harga dasar itu memakai kurs π langsung saat pembayaran lalu ditampilkan di sampingnya.",
-          "Di dalam aplikasi Pi kami tidak menampilkan KRW: pembayaran hanya dengan π, dikonversi dari harga dasar yang sama memakai kurs langsung. Jumlah akhir dan jadwal dikonfirmasi saat konsultasi.",
+          "Harga paket mulai dari Pemula ₩30,000~, Pembuatan ₩99,000~, Paket lengkap ₩250,000~. Di situs biasa pembayaran dalam KRW atau USD, jumlah akhir dan jadwal dikonfirmasi saat konsultasi.",
         ],
         pPi: [
           "Harga paket adalah harga dasar Pemula, Pembuatan, dan Paket lengkap yang dikonversi memakai kurs π langsung dan hanya ditampilkan dalam π.",
@@ -146,7 +151,7 @@ const id: LegalDict = {
         h: "5. Dua revisi termasuk dan revisi tambahan",
         p: [
           "Setiap paket mencakup dua revisi dasar. Revisi dasar berarti mengubah teks, warna, tata letak, atau memperbaiki kesalahan dalam lingkup yang disepakati.",
-          "Setelah itu, penambahan fitur atau perubahan layar dibayar per item. Satu revisi tambahan seharga ₩10,000, jumlah π dikonversi memakai kurs langsung dan ditampilkan di sampingnya; di aplikasi Pi pembayaran hanya dengan π.",
+          "Setelah itu, penambahan fitur atau perubahan layar dibayar per item. Satu revisi tambahan seharga ₩10,000.",
         ],
         pPi: [
           "Setiap paket mencakup dua revisi dasar. Revisi dasar berarti mengubah teks, warna, tata letak, atau memperbaiki kesalahan dalam lingkup yang disepakati.",
@@ -162,13 +167,17 @@ const id: LegalDict = {
       {
         h: "7. Pemilik aplikasi dan akun",
         p: [
-          "Aplikasi, domain, aplikasi Pi, dan akun Google Play milik Anda. Kami mendaftarkan semuanya di akun Anda dan memberi hak admin.",
+          "Situs, domain, dan akun Google Play milik Anda. Kami mendaftarkan semuanya di akun Anda dan memberi hak admin.",
           "Anda bebas memakai kode yang kami tulis untuk menjalankan hasil kerja. Pustaka sumber terbuka tetap memakai lisensinya sendiri.",
         ],
       },
       {
         h: "8. Studio independen dan peninjauan platform",
         p: [
+          "Perusahaan adalah studio independen, bukan mitra resmi platform mana pun. Google Play dan nama lain adalah merek pemiliknya dan kami tidak mengklaim afiliasi.",
+          "Peninjauan toko ditentukan platform. Kami tidak menjamin persetujuan atau peringkat.",
+        ],
+        pPi: [
           "Perusahaan adalah studio independen, bukan mitra resmi Pi Network. Pi dan Google Play adalah merek pemiliknya dan kami tidak mengklaim afiliasi.",
           "Pendaftaran aplikasi Pi dan peninjauan toko ditentukan platform. Kami tidak menjamin persetujuan atau peringkat.",
         ],

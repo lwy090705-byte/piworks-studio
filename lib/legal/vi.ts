@@ -18,13 +18,13 @@ const vi: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Chính sách quyền riêng tư",
-    lead: "PIWORKS STUDIO chỉ thu thập thông tin cần thiết cho một yêu cầu làm ứng dụng và xóa ngay khi buổi tư vấn kết thúc.",
+    lead: "{brand} chỉ thu thập thông tin cần thiết cho một yêu cầu làm ứng dụng và xóa ngay khi buổi tư vấn kết thúc.",
     updated: "Có hiệu lực từ ngày 13 tháng 12 năm 2026",
     sections: [
       {
         h: "1. Phạm vi",
         p: [
-          "Chính sách này giải thích cách PIWORKS STUDIO (piworks-studio.vercel.app, «Dịch vụ»), do The More Co., Ltd. («Công ty») vận hành, xử lý thông tin bạn gửi qua biểu mẫu tư vấn trực tuyến 24 giờ.",
+          "Chính sách này giải thích cách {brand} (piworks-studio.vercel.app, «Dịch vụ»), do The More Co., Ltd. («Công ty») vận hành, xử lý thông tin bạn gửi qua biểu mẫu tư vấn trực tuyến 24 giờ.",
           "Chúng tôi tuân thủ pháp luật về quyền riêng tư và chỉ thu thập những gì cần cho tư vấn. Nếu chính sách thay đổi, chúng tôi đăng nội dung và ngày có hiệu lực trên trang này.",
         ],
       },
@@ -37,7 +37,7 @@ const vi: LegalDict = {
           "Bắt buộc — mô tả ứng dụng bạn muốn làm",
           "Bắt buộc — gói dịch vụ bạn quan tâm",
           "Tùy chọn — bạn có muốn gọi điện không (chỉ khi bạn đánh dấu)",
-          "Tự động — ngôn ngữ và chế độ hiển thị (Pi hoặc web)",
+          "Tự động — ngôn ngữ và chế độ hiển thị",
         ],
         p2: [
           "Địa chỉ IP và thông tin trình duyệt có thể xuất hiện trong nhật ký của nhà cung cấp lưu trữ một thời gian ngắn. Chúng tôi chỉ dùng để vận hành Dịch vụ và ngăn lạm dụng.",
@@ -86,6 +86,7 @@ const vi: LegalDict = {
       },
       {
         h: "9. Đăng nhập và thanh toán Pi",
+        piOnly: true,
         p: [
           "Nếu đăng nhập bằng Pi trên Pi Browser, chúng tôi chỉ thấy tên người dùng Pi. Chúng tôi không bao giờ yêu cầu hay lưu cụm mật khẩu ví (24 từ) hoặc khóa riêng.",
           "Thanh toán chỉnh sửa thêm do Pi Network xử lý. Chúng tôi không nhận số thẻ hay bí mật ví.",
@@ -103,13 +104,13 @@ const vi: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Điều khoản dịch vụ",
-    lead: "PIWORKS STUDIO biến ý tưởng thành ứng dụng Pi và ứng dụng trên Play Store. Dưới đây là cách làm việc, chi phí và ai sở hữu kết quả.",
+    lead: "{brand} biến ý tưởng thành website, web app và ứng dụng trên Play Store. Dưới đây là cách làm việc, chi phí và ai sở hữu kết quả.",
     updated: "Có hiệu lực từ ngày 13 tháng 12 năm 2026",
     sections: [
       {
         h: "1. Mục đích và định nghĩa",
         p: [
-          "Điều khoản này quy định việc sử dụng PIWORKS STUDIO («Dịch vụ») do The More Co., Ltd. («Công ty») vận hành, cùng quyền và nghĩa vụ của Công ty và khách hàng.",
+          "Điều khoản này quy định việc sử dụng {brand} («Dịch vụ») do The More Co., Ltd. («Công ty») vận hành, cùng quyền và nghĩa vụ của Công ty và khách hàng.",
           "«Khách hàng» là người hỏi hoặc đặt làm ứng dụng qua Dịch vụ. «Sản phẩm bàn giao» là ứng dụng, màn hình, mã và cấu hình do Công ty tạo và bàn giao.",
         ],
       },
@@ -117,6 +118,11 @@ const vi: LegalDict = {
         h: "2. Nội dung dịch vụ",
         p: ["Chúng tôi hỗ trợ những việc sau."],
         ul: [
+          "Làm website một trang, landing page hoặc web app làm riêng",
+          "Chuyển website thành ứng dụng điện thoại và phát hành trên Google Play",
+          "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 12 ngôn ngữ",
+        ],
+        ulPi: [
           "Gắn đăng nhập và thanh toán Pi vào website hoặc ứng dụng có sẵn",
           "Chuyển website thành ứng dụng điện thoại và phát hành trên Google Play",
           "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 12 ngôn ngữ",
@@ -134,8 +140,7 @@ const vi: LegalDict = {
       {
         h: "4. Giá và thanh toán",
         p: [
-          "Giá gói bắt đầu từ Khởi đầu ₩30,000~, Sáng tạo ₩99,000~, Gói trọn bộ ₩250,000~. Trên website thường, bạn thanh toán bằng KRW hoặc USD, và số Pi được quy đổi từ mức cơ sở theo tỷ giá π trực tiếp khi thanh toán rồi hiển thị kèm.",
-          "Trong ứng dụng Pi, chúng tôi không hiển thị KRW: chỉ thanh toán bằng π, quy đổi từ cùng mức cơ sở theo tỷ giá trực tiếp. Số tiền cuối cùng và lịch trình được xác nhận khi tư vấn.",
+          "Giá gói bắt đầu từ Khởi đầu ₩30,000~, Sáng tạo ₩99,000~, Gói trọn bộ ₩250,000~. Trên website thường, bạn thanh toán bằng KRW hoặc USD, số tiền cuối cùng và lịch trình được xác nhận khi tư vấn.",
         ],
         pPi: [
           "Giá gói là mức cơ sở của Khởi đầu, Sáng tạo và Gói trọn bộ được quy đổi theo tỷ giá π trực tiếp và chỉ hiển thị bằng π.",
@@ -146,7 +151,7 @@ const vi: LegalDict = {
         h: "5. Hai lần chỉnh sửa cơ bản và chỉnh sửa thêm",
         p: [
           "Mọi gói gồm 2 lần chỉnh sửa cơ bản. Chỉnh sửa cơ bản là đổi chữ, màu, bố cục hoặc sửa lỗi trong phạm vi đã thống nhất.",
-          "Sau đó, thêm chức năng hoặc đổi màn hình được tính theo từng lần. Một lần chỉnh sửa thêm là ₩10,000, số π được quy đổi theo tỷ giá trực tiếp và hiển thị kèm; trong ứng dụng Pi chỉ thanh toán bằng π.",
+          "Sau đó, thêm chức năng hoặc đổi màn hình được tính theo từng lần. Một lần chỉnh sửa thêm là ₩10,000.",
         ],
         pPi: [
           "Mọi gói gồm 2 lần chỉnh sửa cơ bản. Chỉnh sửa cơ bản là đổi chữ, màu, bố cục hoặc sửa lỗi trong phạm vi đã thống nhất.",
@@ -162,13 +167,17 @@ const vi: LegalDict = {
       {
         h: "7. Quyền sở hữu ứng dụng và tài khoản",
         p: [
-          "Ứng dụng, tên miền, ứng dụng Pi và tài khoản Google Play thuộc về bạn. Chúng tôi đăng ký bằng tài khoản của bạn và trao quyền quản trị cho bạn.",
+          "Website, tên miền và tài khoản Google Play thuộc về bạn. Chúng tôi đăng ký bằng tài khoản của bạn và trao quyền quản trị cho bạn.",
           "Bạn được tự do dùng mã chúng tôi viết để vận hành sản phẩm. Thư viện mã nguồn mở giữ giấy phép riêng.",
         ],
       },
       {
         h: "8. Studio độc lập và xét duyệt nền tảng",
         p: [
+          "Công ty là studio độc lập, không phải đối tác chính thức của nền tảng nào. Google Play và các tên khác là nhãn hiệu của chủ sở hữu tương ứng và chúng tôi không tuyên bố liên kết.",
+          "Việc xét duyệt cửa hàng do nền tảng quyết định. Chúng tôi không bảo đảm được duyệt hay thứ hạng.",
+        ],
+        pPi: [
           "Công ty là studio độc lập, không phải đối tác chính thức của Pi Network. Pi và Google Play là nhãn hiệu của chủ sở hữu tương ứng và chúng tôi không tuyên bố liên kết.",
           "Việc đăng ký ứng dụng Pi và xét duyệt cửa hàng do nền tảng quyết định. Chúng tôi không bảo đảm được duyệt hay thứ hạng.",
         ],

@@ -22,6 +22,28 @@ export function getDict(code: string | undefined | null): Dict {
   return DICTS.find((d) => d.code === c) ?? ko;
 }
 
+/**
+ * The dictionary as one mode reads it. Pi mode keeps the Pi copy; web mode swaps in the
+ * Pi-free overlay so the store-facing site never shows a Pi word or a π price.
+ */
+export function forMode(d: Dict, piMode: boolean): Dict {
+  if (piMode) return d;
+  const w = d.web;
+  return {
+    ...d,
+    meta: w.meta,
+    nav: { ...d.nav, sub: w.nav.sub },
+    quote: { ...d.quote, platforms: w.quote.platforms, features: w.quote.features },
+    hero: { ...d.hero, eyebrow: w.hero.eyebrow, l2: w.hero.l2, sub: w.hero.sub },
+    pf: { ...d.pf, badge: w.pf.badge, items: w.pf.items },
+    pkg: { ...d.pkg, descs: w.pkg.descs },
+    policy: { ...d.policy, items: w.policy.items },
+    process: { ...d.process, steps: w.process.steps },
+    faq: { ...d.faq, items: w.faq.items },
+    footer: { ...d.footer, tagline: w.footer.tagline, disclaimer: w.footer.disclaimer },
+  };
+}
+
 const PREF: string[] = ["ko", "en", "zh", "ja", "es", "fr", "de", "pt", "vi", "th", "id", "ru"];
 
 export function pickLang(acceptLanguage: string | null | undefined): string {

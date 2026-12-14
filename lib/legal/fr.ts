@@ -18,13 +18,13 @@ const fr: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Politique de confidentialité",
-    lead: "PIWORKS STUDIO ne recueille que les informations nécessaires à une demande de création et les supprime dès la fin de la consultation.",
+    lead: "{brand} ne recueille que les informations nécessaires à une demande de création et les supprime dès la fin de la consultation.",
     updated: "En vigueur le 13 décembre 2026",
     sections: [
       {
         h: "1. Objet",
         p: [
-          "Cette politique explique comment PIWORKS STUDIO (piworks-studio.vercel.app, le « Service »), exploité par The More Co., Ltd. (la « Société »), traite les informations que vous envoyez via le formulaire de demande disponible 24 h/24.",
+          "Cette politique explique comment {brand} (piworks-studio.vercel.app, le « Service »), exploité par The More Co., Ltd. (la « Société »), traite les informations que vous envoyez via le formulaire de demande disponible 24 h/24.",
           "Nous respectons les lois applicables sur la protection des données et ne recueillons que le nécessaire. En cas de modification, nous publions le changement et sa date d'entrée en vigueur sur cette page.",
         ],
       },
@@ -37,7 +37,7 @@ const fr: LegalDict = {
           "Obligatoire — description de l'application souhaitée",
           "Obligatoire — la formule qui vous intéresse",
           "Facultatif — si vous souhaitez un appel téléphonique (uniquement si vous cochez)",
-          "Automatique — langue et mode d'affichage (Pi ou web)",
+          "Automatique — langue et mode d'affichage",
         ],
         p2: [
           "Votre adresse IP et des informations sur le navigateur peuvent apparaître brièvement dans les journaux de l'hébergeur. Nous les utilisons uniquement pour faire fonctionner le Service et prévenir les abus.",
@@ -86,6 +86,7 @@ const fr: LegalDict = {
       },
       {
         h: "9. Connexion et paiements Pi",
+        piOnly: true,
         p: [
           "Si vous vous connectez avec Pi dans le Pi Browser, nous voyons uniquement votre nom d'utilisateur Pi. Nous ne demandons jamais votre phrase de récupération (24 mots) ni votre clé privée, et ne les stockons pas.",
           "Les paiements de révision supplémentaires sont traités par Pi Network. Nous ne recevons jamais de numéro de carte ni de secret de portefeuille.",
@@ -103,13 +104,13 @@ const fr: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Conditions d'utilisation",
-    lead: "PIWORKS STUDIO transforme une idée en application Pi et en application Play Store. Voici comment nous travaillons, ce que cela coûte et à qui appartient le résultat.",
+    lead: "{brand} transforme une idée en site web, en web app et en application Play Store. Voici comment nous travaillons, ce que cela coûte et à qui appartient le résultat.",
     updated: "En vigueur le 13 décembre 2026",
     sections: [
       {
         h: "1. Objet et définitions",
         p: [
-          "Les présentes conditions régissent l'utilisation de PIWORKS STUDIO (le « Service »), exploité par The More Co., Ltd. (la « Société »), ainsi que les droits et obligations de la Société et du client.",
+          "Les présentes conditions régissent l'utilisation de {brand} (le « Service »), exploité par The More Co., Ltd. (la « Société »), ainsi que les droits et obligations de la Société et du client.",
           "Le « Client » est toute personne qui demande ou commande une application via le Service. Le « Livrable » désigne l'application, les écrans, le code et les réglages réalisés et remis par la Société.",
         ],
       },
@@ -117,6 +118,11 @@ const fr: LegalDict = {
         h: "2. Contenu du Service",
         p: ["Nous vous aidons pour les points suivants."],
         ul: [
+          "Un site one-page, une landing page ou une web app sur mesure",
+          "Transformer votre site en application mobile et la publier sur Google Play",
+          "Créer une application avec conception, design, développement et 12 langues",
+        ],
+        ulPi: [
           "Ajouter la connexion et les paiements Pi à votre site ou application existant",
           "Transformer votre site en application mobile et la publier sur Google Play",
           "Créer une application avec conception, design, développement et 12 langues",
@@ -134,8 +140,7 @@ const fr: LegalDict = {
       {
         h: "4. Tarifs et paiement",
         p: [
-          "Les tarifs démarrent à Découverte ₩30,000~, Création ₩99,000~ et Formule complète ₩250,000~. Sur un site classique, le paiement se fait en KRW ou USD, et le montant en Pi est converti depuis cette base au taux π en direct au moment du paiement puis affiché à côté.",
-          "Dans une application Pi, nous n'affichons pas de KRW : le paiement se fait uniquement en π, converti depuis la même base au taux en direct. Le montant final et le calendrier sont confirmés lors de la consultation.",
+          "Les tarifs démarrent à Découverte ₩30,000~, Création ₩99,000~ et Formule complète ₩250,000~. Sur un site classique, le paiement se fait en KRW ou USD, et le montant final et le calendrier sont confirmés lors de la consultation.",
         ],
         pPi: [
           "Les tarifs sont les montants de base Découverte, Création et Formule complète convertis au taux π en direct et affichés uniquement en π.",
@@ -146,7 +151,7 @@ const fr: LegalDict = {
         h: "5. Deux révisions incluses et révisions supplémentaires",
         p: [
           "Chaque formule comprend deux révisions de base. Une révision de base consiste à modifier les textes, couleurs, la disposition ou à corriger un défaut dans le périmètre convenu.",
-          "Ensuite, les ajouts de fonctions ou modifications d'écran sont facturés à l'unité. Une révision supplémentaire coûte ₩10,000, avec le montant en π converti au taux en direct et affiché à côté ; dans une application Pi, le paiement se fait uniquement en π.",
+          "Ensuite, les ajouts de fonctions ou modifications d'écran sont facturés à l'unité. Une révision supplémentaire coûte ₩10,000.",
         ],
         pPi: [
           "Chaque formule comprend deux révisions de base. Une révision de base consiste à modifier les textes, couleurs, la disposition ou à corriger un défaut dans le périmètre convenu.",
@@ -162,13 +167,17 @@ const fr: LegalDict = {
       {
         h: "7. Propriété de l'application et des comptes",
         p: [
-          "L'application, le domaine, l'application Pi et le compte Google Play vous appartiennent. Nous enregistrons le tout sous votre compte et vous remettons les droits d'administration.",
+          "L'application, le domaine et le compte Google Play vous appartiennent. Nous enregistrons le tout sous votre compte et vous remettons les droits d'administration.",
           "Vous pouvez utiliser librement le code que nous écrivons pour exploiter le livrable. Les bibliothèques open source conservent leurs propres licences.",
         ],
       },
       {
         h: "8. Studio indépendant et examen des plateformes",
         p: [
+          "La Société est un studio indépendant, et non un partenaire officiel d'une plateforme. Google Play et les autres noms sont des marques de leurs titulaires, et nous ne revendiquons aucune affiliation.",
+          "L'examen en boutique relève de la plateforme. Nous ne garantissons ni l'acceptation ni le classement.",
+        ],
+        pPi: [
           "La Société est un studio indépendant, et non un partenaire officiel de Pi Network. Pi et Google Play sont des marques de leurs titulaires, et nous ne revendiquons aucune affiliation.",
           "L'enregistrement sur Pi et l'examen en boutique relèvent des plateformes. Nous ne garantissons ni l'acceptation ni le classement.",
         ],

@@ -4,7 +4,7 @@ const pt: Dict = {
   code: "pt",
   label: "Português",
   meta: {
-    title: "PIWORKS STUDIO — Ajuda para criar apps Pi e da Play Store",
+    title: "{brand} — Ajuda para criar apps Pi e da Play Store",
     desc: "Do login e pagamento com Pi ao registro no Pi e à publicação no Google Play. Você traz a ideia, nós criamos com você. 12 idiomas · Atendimento online 24 h.",
   },
   nav: {
@@ -189,6 +189,86 @@ const pt: Dict = {
     paySuccess: "Pagamento concluído. Falaremos com você por ordem de chegada.",
     payFail: "O pagamento não foi concluído. Tente de novo em instantes.",
     addonHint: "Use quando tiver um projeto em andamento.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Sites, web apps e apps da Play Store",
+      desc: "De um site de uma página ou landing page a um web app sob medida e à publicação no Google Play. Você traz a ideia, nós criamos com você. 12 idiomas · Atendimento online 24 h.",
+    },
+    nav: { sub: "Sites, web apps e apps da Play Store" },
+    hero: {
+      eyebrow: "4 apps próprios em operação · Sem programar",
+      l2: "nós levamos até o site ou app pronto",
+      sub: "De um site de uma página a um web app com reservas e contato, até a publicação no Google Play: planejamento, design, idiomas e pagamento num só lugar.",
+      note: "Orçamento grátis · atendimento 24 h",
+    },
+    quote: {
+      platforms: ["Site · landing", "App Play Store", "Site + app"],
+      features: ["Reserva e contato", "12 idiomas", "Espaços de anúncio", "Tela de admin"],
+      note: "Toque e calcula",
+    },
+    pf: {
+      badge: "App Studio nº 8",
+      items: [
+        { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 12 idiomas" },
+        { name: "Hamjjippang!", desc: "Arcade de jogos mentais de 1 minuto e minijogos" },
+        { name: "Global Robot Hub", desc: "Escolha robôs e compare orçamentos" },
+        { name: "World Travel", desc: "Encontre destinos e passagens num só lugar" },
+      ],
+    },
+    pkg: {
+      descs: [
+        [
+          "Um site de uma página ou landing page, feito para você",
+          "Transformamos seu site atual em app de celular",
+        ],
+        [
+          "Site ou web app sob medida com reserva, contato e 12 idiomas",
+          "Sem termos técnicos: você vê as telas antes de começar",
+        ],
+        ["Site ou web app e app da Play Store publicados juntos", "Espaços de anúncio e tela de admin configurados"],
+      ],
+    },
+    policy: {
+      items: [
+        "Todo pacote inclui 2 ajustes básicos",
+        "Depois, funções ou mudanças novas são pagas por unidade",
+        "Atendimento 24 h e trabalho por ordem de chegada",
+        "Sites normais são pagos em won ou dólar",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Atendimento online 24 h", d: "Escreva a qualquer hora, até de madrugada." },
+        { t: "Orçamento e telas", d: "Você vê as telas antes de pagar." },
+        { t: "Criar e ligar as funções", d: "Conferimos cada passo: reserva, pagamento e idiomas." },
+        { t: "Concluir e publicar", d: "Publicamos com a sua própria conta." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "Quanto tempo leva um app?",
+          a: "Inicial no mesmo dia ou 1 dia, Criação 2–4 dias, Pacote completo 3–5 dias. Não inclui o tempo de análise da loja; projetos complexos levam um pouco mais e confirmamos o prazo antes de começar.",
+        },
+        {
+          q: "Quantos ajustes tenho?",
+          a: "Dois ajustes básicos em todos os pacotes. Depois, funções ou mudanças extras são pagas por unidade.",
+        },
+        {
+          q: "Como faço o pagamento?",
+          a: "Sites normais podem ser pagos em won ou dólar, por transferência ou cartão. O valor exato e o prazo são confirmados no atendimento.",
+        },
+        {
+          q: "De quem é o app?",
+          a: "Seu. O app e as contas ficam registrados na sua conta, e o controle é seu.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Sites, web apps e apps da Play Store",
+      disclaimer: "Estúdio independente. Google Play é uma marca da Google LLC.",
+    },
   },
 };
 

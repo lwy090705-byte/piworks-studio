@@ -23,7 +23,7 @@ export default function QuoteCalculator({
   const featureAdd = features.reduce((sum, on, i) => (on ? sum + QUOTE.features[i] : sum), 0);
   const total = QUOTE.base + platformAdd + featureAdd;
 
-  /** Money for the active mode — π only in Pi mode, never a currency word there. */
+  /** Money for the active mode — π only in Pi mode, fiat only in web mode. */
   const totalMoney = (open = true) =>
     piMode ? piPrice(total, piKrw, open) : krwPrice(total, dict.code, open);
   const amount = (krw: number) => (piMode ? piPrice(krw, piKrw, false) : krwPrice(krw, dict.code, false));
@@ -37,7 +37,7 @@ export default function QuoteCalculator({
       q.prefill.title,
       `${q.prefill.platform}: ${q.platforms[platform]} (${add(platformAdd)})`,
       `${q.prefill.features}: ${picked.length ? picked.join(", ") : q.prefill.none}`,
-      `${q.prefill.total}: ${totalMoney(true)}${piMode ? "" : ` (≈ ${piPrice(total, piKrw, true)})`}`,
+      `${q.prefill.total}: ${totalMoney(true)}`,
     ];
     return lines.join("\n");
   }
@@ -103,16 +103,10 @@ export default function QuoteCalculator({
         </div>
         <div className="calc-total-row">
           <b>{totalMoney(true)}</b>
-          {!piMode && <span className="calc-total-pi">≈ {piPrice(total, piKrw, true)}</span>}
         </div>
         <div className="calc-note">
           {q.baseLabel} {amount(QUOTE.base)} + {q.platformLabel} {amount(platformAdd)} + {q.featureLabel}{" "}
           {amount(featureAdd)}
-          {!piMode && (
-            <>
-              {" · "}1 π ≈ ₩{Math.round(piKrw)}
-            </>
-          )}
         </div>
       </div>
 

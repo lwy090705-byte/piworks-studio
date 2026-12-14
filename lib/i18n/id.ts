@@ -4,7 +4,7 @@ const id: Dict = {
   code: "id",
   label: "Bahasa Indonesia",
   meta: {
-    title: "PIWORKS STUDIO — Bantuan membuat aplikasi Pi dan Play Store",
+    title: "{brand} — Bantuan membuat aplikasi Pi dan Play Store",
     desc: "Dari memasang login dan pembayaran Pi sampai mendaftarkan aplikasi di Pi dan merilis ke Google Play. Anda beri ide, kami buat bersama. 12 bahasa · Penerimaan online 24 jam.",
   },
   nav: {
@@ -189,6 +189,86 @@ const id: Dict = {
     paySuccess: "Pembayaran selesai. Kami akan menghubungi sesuai urutan.",
     payFail: "Pembayaran belum selesai. Coba lagi sebentar lagi.",
     addonHint: "Gunakan saat Anda punya proyek yang sedang berjalan.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Situs web, web app, dan aplikasi Play Store",
+      desc: "Dari situs satu halaman atau landing page sampai web app buatan khusus dan rilis di Google Play. Anda beri ide, kami buat bersama. 12 bahasa · Penerimaan online 24 jam.",
+    },
+    nav: { sub: "Situs web, web app, dan aplikasi Play Store" },
+    hero: {
+      eyebrow: "4 aplikasi kami sendiri · Tanpa perlu coding",
+      l2: "kami bawa sampai situs atau aplikasi selesai",
+      sub: "Dari situs satu halaman sampai web app dengan pemesanan dan kontak, lalu rilis di Google Play — rencana, desain, bahasa, dan pembayaran di satu tempat.",
+      note: "Konsultasi gratis · terima 24 jam",
+    },
+    quote: {
+      platforms: ["Situs · landing", "Aplikasi Play Store", "Situs + aplikasi"],
+      features: ["Pemesanan & kontak", "12 bahasa", "Slot iklan", "Layar admin"],
+      note: "Ketuk langsung dihitung",
+    },
+    pf: {
+      badge: "App Studio peringkat 8",
+      items: [
+        { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 12 bahasa" },
+        { name: "Hamjjippang!", desc: "Arkade game otak 1 menit dan minigame" },
+        { name: "Global Robot Hub", desc: "Pilih robot dan bandingkan penawaran" },
+        { name: "World Travel", desc: "Cari tujuan dan tiket pesawat di satu tempat" },
+      ],
+    },
+    pkg: {
+      descs: [
+        [
+          "Situs satu halaman atau landing page, dibuat untuk Anda",
+          "Kami ubah situs Anda yang ada menjadi aplikasi ponsel",
+        ],
+        [
+          "Situs atau web app buatan khusus dengan pemesanan, kontak, dan 12 bahasa",
+          "Tanpa istilah coding: Anda melihat rancangan layar sebelum mulai",
+        ],
+        ["Situs atau web app dan aplikasi Play Store rilis bersamaan", "Slot iklan dan layar admin ikut disiapkan"],
+      ],
+    },
+    policy: {
+      items: [
+        "Setiap paket termasuk 2 revisi dasar",
+        "Berikutnya, tambahan fitur atau perubahan dibayar per item",
+        "Penerimaan 24 jam dan pengerjaan sesuai urutan",
+        "Situs biasa dibayar dengan won atau dolar",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Penerimaan online 24 jam", d: "Kirim kapan saja, termasuk malam hari." },
+        { t: "Penawaran dan rancangan", d: "Anda melihat rancangan layar sebelum membayar." },
+        { t: "Bangun dan pasang fitur", d: "Kami cek tiap langkah: pemesanan, pembayaran, bahasa." },
+        { t: "Selesai dan rilis", d: "Kami rilis dengan akun Anda sendiri." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "Berapa lama membuat aplikasi?",
+          a: "Pemula hari yang sama–1 hari, Pembuatan 2–4 hari, Paket lengkap 3–5 hari. Tidak termasuk peninjauan toko; pekerjaan rumit bisa sedikit lebih lama dan jadwal kami konfirmasi sebelum mulai.",
+        },
+        {
+          q: "Berapa kali bisa revisi?",
+          a: "Dua revisi dasar di setiap paket. Setelah itu, tambahan fitur atau perubahan dibayar per item.",
+        },
+        {
+          q: "Bagaimana pembayarannya?",
+          a: "Situs biasa dapat dibayar dengan won atau dolar, lewat transfer atau kartu. Jumlah dan jadwal pastinya dikonfirmasi saat konsultasi.",
+        },
+        {
+          q: "Siapa pemilik aplikasinya?",
+          a: "Anda. Aplikasi dan akun didaftarkan dengan akun Anda, dan kendali tetap di tangan Anda.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Situs web, web app, dan aplikasi Play Store",
+      disclaimer: "Studio independen. Google Play adalah merek dagang Google LLC.",
+    },
   },
 };
 

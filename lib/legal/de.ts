@@ -18,13 +18,13 @@ const de: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Datenschutzerklärung",
-    lead: "PIWORKS STUDIO erhebt nur die Daten, die für eine Bauanfrage nötig sind, und löscht sie nach Abschluss der Beratung ohne Verzögerung.",
+    lead: "{brand} erhebt nur die Daten, die für eine Bauanfrage nötig sind, und löscht sie nach Abschluss der Beratung ohne Verzögerung.",
     updated: "Gültig ab 13. Dezember 2026",
     sections: [
       {
         h: "1. Geltungsbereich",
         p: [
-          "Diese Erklärung beschreibt, wie PIWORKS STUDIO (piworks-studio.vercel.app, der „Dienst“), betrieben von The More Co., Ltd. (das „Unternehmen“), die Daten verarbeitet, die Sie über das rund um die Uhr verfügbare Anfrageformular senden.",
+          "Diese Erklärung beschreibt, wie {brand} (piworks-studio.vercel.app, der „Dienst“), betrieben von The More Co., Ltd. (das „Unternehmen“), die Daten verarbeitet, die Sie über das rund um die Uhr verfügbare Anfrageformular senden.",
           "Wir halten uns an die geltenden Datenschutzgesetze und erheben nur, was für eine Beratung nötig ist. Ändert sich diese Erklärung, veröffentlichen wir die Änderung und ihr Inkrafttreten auf dieser Seite.",
         ],
       },
@@ -37,7 +37,7 @@ const de: LegalDict = {
           "Erforderlich — Beschreibung der gewünschten App",
           "Erforderlich — das gewünschte Paket",
           "Optional — ob Sie einen Telefonanruf wünschen (nur wenn angekreuzt)",
-          "Automatisch — Sprache und Ansichtsmodus (Pi oder Web)",
+          "Automatisch — Sprache und Ansichtsmodus",
         ],
         p2: [
           "Ihre IP-Adresse und Browserdaten können kurz in den Zugriffsprotokollen des Hosters erscheinen. Wir nutzen sie nur für den Betrieb des Dienstes und zur Missbrauchsabwehr.",
@@ -86,6 +86,7 @@ const de: LegalDict = {
       },
       {
         h: "9. Pi-Anmeldung und Zahlungen",
+        piOnly: true,
         p: [
           "Melden Sie sich im Pi Browser mit Pi an, sehen wir nur Ihren Pi-Benutzernamen. Wir fragen niemals die Wallet-Passphrase (24 Wörter) oder den privaten Schlüssel ab und speichern sie nicht.",
           "Zahlungen für zusätzliche Überarbeitungen verarbeitet Pi Network. Kartennummern oder Wallet-Geheimnisse erhalten wir nie.",
@@ -103,13 +104,13 @@ const de: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Allgemeine Geschäftsbedingungen",
-    lead: "PIWORKS STUDIO macht aus einer Idee eine Pi-App und eine Play-Store-App. Hier steht genau, wie die Arbeit läuft, was sie kostet und wem das Ergebnis gehört.",
+    lead: "{brand} macht aus einer Idee eine Website, eine Web-App und eine Play-Store-App. Hier steht genau, wie die Arbeit läuft, was sie kostet und wem das Ergebnis gehört.",
     updated: "Gültig ab 13. Dezember 2026",
     sections: [
       {
         h: "1. Zweck und Begriffe",
         p: [
-          "Diese Bedingungen regeln die Nutzung von PIWORKS STUDIO (der „Dienst“), betrieben von The More Co., Ltd. (das „Unternehmen“), sowie Rechte und Pflichten von Unternehmen und Kunde.",
+          "Diese Bedingungen regeln die Nutzung von {brand} (der „Dienst“), betrieben von The More Co., Ltd. (das „Unternehmen“), sowie Rechte und Pflichten von Unternehmen und Kunde.",
           "„Kunde“ ist, wer über den Dienst eine App anfragt oder in Auftrag gibt. „Lieferergebnis“ sind die App, Bildschirme, Code und Einstellungen, die das Unternehmen erstellt und übergibt.",
         ],
       },
@@ -117,6 +118,11 @@ const de: LegalDict = {
         h: "2. Leistungsumfang",
         p: ["Wir helfen bei Folgendem."],
         ul: [
+          "Eine One-Page-Website, Landingpage oder eine maßgeschneiderte Web-App bauen",
+          "Ihre Website in eine Handy-App umwandeln und bei Google Play veröffentlichen",
+          "Eine App mit Planung, Design, Entwicklung und 12 Sprachen erstellen",
+        ],
+        ulPi: [
           "Pi-Anmeldung und Pi-Zahlungen in Ihre bestehende Website oder App einbauen",
           "Ihre Website in eine Handy-App umwandeln und bei Google Play veröffentlichen",
           "Eine App mit Planung, Design, Entwicklung und 12 Sprachen erstellen",
@@ -134,8 +140,7 @@ const de: LegalDict = {
       {
         h: "4. Preise und Zahlung",
         p: [
-          "Die Paketpreise starten bei Einstieg ₩30,000~, Erstellung ₩99,000~ und Komplettpaket ₩250,000~. Auf einer normalen Website zahlen Sie in KRW oder USD; der Pi-Betrag wird beim Bezahlen aus diesem Basisbetrag zum aktuellen π-Kurs umgerechnet und daneben angezeigt.",
-          "In einer Pi-App zeigen wir kein KRW: Sie zahlen nur in π, umgerechnet aus demselben Basisbetrag zum aktuellen Kurs. Endbetrag und Zeitplan werden in der Beratung bestätigt.",
+          "Die Paketpreise starten bei Einstieg ₩30,000~, Erstellung ₩99,000~ und Komplettpaket ₩250,000~. Auf einer normalen Website zahlen Sie in KRW oder USD; Endbetrag und Zeitplan werden in der Beratung bestätigt.",
         ],
         pPi: [
           "Die Paketpreise sind die Basisbeträge für Einstieg, Erstellung und Komplettpaket, zum aktuellen π-Kurs umgerechnet und nur in π angezeigt.",
@@ -146,7 +151,7 @@ const de: LegalDict = {
         h: "5. Zwei enthaltene Überarbeitungen und zusätzliche Überarbeitungen",
         p: [
           "Jedes Paket enthält zwei Basis-Überarbeitungen. Eine Basis-Überarbeitung ist die Änderung von Text, Farben, Anordnung oder die Behebung eines Fehlers im vereinbarten Umfang.",
-          "Danach werden zusätzliche Funktionen oder Bildschirmänderungen pro Stück berechnet. Eine zusätzliche Überarbeitung kostet ₩10,000, der π-Betrag wird zum aktuellen Kurs umgerechnet und daneben angezeigt; in einer Pi-App zahlen Sie nur in π.",
+          "Danach werden zusätzliche Funktionen oder Bildschirmänderungen pro Stück berechnet. Eine zusätzliche Überarbeitung kostet ₩10,000.",
         ],
         pPi: [
           "Jedes Paket enthält zwei Basis-Überarbeitungen. Eine Basis-Überarbeitung ist die Änderung von Text, Farben, Anordnung oder die Behebung eines Fehlers im vereinbarten Umfang.",
@@ -162,13 +167,17 @@ const de: LegalDict = {
       {
         h: "7. Eigentum an App und Konten",
         p: [
-          "App, Domain, Pi-App und Google-Play-Konto gehören Ihnen. Wir registrieren alles unter Ihrem Konto und übertragen Ihnen die Verwaltungsrechte.",
+          "Website, Domain und Google-Play-Konto gehören Ihnen. Wir registrieren alles unter Ihrem Konto und übertragen Ihnen die Verwaltungsrechte.",
           "Den von uns geschriebenen Code dürfen Sie zum Betrieb des Lieferergebnisses frei nutzen. Open-Source-Bibliotheken behalten ihre eigenen Lizenzen.",
         ],
       },
       {
         h: "8. Unabhängiges Studio und Plattformprüfung",
         p: [
+          "Das Unternehmen ist ein unabhängiges Studio und kein offizieller Partner einer Plattform. Google Play und weitere Namen sind Marken ihrer Inhaber; eine Verbindung behaupten wir nicht.",
+          "Über die Store-Prüfung entscheidet die Plattform. Eine Zulassung oder Platzierung garantieren wir nicht.",
+        ],
+        pPi: [
           "Das Unternehmen ist ein unabhängiges Studio und kein offizieller Partner von Pi Network. Pi und Google Play sind Marken ihrer Inhaber; eine Verbindung behaupten wir nicht.",
           "Über Pi-App-Registrierung und Store-Prüfung entscheiden die Plattformen. Eine Zulassung oder Platzierung garantieren wir nicht.",
         ],

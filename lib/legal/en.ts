@@ -18,13 +18,13 @@ const en: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Privacy Policy",
-    lead: "PIWORKS STUDIO collects only the information it needs for a build inquiry, and deletes it without delay once the consultation ends.",
+    lead: "{brand} collects only the information it needs for a build inquiry, and deletes it without delay once the consultation ends.",
     updated: "Effective December 13, 2026",
     sections: [
       {
         h: "1. About this policy",
         p: [
-          "This policy explains how PIWORKS STUDIO (piworks-studio.vercel.app, the \"Service\"), operated by The More Co., Ltd. (the \"Company\"), handles the information you send through the 24-hour online inquiry form.",
+          "This policy explains how {brand} (piworks-studio.vercel.app, the \"Service\"), operated by The More Co., Ltd. (the \"Company\"), handles the information you send through the 24-hour online inquiry form.",
           "We follow applicable privacy laws and collect only what a consultation needs. If this policy changes, we post the change and its effective date on this page.",
         ],
       },
@@ -32,6 +32,14 @@ const en: LegalDict = {
         h: "2. What we collect",
         p: ["When you send an inquiry, we receive:"],
         ul: [
+          "Required — your name or business name",
+          "Required — email or phone number",
+          "Required — a description of the app you want",
+          "Required — the package you are interested in",
+          "Optional — whether you want a phone call (only if you tick it)",
+          "Automatic — your language and view mode",
+        ],
+        ulPi: [
           "Required — your name or business name",
           "Required — email or phone number",
           "Required — a description of the app you want",
@@ -86,6 +94,7 @@ const en: LegalDict = {
       },
       {
         h: "9. Pi login and payments",
+        piOnly: true,
         p: [
           "If you sign in with Pi in the Pi Browser, we see only your Pi username. We never ask for your wallet passphrase (24 words) or private key, and we do not store them.",
           "Extra revision payments are processed by Pi Network. We never receive card numbers or wallet secrets.",
@@ -103,13 +112,13 @@ const en: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Terms of Service",
-    lead: "PIWORKS STUDIO helps you turn an idea into a Pi app and a Play Store app. Here is exactly how the work runs, what it costs, and who owns the result.",
+    lead: "{brand} helps you turn an idea into a website, a web app and a Play Store app. Here is exactly how the work runs, what it costs, and who owns the result.",
     updated: "Effective December 13, 2026",
     sections: [
       {
         h: "1. Purpose and definitions",
         p: [
-          "These terms set out the conditions for using PIWORKS STUDIO (the \"Service\"), operated by The More Co., Ltd. (the \"Company\"), and the rights and duties of the Company and the client.",
+          "These terms set out the conditions for using {brand} (the \"Service\"), operated by The More Co., Ltd. (the \"Company\"), and the rights and duties of the Company and the client.",
           "\"Client\" means anyone who inquires about or commissions an app through the Service. \"Deliverable\" means the app, screens, code and settings the Company builds and hands over.",
         ],
       },
@@ -117,6 +126,11 @@ const en: LegalDict = {
         h: "2. What the Service includes",
         p: ["We help with the following."],
         ul: [
+          "Building a one-page site, a landing page or a custom web app",
+          "Turning your website into a phone app and publishing it to Google Play",
+          "Building an app with planning, design, development and 12 languages",
+        ],
+        ulPi: [
           "Adding Pi login and Pi payments to your existing website or app",
           "Turning your website into a phone app and publishing it to Google Play",
           "Building an app with planning, design, development and 12 languages",
@@ -134,8 +148,7 @@ const en: LegalDict = {
       {
         h: "4. Fees and payment",
         p: [
-          "Package prices start at Starter ₩30,000~, Build ₩99,000~ and Full package ₩250,000~. On a regular website you pay in KRW or USD, and the Pi amount is converted from that base at the live π rate when you pay and shown alongside.",
-          "Inside a Pi app we hide KRW and charge only π, converted from the same base amount at the live rate. The final amount and schedule are confirmed in the consultation.",
+          "Package prices start at Starter ₩30,000~, Build ₩99,000~ and Full package ₩250,000~. On a regular website you pay in KRW or USD, and the final amount and schedule are confirmed in the consultation.",
         ],
         pPi: [
           "Package prices are the base Starter, Build and Full package amounts converted at the live π rate and shown in π only.",
@@ -146,7 +159,7 @@ const en: LegalDict = {
         h: "5. Two included revisions and extra revisions",
         p: [
           "Every package includes two basic revisions. A basic revision means changing wording, colours, layout or fixing a defect within the agreed scope.",
-          "After that, added features or screen changes are paid per item. One extra revision is ₩10,000, with the π amount converted at the live rate and shown alongside; inside a Pi app you pay in π only.",
+          "After that, added features or screen changes are paid per item. One extra revision is ₩10,000.",
         ],
         pPi: [
           "Every package includes two basic revisions. A basic revision means changing wording, colours, layout or fixing a defect within the agreed scope.",
@@ -162,6 +175,10 @@ const en: LegalDict = {
       {
         h: "7. Who owns the app and the accounts",
         p: [
+          "The app, domain and Google Play account belong to you. We register everything under your account and give you the admin rights.",
+          "You may freely use the code we write to run the deliverable. Open-source libraries we use keep their own licences.",
+        ],
+        pPi: [
           "The app, domain, Pi app and Google Play account belong to you. We register everything under your account and give you the admin rights.",
           "You may freely use the code we write to run the deliverable. Open-source libraries we use keep their own licences.",
         ],
@@ -169,6 +186,10 @@ const en: LegalDict = {
       {
         h: "8. Independent studio and platform review",
         p: [
+          "The Company is an independent studio. Google Play is a trademark of Google LLC, and we claim no affiliation with it.",
+          "Store review is decided by the platform. We do not guarantee approval or ranking.",
+        ],
+        pPi: [
           "The Company is an independent studio, not an official partner of Pi Network. Pi and Google Play are trademarks of their owners, and we claim no affiliation with them.",
           "Pi app registration and store review are decided by the platforms. We do not guarantee approval or ranking.",
         ],

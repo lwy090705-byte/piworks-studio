@@ -4,7 +4,7 @@ const de: Dict = {
   code: "de",
   label: "Deutsch",
   meta: {
-    title: "PIWORKS STUDIO — Hilfe beim Bau von Pi- und Play-Store-Apps",
+    title: "{brand} — Hilfe beim Bau von Pi- und Play-Store-Apps",
     desc: "Von Pi-Anmeldung und -Zahlung bis zur Registrierung bei Pi und Veröffentlichung bei Google Play. Sie bringen die Idee, wir bauen sie mit Ihnen. 12 Sprachen · Online-Annahme rund um die Uhr.",
   },
   nav: {
@@ -189,6 +189,86 @@ const de: Dict = {
     paySuccess: "Zahlung abgeschlossen. Wir melden uns in Reihenfolge.",
     payFail: "Die Zahlung wurde nicht abgeschlossen. Bitte gleich noch einmal versuchen.",
     addonHint: "Nutzen Sie das bei einem laufenden Projekt.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Websites, Web-Apps und Play-Store-Apps",
+      desc: "Von der One-Page-Website oder Landingpage bis zur maßgeschneiderten Web-App und der Veröffentlichung bei Google Play. Sie bringen die Idee, wir bauen sie mit Ihnen. 12 Sprachen · Online-Annahme rund um die Uhr.",
+    },
+    nav: { sub: "Websites, Web-Apps und Play-Store-Apps" },
+    hero: {
+      eyebrow: "4 eigene Apps im Betrieb · Ganz ohne Programmieren",
+      l2: "wir bringen sie bis zur fertigen Website oder App",
+      sub: "Von der One-Page-Website bis zur Web-App mit Buchungen und Anfragen, dazu die Veröffentlichung bei Google Play – Planung, Design, Sprachen und Zahlung an einem Ort.",
+      note: "Angebot kostenlos · 24 h Annahme",
+    },
+    quote: {
+      platforms: ["Website · Landing", "Play-Store-App", "Website + App"],
+      features: ["Buchung & Anfrage", "12 Sprachen", "Werbeplätze", "Admin-Bereich"],
+      note: "Antippen und rechnen",
+    },
+    pf: {
+      badge: "App Studio Platz 8",
+      items: [
+        { name: "Schicksal & Tarot", desc: "Horoskop, Tarot und Traumdeutung in 12 Sprachen" },
+        { name: "Hamjjippang!", desc: "Arcade mit 1-Minuten-Denkspielen und Minigames" },
+        { name: "Global Robot Hub", desc: "Roboter wählen und Angebote vergleichen" },
+        { name: "World Travel", desc: "Reiseziele und Flüge an einem Ort finden" },
+      ],
+    },
+    pkg: {
+      descs: [
+        [
+          "Eine One-Page-Website oder Landingpage, für Sie gebaut",
+          "Wir machen aus Ihrer bestehenden Website eine Handy-App",
+        ],
+        [
+          "Eine maßgeschneiderte Website oder Web-App mit Buchung, Anfrage und 12 Sprachen",
+          "Ohne Fachjargon: Sie sehen die Bildschirmentwürfe vor dem Start",
+        ],
+        ["Website oder Web-App und Play-Store-App gleichzeitig veröffentlicht", "Werbeflächen und Admin-Bereich eingerichtet"],
+      ],
+    },
+    policy: {
+      items: [
+        "Jedes Paket enthält 2 Basisänderungen",
+        "Danach werden Zusätze einzeln berechnet",
+        "Annahme rund um die Uhr, Bearbeitung in Reihenfolge",
+        "Normale Websites zahlen Sie in Won oder Dollar",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Online-Annahme 24 h", d: "Schreiben Sie jederzeit, auch nachts." },
+        { t: "Angebot und Entwurf", d: "Sie sehen die Bildschirmentwürfe vor der Zahlung." },
+        { t: "Bauen und Funktionen verbinden", d: "Wir prüfen jeden Schritt: Buchung, Zahlung, Sprachen." },
+        { t: "Fertigstellen und veröffentlichen", d: "Wir veröffentlichen mit Ihrem eigenen Konto." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "Wie lange dauert eine App?",
+          a: "Einstieg am selben Tag bis 1 Tag, Erstellung 2–4 Tage, Komplettpaket 3–5 Tage. Die Store-Prüfung ist nicht enthalten; komplexe Arbeit kann etwas länger dauern, den Zeitplan bestätigen wir vor dem Start.",
+        },
+        {
+          q: "Wie viele Änderungen sind drin?",
+          a: "Zwei Basisänderungen in jedem Paket. Danach werden Zusätze einzeln berechnet.",
+        },
+        {
+          q: "Wie wird bezahlt?",
+          a: "Normale Websites zahlen Sie in Won oder Dollar, per Überweisung oder Karte. Der genaue Betrag und der Zeitplan werden in der Beratung bestätigt.",
+        },
+        {
+          q: "Wem gehört die App?",
+          a: "Ihnen. App und Konten werden mit Ihrem Konto registriert, die Verwaltungsrechte bleiben bei Ihnen.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Websites, Web-Apps und Play-Store-Apps",
+      disclaimer: "Ein unabhängiges Studio. Google Play ist eine Marke von Google LLC.",
+    },
   },
 };
 

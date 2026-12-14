@@ -18,13 +18,13 @@ const pt: LegalDict = {
   privacy: {
     eyebrow: "LEGAL · PRIVACY",
     title: "Política de privacidade",
-    lead: "A PIWORKS STUDIO coleta apenas as informações necessárias para uma consulta de criação e as apaga assim que a consulta termina.",
+    lead: "{brand} coleta apenas as informações necessárias para uma consulta de criação e as apaga assim que a consulta termina.",
     updated: "Em vigor em 13 de dezembro de 2026",
     sections: [
       {
         h: "1. Abrangência",
         p: [
-          "Esta política explica como a PIWORKS STUDIO (piworks-studio.vercel.app, o «Serviço»), operada pela The More Co., Ltd. (a «Empresa»), trata os dados que você envia pelo formulário de consulta disponível 24 horas.",
+          "Esta política explica como {brand} (piworks-studio.vercel.app, o «Serviço»), operada pela The More Co., Ltd. (a «Empresa»), trata os dados que você envia pelo formulário de consulta disponível 24 horas.",
           "Seguimos as leis de privacidade aplicáveis e coletamos apenas o necessário para a consulta. Se esta política mudar, publicamos a alteração e sua data de vigência nesta página.",
         ],
       },
@@ -37,7 +37,7 @@ const pt: LegalDict = {
           "Obrigatório — descrição do app que você quer",
           "Obrigatório — o pacote de interesse",
           "Opcional — se quer uma ligação (somente se marcar)",
-          "Automático — idioma e modo de exibição (Pi ou web)",
+          "Automático — idioma e modo de exibição",
         ],
         p2: [
           "Seu endereço IP e dados do navegador podem aparecer brevemente nos registros do provedor de hospedagem. Usamos isso apenas para operar o Serviço e evitar abusos.",
@@ -86,6 +86,7 @@ const pt: LegalDict = {
       },
       {
         h: "9. Login e pagamentos com Pi",
+        piOnly: true,
         p: [
           "Se você entrar com Pi no Pi Browser, vemos apenas seu nome de usuário Pi. Nunca pedimos nem guardamos a frase de recuperação da carteira (24 palavras) ou a chave privada.",
           "Os pagamentos de revisões extras são processados pela Pi Network. Nunca recebemos número de cartão ou segredos da carteira.",
@@ -103,13 +104,13 @@ const pt: LegalDict = {
   terms: {
     eyebrow: "LEGAL · TERMS",
     title: "Termos de serviço",
-    lead: "A PIWORKS STUDIO transforma uma ideia em app para Pi e app para a Play Store. Aqui está como o trabalho funciona, quanto custa e de quem é o resultado.",
+    lead: "{brand} transforma uma ideia em site, web app e app para a Play Store. Aqui está como o trabalho funciona, quanto custa e de quem é o resultado.",
     updated: "Em vigor em 13 de dezembro de 2026",
     sections: [
       {
         h: "1. Objetivo e definições",
         p: [
-          "Estes termos regem o uso da PIWORKS STUDIO (o «Serviço»), operada pela The More Co., Ltd. (a «Empresa»), e os direitos e deveres da Empresa e do cliente.",
+          "Estes termos regem o uso de {brand} (o «Serviço»), operada pela The More Co., Ltd. (a «Empresa»), e os direitos e deveres da Empresa e do cliente.",
           "«Cliente» é quem consulta ou contrata um app pelo Serviço. «Entrega» é o app, as telas, o código e as configurações que a Empresa cria e entrega.",
         ],
       },
@@ -117,6 +118,11 @@ const pt: LegalDict = {
         h: "2. O que o Serviço inclui",
         p: ["Ajudamos com o seguinte."],
         ul: [
+          "Criar um site de uma página, landing page ou web app sob medida",
+          "Transformar seu site em app de celular e publicar no Google Play",
+          "Criar um app com planejamento, design, desenvolvimento e 12 idiomas",
+        ],
+        ulPi: [
           "Adicionar login e pagamentos Pi ao seu site ou app",
           "Transformar seu site em app de celular e publicar no Google Play",
           "Criar um app com planejamento, design, desenvolvimento e 12 idiomas",
@@ -134,8 +140,7 @@ const pt: LegalDict = {
       {
         h: "4. Preços e pagamento",
         p: [
-          "Os preços partem de Inicial ₩30,000~, Criação ₩99,000~ e Pacote completo ₩250,000~. Em um site comum o pagamento é em KRW ou USD, e o valor em Pi é convertido dessa base pela cotação π ao vivo no pagamento e mostrado ao lado.",
-          "Dentro de um app Pi não mostramos KRW: o pagamento é somente em π, convertido da mesma base pela cotação ao vivo. O valor final e o cronograma são confirmados na consulta.",
+          "Os preços partem de Inicial ₩30,000~, Criação ₩99,000~ e Pacote completo ₩250,000~. Em um site comum o pagamento é em KRW ou USD, e o valor final e o cronograma são confirmados na consulta.",
         ],
         pPi: [
           "Os preços são os valores base de Inicial, Criação e Pacote completo convertidos pela cotação π ao vivo e mostrados somente em π.",
@@ -146,7 +151,7 @@ const pt: LegalDict = {
         h: "5. Duas revisões incluídas e revisões extras",
         p: [
           "Todos os pacotes incluem duas revisões básicas. Revisão básica é alterar textos, cores, layout ou corrigir um defeito dentro do escopo combinado.",
-          "Depois disso, funções adicionais ou mudanças de tela são cobradas por item. Uma revisão extra custa ₩10,000, com o valor em π convertido pela cotação ao vivo e mostrado ao lado; no app Pi o pagamento é somente em π.",
+          "Depois disso, funções adicionais ou mudanças de tela são cobradas por item. Uma revisão extra custa ₩10,000.",
         ],
         pPi: [
           "Todos os pacotes incluem duas revisões básicas. Revisão básica é alterar textos, cores, layout ou corrigir um defeito dentro do escopo combinado.",
@@ -162,13 +167,17 @@ const pt: LegalDict = {
       {
         h: "7. Dono do app e das contas",
         p: [
-          "O app, o domínio, o app Pi e a conta do Google Play são seus. Registramos tudo na sua conta e entregamos os direitos de administração.",
+          "O site, o domínio e a conta do Google Play são seus. Registramos tudo na sua conta e entregamos os direitos de administração.",
           "Você pode usar livremente o código que escrevemos para operar a entrega. Bibliotecas de código aberto mantêm suas próprias licenças.",
         ],
       },
       {
         h: "8. Estúdio independente e análise das plataformas",
         p: [
+          "A Empresa é um estúdio independente, não um parceiro oficial de nenhuma plataforma. Google Play e outros nomes são marcas de seus titulares, e não alegamos vínculo com eles.",
+          "A análise da loja é decidida pela plataforma. Não garantimos aprovação nem posição.",
+        ],
+        pPi: [
           "A Empresa é um estúdio independente, não um parceiro oficial da Pi Network. Pi e Google Play são marcas de seus titulares, e não alegamos vínculo com eles.",
           "O registro no Pi e a análise da loja são decididos pelas plataformas. Não garantimos aprovação nem posição.",
         ],

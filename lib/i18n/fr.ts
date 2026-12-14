@@ -4,7 +4,7 @@ const fr: Dict = {
   code: "fr",
   label: "Français",
   meta: {
-    title: "PIWORKS STUDIO — Aide pour créer des apps Pi et Play Store",
+    title: "{brand} — Aide pour créer des apps Pi et Play Store",
     desc: "De l'ajout de la connexion et des paiements Pi à l'enregistrement sur Pi et à la publication sur Google Play. Vous apportez l'idée, nous la réalisons avec vous. 12 langues · Accueil en ligne 24 h/24.",
   },
   nav: {
@@ -189,6 +189,83 @@ const fr: Dict = {
     paySuccess: "Paiement terminé. Nous revenons vers vous dans l'ordre d'arrivée.",
     payFail: "Le paiement n'a pas abouti. Réessayez dans un instant.",
     addonHint: "À utiliser lorsque vous avez un projet en cours.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Sites, web apps et apps Play Store",
+      desc: "D'un site one-page ou d'une landing page à une web app sur mesure et une publication sur Google Play. Vous apportez l'idée, nous la réalisons avec vous. 12 langues · Accueil en ligne 24 h/24.",
+    },
+    nav: { sub: "Sites, web apps et apps Play Store" },
+    hero: {
+      eyebrow: "4 apps développées et gérées par nous · Sans coder",
+      l2: "nous allons jusqu'au site ou à l'app finie",
+      sub: "D'un site one-page à une web app avec réservation et formulaire de contact, puis une publication sur Google Play : projet, design, langues et paiement au même endroit.",
+      note: "Devis gratuit · accueil 24 h/24",
+    },
+    quote: {
+      platforms: ["Site · landing", "App Play Store", "Site + app"],
+      features: ["Formulaires réservation", "12 langues", "Emplacements pub", "Écran d'admin"],
+      note: "Touchez, c'est calculé",
+    },
+    pf: {
+      badge: "App Studio n° 8",
+      items: [
+        { name: "Destin & Tarot", desc: "Horoscope, tarot et rêves en 12 langues" },
+        { name: "Hamjjippang !", desc: "Une arcade de jeux cérébraux d'une minute" },
+        { name: "Global Robot Hub", desc: "Choisissez des robots et comparez les devis" },
+        { name: "World Travel", desc: "Trouvez destinations et vols au même endroit" },
+      ],
+    },
+    pkg: {
+      descs: [
+        ["Un site one-page ou une landing page, réalisé pour vous", "Nous transformons votre site existant en app mobile"],
+        [
+          "Un site ou une web app sur mesure avec réservation, contact et 12 langues",
+          "Sans jargon : vous voyez les maquettes avant de commencer",
+        ],
+        ["Un site ou une web app publiés en même temps qu'une app Play Store", "Emplacements pub et écran d'admin configurés"],
+      ],
+    },
+    policy: {
+      items: [
+        "Chaque formule comprend 2 retouches de base",
+        "Ensuite, les ajouts sont facturés à l'unité",
+        "Accueil 24 h/24 et travail dans l'ordre d'arrivée",
+        "Un site classique se paie en wons ou en dollars",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Accueil en ligne 24 h/24", d: "Écrivez quand vous voulez, même la nuit." },
+        { t: "Devis et maquettes", d: "Vous voyez les écrans avant de payer." },
+        { t: "Création et connexion des fonctions", d: "Chaque étape est vérifiée : réservation, paiement, langues." },
+        { t: "Fin et publication", d: "Nous publions avec votre propre compte." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "Combien de temps pour une app ?",
+          a: "Découverte le jour même ou 1 jour, Création 2–4 jours, Formule complète 3–5 jours. Le délai d'examen du store n'est pas inclus ; un projet complexe peut prendre un peu plus et nous confirmons le planning avant de commencer.",
+        },
+        {
+          q: "Combien de retouches ?",
+          a: "Deux retouches de base dans chaque formule. Ensuite, les ajouts sont facturés à l'unité.",
+        },
+        {
+          q: "Comment payer ?",
+          a: "Un site classique se paie en wons ou en dollars, par virement ou carte. Le montant exact et le planning sont confirmés lors du conseil.",
+        },
+        {
+          q: "À qui appartient l'app ?",
+          a: "À vous. L'app et les comptes sont enregistrés avec votre compte et vous gardez le contrôle.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Sites, web apps et apps Play Store",
+      disclaimer: "Studio indépendant. Google Play est une marque de Google LLC.",
+    },
   },
 };
 

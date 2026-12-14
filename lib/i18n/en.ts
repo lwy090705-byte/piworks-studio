@@ -4,7 +4,7 @@ const en: Dict = {
   code: "en",
   label: "English",
   meta: {
-    title: "PIWORKS STUDIO — Help building Pi and Play Store apps",
+    title: "{brand} — Help building Pi and Play Store apps",
     desc: "From adding Pi login and payments to registering on Pi and publishing to Google Play. You bring the idea, we build it with you. 12 languages · 24/7 online intake.",
   },
   nav: {
@@ -189,6 +189,86 @@ const en: Dict = {
     paySuccess: "Payment complete. We'll follow up in queue order.",
     payFail: "Payment didn't finish. Please try again shortly.",
     addonHint: "Use this when you have a project in progress.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Websites, web apps and Play Store apps",
+      desc: "From a one-page site or landing page to a custom web app and a Play Store release. You bring the idea, we build it with you. 12 languages · 24/7 online intake.",
+    },
+    nav: { sub: "Websites, web apps and Play Store apps" },
+    hero: {
+      eyebrow: "4 live apps of our own · No coding needed",
+      l2: "we'll take it to a finished site or app",
+      sub: "From a one-page site to a web app with bookings and inquiries, and a release on Google Play — planning, design, languages and payment, all in one place.",
+      note: "Free quote · open 24/7",
+    },
+    quote: {
+      platforms: ["Site · landing", "Play Store app", "Site + app"],
+      features: ["Booking & inquiry forms", "12 languages", "Ad slots", "Admin screen"],
+      note: "Tap and it calculates",
+    },
+    pf: {
+      badge: "App Studio #8",
+      items: [
+        { name: "Destiny & Tarot", desc: "Fortunes, tarot and dream readings in 12 languages" },
+        { name: "Hamjjippang!", desc: "An arcade of 1-minute brain games and mini games" },
+        { name: "Global Robot Hub", desc: "Pick robots and compare quotes" },
+        { name: "World Travel", desc: "Find destinations and flights in one place" },
+      ],
+    },
+    pkg: {
+      descs: [
+        [
+          "A one-page site or landing page, built for you",
+          "We turn your existing site into a phone app",
+        ],
+        [
+          "A custom site or web app with booking and inquiry features and 12 languages",
+          "No coding jargon: you see screen designs before we start",
+        ],
+        ["A site or web app released together with a Play Store app", "Ad slots and an admin screen set up for you"],
+      ],
+    },
+    policy: {
+      items: [
+        "Every package includes 2 basic revisions",
+        "Further features or changes are paid per item",
+        "Intake is open 24/7 and work follows the queue order",
+        "Regular websites are paid in KRW or USD",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "24/7 online intake", d: "Leave a note any time, even late at night." },
+        { t: "Quote and screen design", d: "You see screen designs before paying." },
+        { t: "Build and connect features", d: "We check each step — booking forms, payment and languages." },
+        { t: "Finish and publish", d: "We publish under your own account." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "How long does an app take?",
+          a: "Starter same day–1 day, Build 2–4 days, Full package 3–5 days. These exclude store review time; complex work can take a little longer, and we confirm the schedule before starting.",
+        },
+        {
+          q: "How many revisions do I get?",
+          a: "Two basic revisions are included in every package. After that, extra features or changes are paid per item.",
+        },
+        {
+          q: "How do I pay?",
+          a: "Regular websites can be paid in KRW or USD, by bank transfer or card. The exact amount and schedule are confirmed in the consultation.",
+        },
+        {
+          q: "Who owns the app?",
+          a: "You do. The app and accounts are registered under your account, and you keep admin rights.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Websites, web apps and Play Store apps",
+      disclaimer: "An independent studio. Google Play is a trademark of Google LLC.",
+    },
   },
 };
 

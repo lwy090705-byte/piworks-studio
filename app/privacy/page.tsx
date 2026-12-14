@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal-page";
+import { brandOf } from "@/lib/brand";
 import { getLegalContext } from "@/lib/legal/context";
 
 type Props = {
@@ -7,12 +8,17 @@ type Props = {
 };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { dict } = await getLegalContext(await searchParams);
+  const { dict, piMode } = await getLegalContext(await searchParams);
+  const brand = brandOf(piMode);
   return {
-    title: `${dict.privacy.title} — PIWORKS STUDIO`,
-    description: dict.privacy.lead,
+    title: `${dict.privacy.title} — ${brand.name}`,
+    description: dict.privacy.lead.split("{brand}").join(brand.name),
+    applicationName: brand.name,
     alternates: { canonical: "/privacy" },
     robots: { index: true, follow: true },
+    ...(piMode
+      ? {}
+      : { icons: { icon: "/icon-web.svg", shortcut: "/icon-web.svg", apple: "/icon-web.svg" } }),
   };
 }
 

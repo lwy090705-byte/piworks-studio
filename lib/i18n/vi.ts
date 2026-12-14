@@ -4,7 +4,7 @@ const vi: Dict = {
   code: "vi",
   label: "Tiếng Việt",
   meta: {
-    title: "PIWORKS STUDIO — Hỗ trợ làm ứng dụng Pi và Play Store",
+    title: "{brand} — Hỗ trợ làm ứng dụng Pi và Play Store",
     desc: "Từ gắn đăng nhập và thanh toán Pi đến đăng ký ứng dụng trên Pi và phát hành lên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 12 ngôn ngữ · Nhận yêu cầu 24/7.",
   },
   nav: {
@@ -189,6 +189,86 @@ const vi: Dict = {
     paySuccess: "Thanh toán xong. Chúng tôi sẽ liên hệ theo thứ tự.",
     payFail: "Thanh toán chưa xong. Vui lòng thử lại sau ít phút.",
     addonHint: "Dùng khi bạn đang có dự án đang làm.",
+  },
+  web: {
+    meta: {
+      title: "{brand} — Website, web app và ứng dụng Play Store",
+      desc: "Từ website một trang hoặc landing page đến web app làm riêng và phát hành trên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 12 ngôn ngữ · Nhận yêu cầu 24/7.",
+    },
+    nav: { sub: "Website, web app và ứng dụng Play Store" },
+    hero: {
+      eyebrow: "Tự vận hành 4 ứng dụng · Không cần biết lập trình",
+      l2: "chúng ta đưa đến website hoặc ứng dụng hoàn chỉnh",
+      sub: "Từ website một trang đến web app có đặt lịch và liên hệ, rồi phát hành trên Google Play — kế hoạch, thiết kế, ngôn ngữ và thanh toán ở cùng một nơi.",
+      note: "Tư vấn·báo giá miễn phí · nhận 24/7",
+    },
+    quote: {
+      platforms: ["Website · landing", "Ứng dụng Play Store", "Website + ứng dụng"],
+      features: ["Đặt lịch & liên hệ", "12 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
+      note: "Chạm là tính ngay",
+    },
+    pf: {
+      badge: "App Studio hạng 8",
+      items: [
+        { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 12 ngôn ngữ" },
+        { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
+        { name: "Global Robot Hub", desc: "Chọn robot và so sánh báo giá" },
+        { name: "World Travel", desc: "Tìm điểm đến và vé máy bay ở một nơi" },
+      ],
+    },
+    pkg: {
+      descs: [
+        [
+          "Làm website một trang hoặc landing page cho bạn",
+          "Chuyển trang web hiện có thành ứng dụng điện thoại",
+        ],
+        [
+          "Website hoặc web app làm riêng với đặt lịch, liên hệ và 12 ngôn ngữ",
+          "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu",
+        ],
+        ["Website hoặc web app và ứng dụng Play Store phát hành cùng lúc", "Cài sẵn vị trí quảng cáo và trang quản trị"],
+      ],
+    },
+    policy: {
+      items: [
+        "Mọi gói đều gồm 2 lần sửa cơ bản",
+        "Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần",
+        "Nhận yêu cầu 24/7 và làm theo thứ tự nhận",
+        "Trang web thường trả bằng won hoặc đô la",
+      ],
+    },
+    process: {
+      steps: [
+        { t: "Nhận yêu cầu 24/7", d: "Gửi bất cứ lúc nào, kể cả ban đêm." },
+        { t: "Báo giá và thiết kế", d: "Bạn xem thiết kế màn hình trước khi trả tiền." },
+        { t: "Làm và gắn tính năng", d: "Kiểm tra từng bước: đặt lịch, thanh toán, ngôn ngữ." },
+        { t: "Hoàn thiện và phát hành", d: "Chúng tôi đăng bằng chính tài khoản của bạn." },
+      ],
+    },
+    faq: {
+      items: [
+        {
+          q: "Làm một ứng dụng mất bao lâu?",
+          a: "Khởi đầu trong ngày – 1 ngày, Sáng tạo 2–4 ngày, Gói trọn bộ 3–5 ngày. Không gồm thời gian duyệt cửa hàng; việc phức tạp có thể lâu hơn và chúng tôi xác nhận lịch trước khi bắt đầu.",
+        },
+        {
+          q: "Được sửa mấy lần?",
+          a: "Hai lần sửa cơ bản trong mọi gói. Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần.",
+        },
+        {
+          q: "Thanh toán thế nào?",
+          a: "Trang web thường trả bằng won hoặc đô la, qua chuyển khoản hoặc thẻ. Số tiền và lịch chính xác được xác nhận khi tư vấn.",
+        },
+        {
+          q: "Ai là chủ ứng dụng?",
+          a: "Là bạn. Ứng dụng và tài khoản đăng ký bằng tài khoản của bạn, quyền quản lý cũng thuộc về bạn.",
+        },
+      ],
+    },
+    footer: {
+      tagline: "Website, web app và ứng dụng Play Store",
+      disclaimer: "Studio độc lập. Google Play là thương hiệu của Google LLC.",
+    },
   },
 };
 
