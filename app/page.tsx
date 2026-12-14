@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Studio from "@/components/studio";
 import { brandOf, fillBrand } from "@/lib/brand";
 import { forMode, getDict, pickLang } from "@/lib/i18n";
+import { resolvePiMode } from "@/lib/pi-mode";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -11,12 +12,16 @@ type Props = {
 async function resolve(searchParams: Props["searchParams"]) {
   const sp = await searchParams;
   const h = await headers();
-  const ua = h.get("user-agent") ?? "";
   const modeParam = typeof sp.mode === "string" ? sp.mode : "";
   const langParam = typeof sp.lang === "string" ? sp.lang : "";
 
-  const piMode =
-    modeParam === "pi" ? true : modeParam === "web" ? false : /pibrowser|pi\sbrowser/i.test(ua);
+  // The host decides for share scrapers (KakaoTalk, Slack, …) that send no Pi user agent:
+  // every mainnet/PiNet address always speaks as PIWORKS STUDIO unless ?mode=web says otherwise.
+  const piMode = resolvePiMode({
+    modeParam,
+    ua: h.get("user-agent") ?? "",
+    host: h.get("x-forwarded-host") ?? h.get("host") ?? "",
+  });
 
   const dict = forMode(getDict(langParam || pickLang(h.get("accept-language"))), piMode);
   return { piMode, modeParam, dict };
@@ -40,7 +45,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description: dict.meta.desc,
       siteName: brand.name,
       type: "website",
-      images: [piMode ? "/shots/tarot_full.png" : "/shots/tarot_web.png"],
+      images: [
+        {
+          url: piMode ? "/og-piworks.jpg" : "/og-appworks.jpg",
+          width: 1200,
+          height: 630,
+          alt: piMode ? "PIWORKS STUDIO — π 앱·웹앱 제작" : "APPWORKS STUDIO — 홈페이지·웹앱 제작",
+        },
+      ],
     },
   };
 }

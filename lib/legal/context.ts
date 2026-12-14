@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { pickLang } from "@/lib/i18n";
+import { resolvePiMode } from "@/lib/pi-mode";
 import { getLegal, type LegalDict } from "./index";
 
 export type LegalContext = {
@@ -15,12 +16,14 @@ export async function getLegalContext(
   sp: Record<string, string | string[] | undefined>,
 ): Promise<LegalContext> {
   const h = await headers();
-  const ua = h.get("user-agent") ?? "";
   const modeParam = typeof sp.mode === "string" ? sp.mode : "";
   const langParam = typeof sp.lang === "string" ? sp.lang : "";
 
-  const piMode =
-    modeParam === "pi" ? true : modeParam === "web" ? false : /pibrowser|pi\sbrowser/i.test(ua);
+  const piMode = resolvePiMode({
+    modeParam,
+    ua: h.get("user-agent") ?? "",
+    host: h.get("x-forwarded-host") ?? h.get("host") ?? "",
+  });
 
   const dict = getLegal(langParam || pickLang(h.get("accept-language")));
 
