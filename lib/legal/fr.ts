@@ -117,12 +117,12 @@ const fr: LegalDict = {
         ul: [
           "Un site one-page, une landing page ou une web app sur mesure",
           "Transformer votre site en application mobile et la publier sur Google Play",
-          "Créer une application avec conception, design, développement et 12 langues",
+          "Créer une application avec conception, design, développement et 17 langues",
         ],
         ulPi: [
           "Ajouter la connexion et les paiements Pi à votre site ou application existant",
           "Transformer votre site en application mobile et la publier sur Google Play",
-          "Créer une application avec conception, design, développement et 12 langues",
+          "Créer une application avec conception, design, développement et 17 langues",
           "Vous accompagner pour l'enregistrement sur Pi et le dépôt en boutique",
         ],
         p2: ["La consultation et le devis sont gratuits."],

@@ -117,12 +117,12 @@ const de: LegalDict = {
         ul: [
           "Eine One-Page-Website, Landingpage oder eine maßgeschneiderte Web-App bauen",
           "Ihre Website in eine Handy-App umwandeln und bei Google Play veröffentlichen",
-          "Eine App mit Planung, Design, Entwicklung und 12 Sprachen erstellen",
+          "Eine App mit Planung, Design, Entwicklung und 17 Sprachen erstellen",
         ],
         ulPi: [
           "Pi-Anmeldung und Pi-Zahlungen in Ihre bestehende Website oder App einbauen",
           "Ihre Website in eine Handy-App umwandeln und bei Google Play veröffentlichen",
-          "Eine App mit Planung, Design, Entwicklung und 12 Sprachen erstellen",
+          "Eine App mit Planung, Design, Entwicklung und 17 Sprachen erstellen",
           "Unterstützung bei der Pi-App-Registrierung und der Store-Einreichung",
         ],
         p2: ["Beratung und Angebot sind kostenlos."],

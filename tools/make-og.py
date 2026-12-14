@@ -123,7 +123,7 @@ def card_piworks() -> Image.Image:
     f2 = font(33)
     d.text((x, 328), "홈페이지 · 웹앱 · 플레이스토어 앱", font=f2, fill=INK_SOFT)
     f3 = font(28)
-    d.text((x, 384), "π 결제 · 12개국어 · 24시간 접수", font=f3, fill=MUTED)
+    d.text((x, 384), "π 결제 · 17개국어 · 24시간 접수", font=f3, fill=MUTED)
 
     # Bottom chips.
     chips = ["아이디어 → 출시까지", "직접 만든 앱 4종", "코딩 없이 OK"]
@@ -156,7 +156,7 @@ def card_appworks() -> Image.Image:
     d.line([(x, 292), (x + 132, 292)], fill=GOLD_DEEP, width=4)
 
     d.text((x, 328), "홈페이지 · 예약·문의 웹앱", font=font(33), fill=INK_SOFT)
-    d.text((x, 384), "기획 · 디자인 · 12개국어 · 결제 연동", font=font(28), fill=MUTED)
+    d.text((x, 384), "기획 · 디자인 · 17개국어 · 결제 연동", font=font(28), fill=MUTED)
 
     chips = ["24시간 견적 접수", "직접 만든 앱 4종", "코딩 없이 OK"]
     cx, cy = x, 476

@@ -22,10 +22,12 @@ export function brandOf(piMode: boolean): Brand {
  * The two deployments of the same code:
  * - pi: the Pi Browser / Pi App Studio address.
  * - web: the store-facing address that carries no Pi reference of its own.
+ * Both names serve the same deployment; `web` points at the address that actually opens,
+ * because legal copy prints it and `appworks-studio.vercel.app` returns 404.
  */
 export const SITE_URLS: { pi: string; web: string } = {
   pi: "https://piworks-studio.vercel.app",
-  web: "https://appworks-studio.vercel.app",
+  web: "https://piworks-studio.vercel.app",
 };
 
 /** The Pi deployment's address, also the host written in the original legal copy. */

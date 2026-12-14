@@ -117,12 +117,12 @@ const vi: LegalDict = {
         ul: [
           "Làm website một trang, landing page hoặc web app làm riêng",
           "Chuyển website thành ứng dụng điện thoại và phát hành trên Google Play",
-          "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 12 ngôn ngữ",
+          "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 17 ngôn ngữ",
         ],
         ulPi: [
           "Gắn đăng nhập và thanh toán Pi vào website hoặc ứng dụng có sẵn",
           "Chuyển website thành ứng dụng điện thoại và phát hành trên Google Play",
-          "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 12 ngôn ngữ",
+          "Làm ứng dụng gồm lên kế hoạch, thiết kế, lập trình và 17 ngôn ngữ",
           "Hỗ trợ đăng ký ứng dụng Pi và gửi lên cửa hàng",
         ],
         p2: ["Tư vấn và báo giá miễn phí."],

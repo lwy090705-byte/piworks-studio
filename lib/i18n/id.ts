@@ -5,7 +5,7 @@ const id: Dict = {
   label: "Bahasa Indonesia",
   meta: {
     title: "{brand} — Bantuan membuat aplikasi Pi",
-    desc: "Dari memasang login dan pembayaran Pi sampai mendaftarkan aplikasi di Pi. Anda beri ide, kami buat bersama. 12 bahasa · Penerimaan online 24 jam.",
+    desc: "Dari memasang login dan pembayaran Pi sampai mendaftarkan aplikasi di Pi. Anda beri ide, kami buat bersama. 17 bahasa · Penerimaan online 24 jam.",
   },
   nav: {
     sub: "Bantuan membuat aplikasi Pi dan web",
@@ -31,7 +31,7 @@ const id: Dict = {
     platforms: ["Aplikasi khusus Pi", "Web responsif Pi", "Keduanya"],
     featureLabel: "Fitur",
     featureHint: "Hanya yang perlu",
-    features: ["Login & bayar Pi", "12 bahasa", "Slot iklan", "Layar admin"],
+    features: ["Login & bayar Pi", "17 bahasa", "Slot iklan", "Layar admin"],
     totalLabel: "Perkiraan total",
     totalNote: "untuk 3–5 layar",
     baseLabel: "Dasar",
@@ -56,7 +56,7 @@ const id: Dict = {
     band: ["Penerimaan online 24 jam", "Dikerjakan sesuai urutan", "Bisa konsultasi telepon"],
     stats: [
       { n: "4", l: "aplikasi buatan kami" },
-      { n: "12", l: "bahasa" },
+      { n: "17", l: "bahasa" },
       { n: "2", l: "revisi gratis" },
     ],
   },
@@ -80,7 +80,7 @@ const id: Dict = {
     open: "Coba",
     badge: "Pi App Studio · Aktif",
     items: [
-      { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 12 bahasa" },
+      { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 17 bahasa" },
       { name: "Hamjjippang!", desc: "Arkade game otak 1 menit dan minigame" },
       { name: "Global Robot Hub", desc: "Pilih robot dan bandingkan penawaran" },
       { name: "Pi World Travel", desc: "Cari tujuan wisata dengan harga π langsung" },
@@ -98,7 +98,7 @@ const id: Dict = {
         "Kami ubah ide Anda menjadi aplikasi responsif Pi",
       ],
       [
-        "Cukup jelaskan dengan kata-kata — rencana, desain, 12 bahasa, dan pembayaran Pi jadi aplikasi siap pakai",
+        "Cukup jelaskan dengan kata-kata — rencana, desain, 17 bahasa, dan pembayaran Pi jadi aplikasi siap pakai",
         "Tanpa istilah coding: Anda melihat rancangan layar sebelum mulai",
       ],
       [
@@ -188,7 +188,7 @@ const id: Dict = {
       },
     ],
   },
-  trust: ["Pembayaran nyata berjalan", "12 bahasa", "Rancangan sebelum bayar"],
+  trust: ["Pembayaran nyata berjalan", "17 bahasa", "Rancangan sebelum bayar"],
   footer: {
     tagline: "Bantuan membuat aplikasi Pi dan web",
     company: "The More Co., Ltd. (주식회사 더모아)",
@@ -236,7 +236,7 @@ const id: Dict = {
       appName: "Nama aplikasi / ide",
       appNamePh: "mis. Aplikasi rekomendasi kuliner sekitar",
       features: "Fitur penting",
-      featuresPh: "mis. login, peta, favorit, 12 bahasa",
+      featuresPh: "mis. login, peta, favorit, 17 bahasa",
       contact: "Kontak (email · Telegram · @nama)",
       contactPh: "hello@example.com atau @telegram",
       receiver: "Penerimaan",
@@ -263,7 +263,7 @@ const id: Dict = {
   web: {
     meta: {
       title: "{brand} — Situs web, web app, dan aplikasi Play Store",
-      desc: "Dari situs satu halaman atau landing page sampai web app buatan khusus dan rilis di Google Play. Anda beri ide, kami buat bersama. 12 bahasa · Penerimaan online 24 jam.",
+      desc: "Dari situs satu halaman atau landing page sampai web app buatan khusus dan rilis di Google Play. Anda beri ide, kami buat bersama. 17 bahasa · Penerimaan online 24 jam.",
     },
     nav: { sub: "Situs web, web app, dan aplikasi Play Store" },
     hero: {
@@ -275,13 +275,13 @@ const id: Dict = {
     },
     quote: {
       platforms: ["Situs · landing", "Aplikasi Play Store", "Situs + aplikasi"],
-      features: ["Pemesanan & kontak", "12 bahasa", "Slot iklan", "Layar admin"],
+      features: ["Pemesanan & kontak", "17 bahasa", "Slot iklan", "Layar admin"],
       note: "Ketuk langsung dihitung",
     },
     pf: {
       badge: "App Studio · Aktif",
       items: [
-        { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 12 bahasa" },
+        { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 17 bahasa" },
         { name: "Hamjjippang!", desc: "Arkade game otak 1 menit dan minigame" },
         { name: "Global Robot Hub", desc: "Pilih robot dan bandingkan penawaran" },
         { name: "World Travel", desc: "Cari tujuan dan tiket pesawat di satu tempat" },
@@ -294,7 +294,7 @@ const id: Dict = {
           "Kami ubah situs Anda yang ada menjadi aplikasi ponsel",
         ],
         [
-          "Situs atau web app buatan khusus dengan pemesanan, kontak, dan 12 bahasa",
+          "Situs atau web app buatan khusus dengan pemesanan, kontak, dan 17 bahasa",
           "Tanpa istilah coding: Anda melihat rancangan layar sebelum mulai",
         ],
         ["Situs atau web app dan aplikasi Play Store rilis bersamaan", "Slot iklan dan layar admin ikut disiapkan"],

@@ -5,7 +5,7 @@ const pt: Dict = {
   label: "Português",
   meta: {
     title: "{brand} — Ajuda para criar apps Pi",
-    desc: "Do login e pagamento com Pi ao registro no Pi. Você traz a ideia, nós criamos com você. 12 idiomas · Atendimento online 24 h.",
+    desc: "Do login e pagamento com Pi ao registro no Pi. Você traz a ideia, nós criamos com você. 17 idiomas · Atendimento online 24 h.",
   },
   nav: {
     sub: "Ajuda para criar apps Pi e web",
@@ -31,7 +31,7 @@ const pt: Dict = {
     platforms: ["App só Pi", "Web responsiva Pi", "Os dois"],
     featureLabel: "Recursos",
     featureHint: "Só o necessário",
-    features: ["Login e pagamento Pi", "12 idiomas", "Espaços de anúncio", "Tela de admin"],
+    features: ["Login e pagamento Pi", "17 idiomas", "Espaços de anúncio", "Tela de admin"],
     totalLabel: "Total estimado",
     totalNote: "com base em 3 a 5 telas",
     baseLabel: "Base",
@@ -56,7 +56,7 @@ const pt: Dict = {
     band: ["Atendimento online 24 h", "Por ordem de chegada", "Ligação disponível"],
     stats: [
       { n: "4", l: "apps criados" },
-      { n: "12", l: "idiomas" },
+      { n: "17", l: "idiomas" },
       { n: "2", l: "ajustes grátis" },
     ],
   },
@@ -80,7 +80,7 @@ const pt: Dict = {
     open: "Experimentar",
     badge: "Pi App Studio · Em destaque",
     items: [
-      { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 12 idiomas" },
+      { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 17 idiomas" },
       { name: "Hamjjippang!", desc: "Arcade de jogos mentais de 1 minuto e minijogos" },
       { name: "Global Robot Hub", desc: "Escolha robôs e compare orçamentos" },
       { name: "Pi World Travel", desc: "Encontre viagens com o preço do Pi ao vivo" },
@@ -98,7 +98,7 @@ const pt: Dict = {
         "Transformamos sua ideia em app responsiva Pi",
       ],
       [
-        "Só descreva — planejamento, design, 12 idiomas e pagamento Pi num app pronto",
+        "Só descreva — planejamento, design, 17 idiomas e pagamento Pi num app pronto",
         "Sem termos técnicos: você vê as telas antes de começar",
       ],
       [
@@ -188,7 +188,7 @@ const pt: Dict = {
       },
     ],
   },
-  trust: ["Pagamentos reais em operação", "12 idiomas", "Telas antes do pagamento"],
+  trust: ["Pagamentos reais em operação", "17 idiomas", "Telas antes do pagamento"],
   footer: {
     tagline: "Ajuda para criar apps Pi e web",
     company: "The More Co., Ltd. (주식회사 더모아)",
@@ -236,7 +236,7 @@ const pt: Dict = {
       appName: "Nome do app / ideia",
       appNamePh: "ex. Guia de restaurantes do bairro",
       features: "Funções essenciais",
-      featuresPh: "ex. login, mapa, favoritos, 12 idiomas",
+      featuresPh: "ex. login, mapa, favoritos, 17 idiomas",
       contact: "Contato (e-mail · Telegram · @usuário)",
       contactPh: "ola@exemplo.com ou @telegram",
       receiver: "Recepção",
@@ -263,7 +263,7 @@ const pt: Dict = {
   web: {
     meta: {
       title: "{brand} — Sites, web apps e apps da Play Store",
-      desc: "De um site de uma página ou landing page a um web app sob medida e à publicação no Google Play. Você traz a ideia, nós criamos com você. 12 idiomas · Atendimento online 24 h.",
+      desc: "De um site de uma página ou landing page a um web app sob medida e à publicação no Google Play. Você traz a ideia, nós criamos com você. 17 idiomas · Atendimento online 24 h.",
     },
     nav: { sub: "Sites, web apps e apps da Play Store" },
     hero: {
@@ -275,13 +275,13 @@ const pt: Dict = {
     },
     quote: {
       platforms: ["Site · landing", "App Play Store", "Site + app"],
-      features: ["Reserva e contato", "12 idiomas", "Espaços de anúncio", "Tela de admin"],
+      features: ["Reserva e contato", "17 idiomas", "Espaços de anúncio", "Tela de admin"],
       note: "Toque e calcula",
     },
     pf: {
       badge: "App Studio · Em destaque",
       items: [
-        { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 12 idiomas" },
+        { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 17 idiomas" },
         { name: "Hamjjippang!", desc: "Arcade de jogos mentais de 1 minuto e minijogos" },
         { name: "Global Robot Hub", desc: "Escolha robôs e compare orçamentos" },
         { name: "World Travel", desc: "Encontre destinos e passagens num só lugar" },
@@ -294,7 +294,7 @@ const pt: Dict = {
           "Transformamos seu site atual em app de celular",
         ],
         [
-          "Site ou web app sob medida com reserva, contato e 12 idiomas",
+          "Site ou web app sob medida com reserva, contato e 17 idiomas",
           "Sem termos técnicos: você vê as telas antes de começar",
         ],
         ["Site ou web app e app da Play Store publicados juntos", "Espaços de anúncio e tela de admin configurados"],

@@ -6,7 +6,25 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const PKGS = new Set(["starter", "build", "full", "revision", "trial"]);
-const LANGS = new Set(["ko", "en", "zh", "ja", "es", "fr", "de", "pt", "vi", "th", "id", "ru"]);
+const LANGS = new Set([
+  "ko",
+  "en",
+  "zh",
+  "ja",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "vi",
+  "th",
+  "id",
+  "ru",
+  "tl",
+  "tr",
+  "ar",
+  "bn",
+  "hi",
+]);
 
 /** Where a new inquiry is announced. The visitor never writes here. */
 const NOTIFY_TO = "lwy090705@gmail.com";

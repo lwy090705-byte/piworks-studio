@@ -125,12 +125,12 @@ const en: LegalDict = {
         ul: [
           "Building a one-page site, a landing page or a custom web app",
           "Turning your website into a phone app and publishing it to Google Play",
-          "Building an app with planning, design, development and 12 languages",
+          "Building an app with planning, design, development and 17 languages",
         ],
         ulPi: [
           "Adding Pi login and Pi payments to your existing website or app",
           "Turning your website into a phone app and publishing it to Google Play",
-          "Building an app with planning, design, development and 12 languages",
+          "Building an app with planning, design, development and 17 languages",
           "Support through Pi app registration and store submission",
         ],
         p2: ["Consultation and quotes are free."],

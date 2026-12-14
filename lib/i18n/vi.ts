@@ -5,7 +5,7 @@ const vi: Dict = {
   label: "Tiếng Việt",
   meta: {
     title: "{brand} — Hỗ trợ làm ứng dụng Pi",
-    desc: "Từ gắn đăng nhập và thanh toán Pi đến đăng ký ứng dụng trên Pi. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 12 ngôn ngữ · Nhận yêu cầu 24/7.",
+    desc: "Từ gắn đăng nhập và thanh toán Pi đến đăng ký ứng dụng trên Pi. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 17 ngôn ngữ · Nhận yêu cầu 24/7.",
   },
   nav: {
     sub: "Hỗ trợ làm ứng dụng Pi và web",
@@ -31,7 +31,7 @@ const vi: Dict = {
     platforms: ["Ứng dụng riêng Pi", "Web responsive Pi", "Cả hai"],
     featureLabel: "Tính năng",
     featureHint: "Chỉ thứ cần thiết",
-    features: ["Đăng nhập & thanh toán Pi", "12 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
+    features: ["Đăng nhập & thanh toán Pi", "17 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
     totalLabel: "Tổng dự kiến",
     totalNote: "theo 3–5 màn hình",
     baseLabel: "Cơ bản",
@@ -56,7 +56,7 @@ const vi: Dict = {
     band: ["Nhận yêu cầu 24/7", "Làm theo thứ tự", "Có thể gọi điện"],
     stats: [
       { n: "4", l: "ứng dụng tự làm" },
-      { n: "12", l: "ngôn ngữ" },
+      { n: "17", l: "ngôn ngữ" },
       { n: "2", l: "lần sửa miễn phí" },
     ],
   },
@@ -80,7 +80,7 @@ const vi: Dict = {
     open: "Dùng thử",
     badge: "Pi App Studio · Đang vận hành",
     items: [
-      { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 12 ngôn ngữ" },
+      { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 17 ngôn ngữ" },
       { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
       { name: "Global Robot Hub", desc: "Chọn robot và so sánh báo giá" },
       { name: "Pi World Travel", desc: "Tìm chuyến đi cùng giá Pi trực tiếp" },
@@ -98,7 +98,7 @@ const vi: Dict = {
         "Biến ý tưởng của bạn thành ứng dụng responsive Pi",
       ],
       [
-        "Chỉ cần mô tả bằng lời — kế hoạch, thiết kế, 12 ngôn ngữ và thanh toán Pi thành sản phẩm hoàn chỉnh",
+        "Chỉ cần mô tả bằng lời — kế hoạch, thiết kế, 17 ngôn ngữ và thanh toán Pi thành sản phẩm hoàn chỉnh",
         "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu",
       ],
       [
@@ -188,7 +188,7 @@ const vi: Dict = {
       },
     ],
   },
-  trust: ["Đang chạy thanh toán thật", "Hỗ trợ 12 ngôn ngữ", "Xem thiết kế trước khi trả tiền"],
+  trust: ["Đang chạy thanh toán thật", "Hỗ trợ 17 ngôn ngữ", "Xem thiết kế trước khi trả tiền"],
   footer: {
     tagline: "Hỗ trợ làm ứng dụng Pi và web",
     company: "The More Co., Ltd. (주식회사 더모아)",
@@ -236,7 +236,7 @@ const vi: Dict = {
       appName: "Tên ứng dụng / ý tưởng",
       appNamePh: "vd. Ứng dụng gợi ý quán ăn quanh đây",
       features: "Tính năng cần có",
-      featuresPh: "vd. đăng nhập, bản đồ, yêu thích, 12 ngôn ngữ",
+      featuresPh: "vd. đăng nhập, bản đồ, yêu thích, 17 ngôn ngữ",
       contact: "Liên hệ (email · Telegram · @tên)",
       contactPh: "hello@example.com hoặc @telegram",
       receiver: "Nơi tiếp nhận",
@@ -263,7 +263,7 @@ const vi: Dict = {
   web: {
     meta: {
       title: "{brand} — Website, web app và ứng dụng Play Store",
-      desc: "Từ website một trang hoặc landing page đến web app làm riêng và phát hành trên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 12 ngôn ngữ · Nhận yêu cầu 24/7.",
+      desc: "Từ website một trang hoặc landing page đến web app làm riêng và phát hành trên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 17 ngôn ngữ · Nhận yêu cầu 24/7.",
     },
     nav: { sub: "Website, web app và ứng dụng Play Store" },
     hero: {
@@ -275,13 +275,13 @@ const vi: Dict = {
     },
     quote: {
       platforms: ["Website · landing", "Ứng dụng Play Store", "Website + ứng dụng"],
-      features: ["Đặt lịch & liên hệ", "12 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
+      features: ["Đặt lịch & liên hệ", "17 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
       note: "Chạm là tính ngay",
     },
     pf: {
       badge: "App Studio · Đang vận hành",
       items: [
-        { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 12 ngôn ngữ" },
+        { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 17 ngôn ngữ" },
         { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
         { name: "Global Robot Hub", desc: "Chọn robot và so sánh báo giá" },
         { name: "World Travel", desc: "Tìm điểm đến và vé máy bay ở một nơi" },
@@ -294,7 +294,7 @@ const vi: Dict = {
           "Chuyển trang web hiện có thành ứng dụng điện thoại",
         ],
         [
-          "Website hoặc web app làm riêng với đặt lịch, liên hệ và 12 ngôn ngữ",
+          "Website hoặc web app làm riêng với đặt lịch, liên hệ và 17 ngôn ngữ",
           "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu",
         ],
         ["Website hoặc web app và ứng dụng Play Store phát hành cùng lúc", "Cài sẵn vị trí quảng cáo và trang quản trị"],

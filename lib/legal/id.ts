@@ -117,12 +117,12 @@ const id: LegalDict = {
         ul: [
           "Membuat situs satu halaman, landing page, atau web app buatan khusus",
           "Mengubah situs Anda menjadi aplikasi ponsel dan menerbitkannya di Google Play",
-          "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 12 bahasa",
+          "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 17 bahasa",
         ],
         ulPi: [
           "Menambahkan login dan pembayaran Pi ke situs atau aplikasi Anda",
           "Mengubah situs Anda menjadi aplikasi ponsel dan menerbitkannya di Google Play",
-          "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 12 bahasa",
+          "Membuat aplikasi dengan perencanaan, desain, pengembangan, dan 17 bahasa",
           "Mendampingi pendaftaran aplikasi Pi dan pengiriman ke toko",
         ],
         p2: ["Konsultasi dan penawaran gratis."],

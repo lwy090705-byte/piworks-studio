@@ -5,7 +5,7 @@ const zh: Dict = {
   label: "中文",
   meta: {
     title: "{brand} — Pi 应用制作帮手",
-    desc: "从接入 Pi 登录与支付，到在 Pi 上登记应用。您只要说出想法，我们陪您一起完成。支持 12 种语言 · 24 小时在线接单。",
+    desc: "从接入 Pi 登录与支付，到在 Pi 上登记应用。您只要说出想法，我们陪您一起完成。支持 17 种语言 · 24 小时在线接单。",
   },
   nav: {
     sub: "Pi · 网页应用制作帮手",
@@ -31,7 +31,7 @@ const zh: Dict = {
     platforms: ["Pi 专用应用", "Pi 响应式网页", "两者都要"],
     featureLabel: "功能",
     featureHint: "只要需要的",
-    features: ["Pi 登录·支付", "12 种语言", "广告位", "管理后台"],
+    features: ["Pi 登录·支付", "17 种语言", "广告位", "管理后台"],
     totalLabel: "预估金额",
     totalNote: "按 3~5 个页面估算",
     baseLabel: "基础",
@@ -56,7 +56,7 @@ const zh: Dict = {
     band: ["24 小时在线接单", "按接单顺序处理", "可以电话沟通"],
     stats: [
       { n: "4", l: "自营应用" },
-      { n: "12", l: "种语言" },
+      { n: "17", l: "种语言" },
       { n: "2 次", l: "免费修改" },
     ],
   },
@@ -98,7 +98,7 @@ const zh: Dict = {
         "把您的想法做成 Pi 响应式应用",
       ],
       [
-        "只要用文字说明 —— 策划、设计、12 种语言、Pi 支付，做成完整成品",
+        "只要用文字说明 —— 策划、设计、17 种语言、Pi 支付，做成完整成品",
         "不用懂代码术语，先看界面设计稿再开始",
       ],
       [
@@ -188,7 +188,7 @@ const zh: Dict = {
       },
     ],
   },
-  trust: ["真实付款已在运行", "支持 12 种语言", "付款前先看设计稿"],
+  trust: ["真实付款已在运行", "支持 17 种语言", "付款前先看设计稿"],
   footer: {
     tagline: "Pi · 网页应用制作帮手",
     company: "The More Co., Ltd.（주식회사 더모아）",
@@ -236,7 +236,7 @@ const zh: Dict = {
       appName: "应用名称 / 想法",
       appNamePh: "例：附近美食推荐应用",
       features: "必需功能",
-      featuresPh: "例：登录、地图、收藏、12 种语言",
+      featuresPh: "例：登录、地图、收藏、17 种语言",
       contact: "联系方式（邮箱 · Telegram · @账号）",
       contactPh: "hello@example.com 或 @telegram",
       receiver: "受理处",
@@ -263,7 +263,7 @@ const zh: Dict = {
   web: {
     meta: {
       title: "{brand} — 官网·网页应用·应用商店 App 制作帮手",
-      desc: "从单页官网·落地页到定制的网页应用、Google Play 上架。您只要说出想法，我们陪您一起完成。支持 12 种语言 · 24 小时在线接单。",
+      desc: "从单页官网·落地页到定制的网页应用、Google Play 上架。您只要说出想法，我们陪您一起完成。支持 17 种语言 · 24 小时在线接单。",
     },
     nav: { sub: "官网 · 网页应用 · 应用商店 App 制作帮手" },
     hero: {
@@ -275,7 +275,7 @@ const zh: Dict = {
     },
     quote: {
       platforms: ["官网·落地页", "Play 商店 App", "官网 + App"],
-      features: ["预约·咨询表单", "12 种语言", "广告位", "管理后台"],
+      features: ["预约·咨询表单", "17 种语言", "广告位", "管理后台"],
       note: "点一下立即计算",
     },
     pf: {

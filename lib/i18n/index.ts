@@ -11,8 +11,13 @@ import vi from "./vi";
 import th from "./th";
 import id from "./id";
 import ru from "./ru";
+import tl from "./tl";
+import tr from "./tr";
+import ar from "./ar";
+import bn from "./bn";
+import hi from "./hi";
 
-export const DICTS: Dict[] = [ko, en, zh, ja, es, fr, de, pt, vi, th, id, ru];
+export const DICTS: Dict[] = [ko, en, zh, ja, es, fr, de, pt, vi, th, id, ru, tl, tr, ar, bn, hi];
 
 export const LANGS = DICTS.map((d) => ({ code: d.code, label: d.label }));
 
@@ -44,7 +49,25 @@ export function forMode(d: Dict, piMode: boolean): Dict {
   };
 }
 
-const PREF: string[] = ["ko", "en", "zh", "ja", "es", "fr", "de", "pt", "vi", "th", "id", "ru"];
+const PREF: string[] = [
+  "ko",
+  "en",
+  "zh",
+  "ja",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "vi",
+  "th",
+  "id",
+  "ru",
+  "tl",
+  "tr",
+  "ar",
+  "bn",
+  "hi",
+];
 
 export function pickLang(acceptLanguage: string | null | undefined): string {
   if (!acceptLanguage) return "ko";

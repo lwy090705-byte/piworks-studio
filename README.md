@@ -5,7 +5,7 @@ Pi 앱 · 웹 · 플레이스토어 **앱 만들기 도우미** 랜딩 사이트
 
 - 운영: https://piworks-studio.vercel.app (Vercel · GitHub `main` 자동 배포)
 - GitHub: `lwy090705-byte/piworks-studio`
-- 12개국어: ko · en · zh · ja · es · fr · de · pt · vi · th · id · ru
+- 17개국어: ko · en · zh · ja · es · fr · de · pt · vi · th · id · ru · tl · tr · ar · bn · hi
 
 ## 화면 두 가지 모드
 
@@ -83,4 +83,4 @@ npm run build && npm start
 
 ## 검증
 
-`/workspace/check_piworks.py` (Playwright): 360×800 · 390×844, 웹/Pi 모드 × 12개국어 48조합의 가로 넘침·콘솔 오류, Pi 모드 원화 노출 여부, 문의 폼 제출을 확인하고 `downloads/piworks-live/`에 스크린샷을 남긴다.
+`/workspace/check_piworks.py` (Playwright): 360×800 · 390×844, 웹/Pi 모드 × 17개국어 68조합의 가로 넘침·콘솔 오류, Pi 모드 원화 노출 여부, 문의 폼 제출을 확인하고 `downloads/piworks-live/`에 스크린샷을 남긴다.
