@@ -575,6 +575,10 @@ export default function Studio({
               <span className="l3">{dict.hero.l3}</span>
             </h1>
             <p className="hero-sub">{dict.hero.sub}</p>
+            <p className="hero-note">
+              <Icon name="spark" size={12} />
+              <span>{dict.hero.helper}</span>
+            </p>
 
             <div className="hero-cta">
               <a className="btn btn-gold" href="#inquiry">
@@ -1030,6 +1034,10 @@ function PiHome({ dict, hasPrice }: { dict: Dict; hasPrice: boolean }) {
             <span className="p2">{dict.home.l2}</span>
           </h1>
           <p className="phero-sub">{dict.home.sub}</p>
+          <p className="phero-note">
+            <Icon name="spark" size={12} />
+            <span>{dict.hero.helper}</span>
+          </p>
         </div>
 
         <div className="phero-art">

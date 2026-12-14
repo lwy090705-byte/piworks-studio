@@ -50,6 +50,7 @@ const en: Dict = {
     l2: "we'll take it to a Pi app",
     l3: "together!",
     sub: "We add Pi login and payments to what you already have, register your app on Pi, and turn your website into a phone app for Google Play — the hard parts, solved together.",
+    helper: "Just say your idea — design to Pi launch, all in one go!",
     cta1: "Free quote — open 24/7",
     cta2: "See packages",
     band: ["24/7 online intake", "Served in order", "Phone call available"],
@@ -214,6 +215,7 @@ const en: Dict = {
       eyebrow: "4 live apps of our own · No coding needed",
       l2: "we'll take it to a finished site or app",
       sub: "From a one-page site to a web app with bookings and inquiries, and a release on Google Play — planning, design, languages and payment, all in one place.",
+      helper: "Just tell us in words — design to launch, all in one go!",
       note: "Free quote · open 24/7",
     },
     quote: {

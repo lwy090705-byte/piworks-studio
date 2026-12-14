@@ -26,6 +26,8 @@ export type Dict = {
     l2: string;
     l3: string;
     sub: string;
+    /** One friendly line under the subtitle: what the studio does, in plain words. */
+    helper: string;
     cta1: string;
     cta2: string;
     band: [string, string, string];
@@ -130,7 +132,7 @@ export type Dict = {
 export type WebCopy = {
   meta: { title: string; desc: string };
   nav: { sub: string };
-  hero: { eyebrow: string; l2: string; sub: string; note: string };
+  hero: { eyebrow: string; l2: string; sub: string; helper: string; note: string };
   quote: { platforms: [string, string, string]; features: [string, string, string, string]; note: string };
   pf: { badge: string; items: { name: string; desc: string }[] };
   pkg: { descs: [string[], string[], string[]] };

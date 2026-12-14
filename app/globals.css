@@ -398,6 +398,32 @@ h1 .l3 .bang {
   max-width: 560px;
 }
 
+/* One plain-language line under the hero subtitle (both modes). */
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 205, 140, 0.26);
+  background: linear-gradient(100deg, rgba(240, 196, 128, 0.16), rgba(255, 255, 255, 0.04) 58%, rgba(124, 77, 255, 0.16));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 240, 210, 0.12);
+  color: #f6e6cb;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.hero-note svg {
+  flex: 0 0 auto;
+  color: #f9c86e;
+}
+
 .hero-cta {
   display: flex;
   gap: 8px;
@@ -2471,11 +2497,42 @@ footer {
 }
 
 .phero-sub {
-  margin: 10px auto 0;
+  margin: 8px auto 0;
   max-width: 380px;
   font-size: 12.5px;
   line-height: 1.55;
   color: #c2b5d8;
+}
+
+/* The plain-language line that fills the space between the subtitle and the robot. */
+.phero-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: min(100%, 340px);
+  margin: 9px auto 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 205, 140, 0.24);
+  background: linear-gradient(100deg, rgba(240, 196, 128, 0.16), rgba(255, 255, 255, 0.035) 58%, rgba(124, 77, 255, 0.18));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 240, 210, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f8e8cd;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.phero-note svg {
+  flex: 0 0 auto;
+  color: #f9c86e;
+  filter: drop-shadow(0 0 6px rgba(249, 200, 110, 0.5));
 }
 
 .phero-art {
@@ -2483,7 +2540,7 @@ footer {
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  aspect-ratio: 1 / 1.02;
+  aspect-ratio: 1 / 0.89;
   overflow: hidden;
 }
 
@@ -2496,11 +2553,10 @@ footer {
 
 .phero-art img {
   object-fit: cover;
-  object-position: 50% 6%;
-  transform: scale(1.14);
-  transform-origin: 50% 26%;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 8%, #000 20%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 8%, #000 20%, #000 86%, transparent 100%);
+  /* Crop the empty sky above the robot so its head sits right under the helper line. */
+  object-position: 50% 49%;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 4%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 4%, #000 12%, #000 88%, transparent 100%);
 }
 
 .phero-cta {
@@ -2511,7 +2567,7 @@ footer {
   gap: 8px;
   width: 100%;
   max-width: 430px;
-  margin: -30px auto 0;
+  margin: -32px auto 0;
   padding: 15px 18px;
   border-radius: 999px;
   font-size: 15px;
@@ -2537,7 +2593,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .ptile {
@@ -2696,6 +2752,10 @@ footer {
     width: calc(100% + 36px);
     margin-left: -18px;
   }
+  /* Keep the promo banner fully below the floating tab bar on the first screen. */
+  .pbanner {
+    margin-top: 32px;
+  }
 }
 
 @media (min-width: 760px) {
@@ -2735,6 +2795,11 @@ footer {
     margin-right: 0;
     max-width: 470px;
   }
+  .phero-note {
+    margin-left: 0;
+    margin-right: 0;
+    justify-content: flex-start;
+  }
   .phero-art {
     position: absolute;
     top: 20px;
@@ -2745,6 +2810,12 @@ footer {
     margin: 0;
     aspect-ratio: auto;
     border-radius: 26px;
+  }
+  /* Wide screens keep the original close-up framing of the robot. */
+  .phero-art img {
+    object-position: 50% 6%;
+    transform: scale(1.14);
+    transform-origin: 50% 26%;
   }
   .phero-cta {
     max-width: 360px;

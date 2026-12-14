@@ -50,6 +50,7 @@ const id: Dict = {
     l2: "kami bawa sampai rilis di Pi",
     l3: "bersama!",
     sub: "Kami memasang login dan pembayaran Pi pada yang sudah Anda punya, mendaftarkan aplikasi Anda di Pi, dan mengubah situs Anda menjadi aplikasi ponsel untuk Google Play — bagian sulitnya, kami selesaikan bersama.",
+    helper: "Ceritakan idemu — dari desain sampai rilis di Pi, sekali jalan!",
     cta1: "Penawaran gratis 24 jam",
     cta2: "Lihat paket",
     band: ["Penerimaan online 24 jam", "Dikerjakan sesuai urutan", "Bisa konsultasi telepon"],
@@ -214,6 +215,7 @@ const id: Dict = {
       eyebrow: "4 aplikasi kami sendiri · Tanpa perlu coding",
       l2: "kami bawa sampai situs atau aplikasi selesai",
       sub: "Dari situs satu halaman sampai web app dengan pemesanan dan kontak, lalu rilis di Google Play — rencana, desain, bahasa, dan pembayaran di satu tempat.",
+      helper: "Cukup ceritakan dengan kata-kata — dari desain sampai rilis, sekali jalan!",
       note: "Konsultasi gratis · terima 24 jam",
     },
     quote: {

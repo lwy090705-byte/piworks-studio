@@ -50,6 +50,7 @@ const de: Dict = {
     l2: "wir bringen sie als Pi-App",
     l3: "gemeinsam heraus!",
     sub: "Wir ergänzen Pi-Anmeldung und -Zahlung in dem, was Sie schon haben, registrieren Ihre App bei Pi und machen aus Ihrer Website eine Handy-App für Google Play – das Schwierige lösen wir gemeinsam.",
+    helper: "Sag uns deine Idee – vom Design bis zum Pi-Start, alles in einem.",
     cta1: "Kostenloses Angebot, 24 h",
     cta2: "Pakete ansehen",
     band: ["Online-Annahme 24 h", "In Reihenfolge bearbeitet", "Telefonat möglich"],
@@ -214,6 +215,7 @@ const de: Dict = {
       eyebrow: "4 eigene Apps im Betrieb · Ganz ohne Programmieren",
       l2: "wir bringen sie bis zur fertigen Website oder App",
       sub: "Von der One-Page-Website bis zur Web-App mit Buchungen und Anfragen, dazu die Veröffentlichung bei Google Play – Planung, Design, Sprachen und Zahlung an einem Ort.",
+      helper: "Sagen Sie es einfach in Worten – vom Design bis zum Start, alles in einem.",
       note: "Angebot kostenlos · 24 h Annahme",
     },
     quote: {

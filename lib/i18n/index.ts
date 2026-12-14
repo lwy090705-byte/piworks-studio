@@ -34,7 +34,7 @@ export function forMode(d: Dict, piMode: boolean): Dict {
     meta: w.meta,
     nav: { ...d.nav, sub: w.nav.sub },
     quote: { ...d.quote, platforms: w.quote.platforms, features: w.quote.features },
-    hero: { ...d.hero, eyebrow: w.hero.eyebrow, l2: w.hero.l2, sub: w.hero.sub },
+    hero: { ...d.hero, eyebrow: w.hero.eyebrow, l2: w.hero.l2, sub: w.hero.sub, helper: w.hero.helper },
     pf: { ...d.pf, badge: w.pf.badge, items: w.pf.items },
     pkg: { ...d.pkg, descs: w.pkg.descs },
     policy: { ...d.policy, items: w.policy.items },

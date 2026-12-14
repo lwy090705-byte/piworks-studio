@@ -50,6 +50,7 @@ const vi: Dict = {
     l2: "chúng ta đưa lên ứng dụng Pi",
     l3: "cùng nhau!",
     sub: "Chúng tôi gắn đăng nhập và thanh toán Pi vào thứ bạn đã có, đăng ký ứng dụng trên Pi và biến trang web của bạn thành ứng dụng điện thoại cho Google Play — phần khó, cùng nhau giải quyết.",
+    helper: "Chỉ cần nói ý tưởng — từ thiết kế đến phát hành trên Pi, một lần là xong!",
     cta1: "Báo giá miễn phí 24/7",
     cta2: "Xem gói dịch vụ",
     band: ["Nhận yêu cầu 24/7", "Làm theo thứ tự", "Có thể gọi điện"],
@@ -214,6 +215,7 @@ const vi: Dict = {
       eyebrow: "Tự vận hành 4 ứng dụng · Không cần biết lập trình",
       l2: "chúng ta đưa đến website hoặc ứng dụng hoàn chỉnh",
       sub: "Từ website một trang đến web app có đặt lịch và liên hệ, rồi phát hành trên Google Play — kế hoạch, thiết kế, ngôn ngữ và thanh toán ở cùng một nơi.",
+      helper: "Chỉ cần kể bằng lời — từ thiết kế đến phát hành, một lần là xong!",
       note: "Tư vấn·báo giá miễn phí · nhận 24/7",
     },
     quote: {
