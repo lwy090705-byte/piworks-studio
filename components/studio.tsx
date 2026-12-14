@@ -7,7 +7,6 @@ import TrialModal, { type PiUser } from "@/components/trial";
 import { brandOf } from "@/lib/brand";
 import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
-import { escapeToTopIfFramed } from "@/lib/iframe-escape";
 import {
   FALLBACK_PI_KRW,
   KRW,
@@ -37,9 +36,9 @@ declare global {
 }
 
 /**
- * The Pi bridge talks to its parent window, so it can be used only once this page sits at the
- * top (Pi Browser). Inside PiNet the app is framed, where every Pi call fails — the callers
- * escape first (see `lib/iframe-escape.ts`).
+ * The Pi bridge answers in both places: at the top (Pi Browser) and inside PiNet's frame, where
+ * `Pi.authenticate` works normally. Only `Pi.createPayment` needs the top window, so the payment
+ * call alone escapes first (see `lib/iframe-escape.ts`).
  */
 function initPi(): boolean {
   if (typeof window === "undefined" || !window.Pi) return false;
@@ -424,6 +423,26 @@ export default function Studio({
     if (!existing) document.head.appendChild(script);
   }, [piMode]);
 
+  // Boot auto-login: a Pi visitor (Pi Browser, or PiNet's frame) should land already signed in,
+  // the same as if `π 로그인` had been pressed before the visit. Once per page load, never a
+  // reload, and a failure just leaves the button ready with no error toast.
+  const autoLoginStarted = useRef(false);
+  useEffect(() => {
+    if (!piMode || autoLoginStarted.current) return;
+    let alive = true;
+    void (async () => {
+      const sdk = await ensurePi(8000);
+      if (!alive || autoLoginStarted.current) return;
+      if (!sdk) return; // no Pi SDK on this page: `π 로그인` stays the way in
+      autoLoginStarted.current = true;
+      await piLogin({ silent: true });
+    })();
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [piMode]);
+
   function changeLang(code: string) {
     setLang(code);
     try {
@@ -456,7 +475,7 @@ export default function Studio({
     }
   }
 
-  async function loadPoints(u: PiUser) {
+  async function loadPoints(u: PiUser, silent = false) {
     try {
       const r = await fetch(
         `/api/points?uid=${encodeURIComponent(u.uid)}&user=${encodeURIComponent(u.username)}`,
@@ -471,20 +490,24 @@ export default function Studio({
       };
       if (!d.ok || typeof d.points !== "number") throw new Error("points");
       setPts({ points: d.points, streak: d.streak ?? 0, checkedToday: Boolean(d.checkedToday) });
-      if (d.welcomeAwarded) setToast(dict.pts.welcome);
+      if (d.welcomeAwarded && !silent) setToast(dict.pts.welcome);
     } catch {
       setPts(null);
-      setToast(dict.pts.loadFail);
+      if (!silent) setToast(dict.pts.loadFail);
     }
   }
 
-  /** `window.Pi.authenticate` → remember the account → load its points. */
-  async function piLogin(): Promise<PiUser | null> {
-    // Before any await, while the click gesture is still alive: inside PiNet the Pi bridge is
-    // unreachable, so hand this page to the top window and let it run as a normal Pi Browser tab.
-    if (escapeToTopIfFramed()) return null;
-    if (!(await ensurePi())) {
-      setToast(dict.pi.loginNote);
+  /**
+   * `window.Pi.authenticate` → remember the account → load its points.
+   *
+   * This runs **in place**: `Pi.authenticate` also answers inside PiNet's frame, so a sign-in
+   * must never reload the page (only `Pi.createPayment` needs the top window). `silent` is the
+   * boot auto-login: no error toast, so a plain browser visitor is not scolded on arrival.
+   */
+  async function piLogin(opts: { silent?: boolean } = {}): Promise<PiUser | null> {
+    const silent = Boolean(opts.silent);
+    if (!(await ensurePi(silent ? 8000 : 4000))) {
+      if (!silent) setToast(dict.pi.loginNote);
       return null;
     }
     try {
@@ -496,15 +519,17 @@ export default function Studio({
       const username = auth?.user?.username || "";
       const uid = auth?.user?.uid || "";
       if (!uid || !username) {
-        setToast(dict.pi.loginNote);
+        if (!silent) setToast(dict.pi.loginNote);
         return null;
       }
       const u = { uid, username };
       rememberUser(u);
-      await loadPoints(u);
+      await loadPoints(u, silent);
       return u;
     } catch (e) {
-      // Say what the Pi SDK actually answered instead of guessing "Pi Browser only".
+      // On boot, say nothing: the `π 로그인` button is the visible way in.
+      if (silent) return null;
+      // Otherwise say what the Pi SDK actually answered instead of guessing "Pi Browser only".
       if (errText(e) === PI_NO_ANSWER) {
         setToast(dict.pi.sdkTimeout);
         return null;
@@ -517,7 +542,6 @@ export default function Studio({
 
   /** Today's attendance: +10P, with +30P on every 7th consecutive day. */
   async function checkAttendance() {
-    if (escapeToTopIfFramed()) return;
     let user = piUser;
     if (!user) user = await piLogin();
     if (!user) return;
@@ -749,10 +773,7 @@ export default function Studio({
             pts={pts}
             checking={checking}
             onCheckin={() => void checkAttendance()}
-            onTrial={() => {
-              if (escapeToTopIfFramed()) return;
-              setTrialOpen(true);
-            }}
+            onTrial={() => setTrialOpen(true)}
           />
         ) : (
         <section className="hero">

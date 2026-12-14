@@ -100,7 +100,8 @@ export default function TrialModal({
 
   /** 2) after the intake is stored, the 1 π payment window opens. */
   function pay(ticket: string, uid: string, username: string) {
-    // PiNet iframe 안이면 결제 다리가 없다 → 최상위로 넘기고 여기서 멈춘다.
+    // `Pi.createPayment` is the one Pi call PiNet's frame cannot make — only here, right before
+    // the payment window, does the page hand itself to the top window (mode=pi kept).
     if (escapeToTopIfFramed()) return;
     if (!window.Pi) {
       setMsg(t.piOnly);
@@ -185,8 +186,7 @@ export default function TrialModal({
   /** 1) the intake comes first: nothing is paid before we know what to build. */
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // Click gesture, before any await: PiNet iframe이면 최상위 창으로 넘긴다.
-    if (escapeToTopIfFramed()) return;
+    // No reload here: login and the intake both work inside PiNet's frame; only the payment does not.
     setMsg(null);
     if (!validate()) return;
     setBusy(true);
