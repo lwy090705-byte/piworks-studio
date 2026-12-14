@@ -7,6 +7,8 @@ export type Inquiry = {
   name: string;
   contact: string;
   callRequested: boolean;
+  /** The window the visitor picked for a phone call ("" when none). */
+  callTime: string;
   pkg: string;
   message: string;
   lang: string;

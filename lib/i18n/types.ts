@@ -79,6 +79,11 @@ export type Dict = {
     contact: string;
     contactPh: string;
     call: string;
+    /** Shown only when a call is requested. */
+    callTime: string;
+    /** now / morning / afternoon / evening / custom */
+    callTimes: [string, string, string, string, string];
+    callTimePh: string;
     pkgLabel: string;
     pkgOptions: [string, string, string, string];
     message: string;
@@ -96,6 +101,10 @@ export type Dict = {
     errContact: string;
     errShort: string;
     errSend: string;
+    /** Field-level messages, so a visitor sees exactly which box is missing. */
+    errName: string;
+    errContactEmpty: string;
+    errMessage: string;
   };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   trust: string[];
@@ -120,6 +129,55 @@ export type Dict = {
     paySuccess: string;
     payFail: string;
     addonHint: string;
+  };
+  /**
+   * Pi mode only: the points (attendance) header, the top points banner and the
+   * 1 π custom mockup request. Web mode never shows these.
+   */
+  pts: {
+    login: string;
+    balance: string;
+    welcome: string;
+    checkin: string;
+    streak: string;
+    checked: string;
+    trial: string;
+    bannerTitle: string;
+    bannerSub: string;
+    gotCheckin: string;
+    gotWeek: string;
+    already: string;
+    needLogin: string;
+    loadFail: string;
+    saveFail: string;
+    form: {
+      title: string;
+      intro: string;
+      appName: string;
+      appNamePh: string;
+      features: string;
+      featuresPh: string;
+      contact: string;
+      contactPh: string;
+      receiver: string;
+      pay: string;
+      paying: string;
+      close: string;
+      priceNote: string;
+      errAppName: string;
+      errFeatures: string;
+      errContact: string;
+      loginFirst: string;
+      piOnly: string;
+      sendFail: string;
+      successTitle: string;
+      successBody: string;
+      successNo: string;
+      fail: string;
+      cancelMsg: string;
+      pointsNote: string;
+      again: string;
+    };
   };
   /**
    * Everything that reads differently in web mode (default site / Play Store build).

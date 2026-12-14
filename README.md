@@ -11,16 +11,23 @@ Pi 앱 · 웹 · 플레이스토어 **앱 만들기 도우미** 랜딩 사이트
 
 | 모드 | 감지 | 가격 표시 |
 |---|---|---|
-| Pi 모드 | PiBrowser UA 또는 `?mode=pi` | **π 가격만** (원화 완전 숨김) |
+| Pi 모드 | PiBrowser UA 또는 `?mode=pi` | **π 가격만** (원화 완전 숨김) · `플레이스토어` 표기 없이 Pi 전용/반응형 옵션 |
 | 웹 모드 | 일반 브라우저 또는 `?mode=web` | 원화 + 실시간 π 병기 |
 
 실시간 환율: `/api/pi-price` — OKX `PI-USDT` × open.er-api `USD/KRW` (5분 캐시, 실패 시 직전값/폴백).
 
 ## 주요 기능
 
+- **Pi 로그인·포인트**: 헤더 `π 로그인` → `Pi.authenticate(["payments"])` → `@아이디 · 보유 XX P`
+  - 첫 로그인 웰컴 `+30P`(1회) · 매일 출석 `+10P` · 7일 연속마다 `+30P` 보너스
+  - 포인트는 다음 패키지에서 **최대 30%**까지만 할인(100% 무료 불가) · 포인트로 대신 낼 수 없는 **최소 1 π 실결제** 필수
+  - 저장: `GET/POST /api/points` (Vercel Blob 비공개 또는 `/tmp`, `POINTS_FILE`로 경로 지정)
+- **1 π 맞춤 시안 체험**: `1 π 맞춤 시안 신청` → **의뢰 내용 접수(앱 이름·필요 기능·연락처) 먼저** 저장 → 그다음 `Pi.createPayment`로 **1 π**(메모: `PIWORKS 맞춤 시안 및 기획서 신청`) → 완료 화면 "접수 및 1 π 결제 완료"
+- 패키지·추가 수정 등 큰 결제는 **온라인 직접 결제 없이 상담·견적 접수만** (수동 검토 후 안내)
 - 포트폴리오 4종 실제 링크(『운명과 타로』에만 작은 `Pi App Studio 8위` 배지)
 - 패키지 3종 + 추가 수정권 1회
-- 24시간 문의 폼 → `POST /api/inquiries` (접수번호 `PW-YYMMDD-XXXX`, 대기 순번, 통화 상담 희망)
+- 24시간 문의 폼 → `POST /api/inquiries` (접수번호 `PW-YYMMDD-XXXX`, 대기 순번, 통화 상담 희망 + 희망 시간 `callTime`)
+  - 필수칸 누락 시 **어느 칸이 비었는지** 빨간 테두리·항목별 문구로 안내하고 그 칸으로 이동(로그인 상태면 이름은 `@아이디` 자동 입력)
 - Pi SDK: `Pi.authenticate` → `Pi.createPayment` → `/api/pi/approve` → `/api/pi/complete`
 - `PI_API_KEY` 미설정 시 "Pi 결제는 준비 중입니다" 안내만 표시(사이트는 정상 동작)
 
@@ -35,6 +42,7 @@ Pi 앱 · 웹 · 플레이스토어 **앱 만들기 도우미** 랜딩 사이트
 | `INQUIRY_WEBHOOK_URL` | 선택 | 새 문의를 외부(메일·슬랙·Make 등)로 전달 |
 | `INQUIRIES_ADMIN_TOKEN` | 선택 | `GET /api/inquiries` 조회 토큰(`x-admin-token`) |
 | `INQUIRY_FILE` | 선택 | 파일 저장 경로(기본 `/tmp/piworks-inquiries.jsonl`) |
+| `POINTS_FILE` | 선택 | 포인트 파일 저장 경로(기본 `/tmp/piworks-points.json`, Blob 없을 때만) |
 | `SITE_URL` | 선택 | sitemap 기준 주소 |
 
 `PI_API_KEY`가 없어도 사이트·문의 접수는 모두 동작합니다.

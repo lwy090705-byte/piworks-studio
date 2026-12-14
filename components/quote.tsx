@@ -16,8 +16,10 @@ export default function QuoteCalculator({
   onSend: (text: string) => void;
 }) {
   const q = dict.quote;
-  const [platform, setPlatform] = useState(2);
-  const [features, setFeatures] = useState<boolean[]>([true, true, false, false]);
+  // Start at the smallest possible quote: no platform surcharge and no optional features,
+  // so the first number a visitor sees is the real "from" price.
+  const [platform, setPlatform] = useState(0);
+  const [features, setFeatures] = useState<boolean[]>([false, false, false, false]);
 
   const platformAdd = QUOTE.platforms[platform] ?? 0;
   const featureAdd = features.reduce((sum, on, i) => (on ? sum + QUOTE.features[i] : sum), 0);
@@ -105,8 +107,19 @@ export default function QuoteCalculator({
           <b>{totalMoney(true)}</b>
         </div>
         <div className="calc-note">
-          {q.baseLabel} {amount(QUOTE.base)} + {q.platformLabel} {amount(platformAdd)} + {q.featureLabel}{" "}
-          {amount(featureAdd)}
+          {q.baseLabel} {amount(QUOTE.base)}
+          {platformAdd > 0 && (
+            <>
+              {" + "}
+              {q.platformLabel} {amount(platformAdd)}
+            </>
+          )}
+          {featureAdd > 0 && (
+            <>
+              {" + "}
+              {q.featureLabel} {amount(featureAdd)}
+            </>
+          )}
         </div>
       </div>
 

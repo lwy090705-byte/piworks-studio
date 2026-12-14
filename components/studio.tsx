@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import QuoteCalculator from "@/components/quote";
 import TabBar from "@/components/tab-bar";
+import TrialModal, { type PiUser } from "@/components/trial";
 import { brandOf } from "@/lib/brand";
 import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
@@ -12,7 +13,6 @@ import {
   PKG_KEYS,
   krwPrice,
   piPrice,
-  toPi,
   type PkgKey,
 } from "@/lib/prices";
 
@@ -20,9 +20,10 @@ declare global {
   interface Window {
     Pi?: {
       init: (opts: { version: string; sandbox?: boolean }) => void;
-      authenticate: (scope: string[], onIncomplete: (p: { identifier: string }) => void) => Promise<{
-        user?: { username?: string };
-      }>;
+      authenticate: (
+        scope: string[],
+        onIncomplete: (p: { identifier: string }) => void,
+      ) => Promise<{ user?: { uid?: string; username?: string } }>;
       createPayment: (
         data: { amount: number; memo: string; metadata: Record<string, unknown> },
         callbacks: Record<string, (...args: string[]) => void>,
@@ -236,7 +237,10 @@ function Price({
   );
 }
 
-type Done = { ticket: string; queue: number; call: boolean };
+type Done = { ticket: string; queue: number; call: boolean; callTime: string };
+
+/** The Pi account kept on this device between visits. */
+const PI_USER_KEY = "piworks-pi-user";
 
 export default function Studio({
   initialLang,
@@ -256,16 +260,26 @@ export default function Studio({
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [callWanted, setCallWanted] = useState(false);
+  const [callTime, setCallTime] = useState("");
+  const [callTimeFree, setCallTimeFree] = useState("");
   const [pkg, setPkg] = useState<PkgKey | "revision">("build");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
 
-  const [piUser, setPiUser] = useState<string | null>(null);
-  const [payMsg, setPayMsg] = useState<string | null>(null);
-  const [paying, setPaying] = useState(false);
+  const [piUser, setPiUser] = useState<PiUser | null>(null);
+  const [pts, setPts] = useState<{ points: number; streak: number; checkedToday: boolean } | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [trialOpen, setTrialOpen] = useState(false);
   const [quoteFlash, setQuoteFlash] = useState(false);
+
+  // Which boxes are missing, so the visitor is told exactly what to fill and where.
+  const [bad, setBad] = useState<{ name?: string; contact?: string; message?: string }>({});
+  const nameRef = useRef<HTMLInputElement>(null);
+  const contactRef = useRef<HTMLInputElement>(null);
+  const msgRef = useRef<HTMLTextAreaElement>(null);
 
   const base = getDict(lang);
   const dict = useMemo(() => forMode(base, piMode), [base, piMode]);
@@ -291,6 +305,40 @@ export default function Studio({
   useEffect(() => {
     document.documentElement.lang = dict.code;
   }, [dict.code]);
+
+  // Restore the Pi account (and its points) after a reload, in Pi mode only.
+  useEffect(() => {
+    if (!piMode) return;
+    let alive = true;
+    try {
+      const raw = localStorage.getItem(PI_USER_KEY);
+      if (!raw) return;
+      const u = JSON.parse(raw) as PiUser;
+      if (!u?.uid || !u?.username) return;
+      setPiUser(u);
+      setName((n) => n || `@${u.username}`);
+      fetch(`/api/points?uid=${encodeURIComponent(u.uid)}&user=${encodeURIComponent(u.username)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!alive || !d?.ok || typeof d.points !== "number") return;
+          setPts({ points: d.points, streak: d.streak ?? 0, checkedToday: Boolean(d.checkedToday) });
+        })
+        .catch(() => {});
+    } catch {
+      /* noop */
+    }
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [piMode]);
+
+  // Points / attendance notices fade out on their own.
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 3400);
+    return () => window.clearTimeout(id);
+  }, [toast]);
 
   // Pi SDK is loaded only where a Pi payment can happen (Pi Browser / ?mode=pi).
   useEffect(() => {
@@ -338,101 +386,134 @@ export default function Studio({
     }).catch(() => {});
   }
 
-  async function piLogin() {
-    if (!window.Pi) {
-      setPayMsg(dict.pi.loginNote);
-      return;
-    }
+  /** Remembers the Pi account on this device, so a reload keeps the visitor signed in. */
+  function rememberUser(u: PiUser) {
+    setPiUser(u);
+    setBad((b) => ({ ...b, name: undefined }));
+    setName((n) => n || `@${u.username}`);
     try {
-      const auth = await window.Pi.authenticate(["payments"], completeIncomplete);
-      setPiUser(auth?.user?.username || "Pi");
-      setPayMsg(null);
+      localStorage.setItem(PI_USER_KEY, JSON.stringify(u));
     } catch {
-      setPayMsg(dict.pi.loginNote);
+      /* noop */
     }
   }
 
-  function payRevision() {
-    if (!window.Pi) {
-      setPayMsg(dict.pi.loginNote);
-      return;
-    }
-    if (!piConfigured) {
-      setPayMsg(dict.pi.payNote);
-      return;
-    }
-    if (!piUser) {
-      setPayMsg(dict.pi.needLogin);
-      return;
-    }
-    const amount = toPi(KRW.revision, piKrw);
-    setPaying(true);
-    setPayMsg(null);
+  async function loadPoints(u: PiUser) {
     try {
-      window.Pi.createPayment(
-        {
-          amount,
-          memo: "PIWORKS STUDIO · extra revision",
-          metadata: { item: "revision", site: "piworks-studio" },
-        },
-        {
-          onReadyForServerApproval: async (paymentId: string) => {
-            try {
-              const r = await fetch("/api/pi/approve", {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({ paymentId }),
-              });
-              if (!r.ok) {
-                const d = (await r.json().catch(() => ({}))) as { code?: string };
-                setPayMsg(d.code === "pi_not_configured" ? dict.pi.payNote : dict.pi.payFail);
-              }
-            } catch {
-              setPayMsg(dict.pi.payFail);
-            }
-          },
-          onReadyForServerCompletion: async (paymentId: string, txid: string) => {
-            try {
-              const r = await fetch("/api/pi/complete", {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({ paymentId, txid }),
-              });
-              setPayMsg(r.ok ? dict.pi.paySuccess : dict.pi.payFail);
-            } catch {
-              setPayMsg(dict.pi.payFail);
-            }
-            setPaying(false);
-          },
-          onCancel: () => {
-            setPaying(false);
-            setPayMsg(dict.pi.payCancel);
-          },
-          onError: () => {
-            setPaying(false);
-            setPayMsg(dict.pi.payFail);
-          },
-        },
+      const r = await fetch(
+        `/api/points?uid=${encodeURIComponent(u.uid)}&user=${encodeURIComponent(u.username)}`,
       );
+      if (!r.ok) throw new Error("points");
+      const d = (await r.json()) as {
+        ok?: boolean;
+        points?: number;
+        streak?: number;
+        checkedToday?: boolean;
+        welcomeAwarded?: boolean;
+      };
+      if (!d.ok || typeof d.points !== "number") throw new Error("points");
+      setPts({ points: d.points, streak: d.streak ?? 0, checkedToday: Boolean(d.checkedToday) });
+      if (d.welcomeAwarded) setToast(dict.pts.welcome);
     } catch {
-      setPaying(false);
-      setPayMsg(dict.pi.payFail);
+      setPts(null);
+      setToast(dict.pts.loadFail);
     }
+  }
+
+  /** `window.Pi.authenticate` → remember the account → load its points. */
+  async function piLogin(): Promise<PiUser | null> {
+    if (!window.Pi) {
+      setToast(dict.pi.loginNote);
+      return null;
+    }
+    try {
+      const auth = await window.Pi.authenticate(["payments"], completeIncomplete);
+      const username = auth?.user?.username || "";
+      const uid = auth?.user?.uid || "";
+      if (!uid || !username) {
+        setToast(dict.pi.loginNote);
+        return null;
+      }
+      const u = { uid, username };
+      rememberUser(u);
+      await loadPoints(u);
+      return u;
+    } catch {
+      setToast(dict.pi.loginNote);
+      return null;
+    }
+  }
+
+  /** Today's attendance: +10P, with +30P on every 7th consecutive day. */
+  async function checkAttendance() {
+    let user = piUser;
+    if (!user) user = await piLogin();
+    if (!user) return;
+    if (pts?.checkedToday) {
+      setToast(dict.pts.already);
+      return;
+    }
+    setChecking(true);
+    try {
+      const r = await fetch("/api/points", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ uid: user.uid, user: user.username, action: "checkin" }),
+      });
+      const d = (await r.json().catch(() => ({}))) as {
+        ok?: boolean;
+        points?: number;
+        streak?: number;
+        checkedToday?: boolean;
+        awarded?: number;
+        bonus?: number;
+        already?: boolean;
+      };
+      if (!r.ok || !d.ok || typeof d.points !== "number") throw new Error("points");
+      setPts({ points: d.points, streak: d.streak ?? 0, checkedToday: Boolean(d.checkedToday) });
+      setToast(d.already ? dict.pts.already : d.bonus ? dict.pts.gotWeek : dict.pts.gotCheckin);
+    } catch {
+      setToast(dict.pts.saveFail);
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  /** Points at the exact box that is missing instead of one vague warning. */
+  function focusField(key: "name" | "contact" | "message") {
+    const el =
+      key === "name" ? nameRef.current : key === "contact" ? contactRef.current : msgRef.current;
+    el?.focus({ preventScroll: false });
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function validateInquiry(): boolean {
+    const next: { name?: string; contact?: string; message?: string } = {};
+    if (!name.trim()) next.name = dict.form.errName;
+    if (!contact.trim()) {
+      next.contact = dict.form.errContactEmpty;
+    } else {
+      const v = contact.trim();
+      const looksEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      const looksPhone = v.replace(/\D/g, "").length >= 7;
+      const looksHandle = /^@[A-Za-z0-9_.]{3,40}$/.test(v);
+      const looksLink = /^(https?:\/\/)?(t\.me|telegram\.me)\/[A-Za-z0-9_]{3,40}$/.test(v);
+      if (!looksEmail && !looksPhone && !looksHandle && !looksLink) next.contact = dict.form.errContact;
+    }
+    if (message.trim().length < 5) next.message = dict.form.errMessage;
+    setBad(next);
+    const first = (["name", "contact", "message"] as const).find((k) => next[k]);
+    if (first) {
+      focusField(first);
+      return false;
+    }
+    return true;
   }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErr(null);
-    if (!name.trim() || !contact.trim() || message.trim().length < 5) {
-      setErr(dict.form.errRequired);
-      return;
-    }
-    const looksEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.trim());
-    const looksPhone = contact.replace(/\D/g, "").length >= 7;
-    if (!looksEmail && !looksPhone) {
-      setErr(dict.form.errContact);
-      return;
-    }
+    if (!validateInquiry()) return;
     setSending(true);
     try {
       const r = await fetch("/api/inquiries", {
@@ -442,6 +523,7 @@ export default function Studio({
           name,
           contact,
           callRequested: callWanted,
+          callTime: callWanted ? (callTime === dict.form.callTimes[4] ? callTimeFree : callTime) : "",
           pkg,
           message,
           lang: dict.code,
@@ -455,11 +537,18 @@ export default function Studio({
         queue?: number;
       };
       if (r.ok && d.ok && d.ticket) {
-        setDone({ ticket: d.ticket, queue: Number(d.queue) || 1, call: callWanted });
+        setDone({
+          ticket: d.ticket,
+          queue: Number(d.queue) || 1,
+          call: callWanted,
+          callTime: callWanted ? (callTime === dict.form.callTimes[4] ? callTimeFree : callTime) : "",
+        });
         setName("");
         setContact("");
         setMessage("");
         setCallWanted(false);
+        setCallTime("");
+        setCallTimeFree("");
       } else if (d.code === "contact") {
         setErr(dict.form.errContact);
       } else if (d.code === "required") {
@@ -512,6 +601,37 @@ export default function Studio({
             </span>
           </a>
           <div className="top-right">
+            {piMode &&
+              (piUser ? (
+                <button
+                  className="acct"
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById("points")
+                      ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                  }
+                  aria-label={`@${piUser.username} · ${dict.pts.balance} ${pts ? `${pts.points}P` : ""}`}
+                >
+                  <span className="ac-txt">
+                    <span className="ac-name">@{piUser.username}</span>
+                    <span className="ac-pt">
+                      <em>{dict.pts.balance}</em> {pts ? `${pts.points}P` : "…"}
+                    </span>
+                  </span>
+                </button>
+              ) : (
+                <button
+                  className="acct acct-login"
+                  type="button"
+                  onClick={() => void piLogin()}
+                >
+                  <span className="ac-coin" aria-hidden="true">
+                    π
+                  </span>
+                  <span className="ac-name ac-name-inline">{dict.pts.login}</span>
+                </button>
+              ))}
             {piMode && (
               <a className="bell" href="#faq" aria-label={dict.tab.info} title={dict.tab.info}>
                 <Icon name="bell" size={15} />
@@ -550,7 +670,14 @@ export default function Studio({
 
       <main id="top">
         {piMode ? (
-          <PiHome dict={dict} hasPrice={Boolean(price)} />
+          <PiHome
+            dict={dict}
+            hasPrice={Boolean(price)}
+            pts={pts}
+            checking={checking}
+            onCheckin={() => void checkAttendance()}
+            onTrial={() => setTrialOpen(true)}
+          />
         ) : (
         <section className="hero">
           <div className="hero-bg" aria-hidden="true" />
@@ -741,24 +868,12 @@ export default function Studio({
             </div>
             {piMode && (
               <div className="pay-box">
-                {!piUser && (
-                  <button className="addon-pay ghost" type="button" onClick={piLogin}>
-                    <Icon name="lock" size={12} />
-                    {dict.nav.piLogin}
-                  </button>
-                )}
-                <button
-                  className="addon-pay"
-                  type="button"
-                  onClick={payRevision}
-                  disabled={!piConfigured || paying}
-                >
-                  <Icon name="card" size={12} />
-                  {dict.pkg.payWithPi}
-                </button>
+                {/* Large custom work is quoted by hand: only the 1 π trial takes a direct payment. */}
+                <a className="addon-pay" href="#inquiry">
+                  <Icon name="send" size={12} />
+                  {dict.pkg.cta}
+                </a>
                 <p className="addon-hint">{dict.pi.addonHint}</p>
-                {!piConfigured && <p className="pay-note">{dict.pi.payNote}</p>}
-                {payMsg && <p className="pay-msg">{payMsg}</p>}
               </div>
             )}
           </div>
@@ -821,46 +936,63 @@ export default function Studio({
                     <b>{done.queue}</b>
                   </div>
                 </div>
-                {done.call && <p className="call-note">{dict.form.callNote}</p>}
+                {done.call && (
+                  <p className="call-note">
+                    {dict.form.callNote}
+                    {done.callTime ? ` (${done.callTime})` : ""}
+                  </p>
+                )}
                 <button type="button" onClick={() => setDone(null)}>
                   {dict.form.again}
                 </button>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
-                <div className="field">
+                <div className={`field${bad.name ? " bad" : ""}`}>
                   <label htmlFor="f-name">
                     <Icon name="user" size={12} />
                     {dict.form.name} *
                   </label>
                   <input
                     id="f-name"
+                    ref={nameRef}
                     name="name"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setBad((b) => ({ ...b, name: undefined }));
+                    }}
                     placeholder={dict.form.namePh}
+                    aria-invalid={Boolean(bad.name)}
                     maxLength={80}
                     autoComplete="name"
                     required
                   />
+                  {bad.name && <small className="field-err">{bad.name}</small>}
                 </div>
 
-                <div className="field">
+                <div className={`field${bad.contact ? " bad" : ""}`}>
                   <label htmlFor="f-contact">
                     <Icon name="mail" size={12} />
                     {dict.form.contact} *
                   </label>
                   <input
                     id="f-contact"
+                    ref={contactRef}
                     name="contact"
                     value={contact}
-                    onChange={(e) => setContact(e.target.value)}
+                    onChange={(e) => {
+                      setContact(e.target.value);
+                      setBad((b) => ({ ...b, contact: undefined }));
+                    }}
                     placeholder={dict.form.contactPh}
+                    aria-invalid={Boolean(bad.contact)}
                     maxLength={120}
                     inputMode="text"
                     autoComplete="email"
                     required
                   />
+                  {bad.contact && <small className="field-err">{bad.contact}</small>}
                 </div>
 
                 <label className="check">
@@ -871,6 +1003,38 @@ export default function Studio({
                   />
                   <span>{dict.form.call}</span>
                 </label>
+
+                {callWanted && (
+                  <div className="calltime">
+                    <div className="calltime-h">
+                      <Icon name="clock" size={12} />
+                      {dict.form.callTime}
+                    </div>
+                    <div className="calltime-opts" role="group" aria-label={dict.form.callTime}>
+                      {dict.form.callTimes.map((label) => (
+                        <button
+                          key={label}
+                          type="button"
+                          className={callTime === label ? "on" : ""}
+                          aria-pressed={callTime === label}
+                          onClick={() => setCallTime(callTime === label ? "" : label)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {callTime === dict.form.callTimes[4] && (
+                      <input
+                        className="calltime-free"
+                        value={callTimeFree}
+                        onChange={(e) => setCallTimeFree(e.target.value)}
+                        placeholder={dict.form.callTimePh}
+                        maxLength={60}
+                        aria-label={dict.form.callTime}
+                      />
+                    )}
+                  </div>
+                )}
 
                 <div className="field">
                   <label>
@@ -892,22 +1056,28 @@ export default function Studio({
                   </div>
                 </div>
 
-                <div className="field">
+                <div className={`field${bad.message ? " bad" : ""}`}>
                   <label htmlFor="f-msg">
                     <Icon name="edit" size={12} />
                     {dict.form.message} *
                   </label>
                   <textarea
                     id="f-msg"
+                    ref={msgRef}
                     name="message"
-                    className={quoteFlash ? "flash" : undefined}
+                    className={`${quoteFlash ? "flash" : ""}${bad.message ? " invalid" : ""}`}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      setBad((b) => ({ ...b, message: undefined }));
+                    }}
                     placeholder={dict.form.messagePh}
+                    aria-invalid={Boolean(bad.message)}
                     maxLength={2000}
                     rows={4}
                     required
                   />
+                  {bad.message && <small className="field-err">{bad.message}</small>}
                 </div>
 
                 <input
@@ -1001,6 +1171,24 @@ export default function Studio({
         )}
       </footer>
 
+      {piMode && toast && (
+        <div className="pts-toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
+
+      {piMode && (
+        <TrialModal
+          dict={dict}
+          open={trialOpen}
+          onClose={() => setTrialOpen(false)}
+          piUser={piUser}
+          balance={pts ? pts.points : null}
+          piConfigured={piConfigured}
+          onLogin={piLogin}
+        />
+      )}
+
       <div className="tabbar-gap" aria-hidden="true" />
 
       <TabBar
@@ -1019,11 +1207,70 @@ const PI_TILES: { href: string; icon: string; tone: string }[] = [
   { href: "#inquiry", icon: "crown", tone: "amber" },
 ];
 
-function PiHome({ dict, hasPrice }: { dict: Dict; hasPrice: boolean }) {
+function PiHome({
+  dict,
+  hasPrice,
+  pts,
+  checking,
+  onCheckin,
+  onTrial,
+}: {
+  dict: Dict;
+  hasPrice: boolean;
+  pts: { points: number; streak: number; checkedToday: boolean } | null;
+  checking: boolean;
+  onCheckin: () => void;
+  onTrial: () => void;
+}) {
+  const checked = Boolean(pts?.checkedToday);
   return (
     <section className="phero" aria-labelledby="phero-h">
       <div className="phero-sky" aria-hidden="true" />
       <div className="wrap phero-in">
+        <div className="pstrip" id="points" role="group" aria-label={dict.pts.bannerTitle}>
+          <div className="ps-head">
+            <span className="coin" aria-hidden="true">
+              π
+            </span>
+            <span className="ps-title">{dict.pts.bannerTitle}</span>
+          </div>
+          <div className="ps-sub">
+            <span className="sh" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z" />
+              </svg>
+            </span>
+            {dict.pts.bannerSub}
+          </div>
+          <div className="ps-row">
+            <button
+              className={`ps-att${checked ? " is-checked" : ""}`}
+              type="button"
+              onClick={onCheckin}
+              disabled={checking || checked}
+              aria-label={checked ? dict.pts.checked : `${dict.pts.checkin} +10P · ${dict.pts.streak}`}
+            >
+              <span className="em" aria-hidden="true">
+                {checked ? "✓" : "📅"}
+              </span>
+              {checked ? (
+                dict.pts.checked
+              ) : (
+                <>
+                  {dict.pts.checkin} <b>+10P</b>
+                  <u>· {dict.pts.streak}</u>
+                </>
+              )}
+            </button>
+            <button className="ps-trial" type="button" onClick={onTrial}>
+              <span className="em" aria-hidden="true">
+                ⚡
+              </span>
+              {dict.pts.trial}
+            </button>
+          </div>
+        </div>
+
         <div className="phero-head">
           <span className="eyebrow">
             <span className="dot" aria-hidden="true" />

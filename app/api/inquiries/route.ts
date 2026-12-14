@@ -4,7 +4,7 @@ import { listInquiries, saveInquiry } from "@/lib/store";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PKGS = new Set(["starter", "build", "full", "revision"]);
+const PKGS = new Set(["starter", "build", "full", "revision", "trial"]);
 const LANGS = new Set(["ko", "en", "zh", "ja", "es", "fr", "de", "pt", "vi", "th", "id", "ru"]);
 
 const hits = new Map<string, { n: number; at: number }>();
@@ -33,7 +33,10 @@ function clean(value: unknown, max: number): string {
 function validContact(v: string): boolean {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const phone = /^[+()\d][\d\s()\-.]{6,}$/.test(v) && v.replace(/\D/g, "").length >= 7;
-  return email || phone;
+  // A Telegram / social handle is a legitimate way to reach a Pi visitor.
+  const handle = /^@[A-Za-z0-9_.]{3,40}$/.test(v);
+  const telegramLink = /^(https?:\/\/)?(t\.me|telegram\.me)\/[A-Za-z0-9_]{3,40}$/.test(v);
+  return email || phone || handle || telegramLink;
 }
 
 export async function POST(request: Request) {
@@ -64,6 +67,7 @@ export async function POST(request: Request) {
   const lang = typeof body.lang === "string" && LANGS.has(body.lang) ? body.lang : "ko";
   const mode = body.mode === "pi" ? "pi" : "web";
   const callRequested = body.callRequested === true;
+  const callTime = callRequested ? clean(body.callTime, 60) : "";
 
   if (name.length < 1 || message.length < 5) {
     return NextResponse.json({ ok: false, code: "required" }, { status: 400 });
@@ -73,7 +77,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await saveInquiry({ name, contact, message, pkg, lang, mode, callRequested });
+    const result = await saveInquiry({ name, contact, message, pkg, lang, mode, callRequested, callTime });
     return NextResponse.json({ ok: true, ...result });
   } catch {
     return NextResponse.json({ ok: false, code: "store" }, { status: 500 });
