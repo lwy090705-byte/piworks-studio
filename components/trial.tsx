@@ -56,6 +56,16 @@ export default function TrialModal({
     }
   }, [open]);
 
+  // Reopening the sheet always starts a fresh request, never the last receipt.
+  useEffect(() => {
+    if (open) return;
+    setDone(null);
+    setMsg(null);
+    setBad({});
+    setBusy(false);
+    setPaying(false);
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;

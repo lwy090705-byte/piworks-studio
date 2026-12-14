@@ -543,7 +543,8 @@ export default function Studio({
           call: callWanted,
           callTime: callWanted ? (callTime === dict.form.callTimes[4] ? callTimeFree : callTime) : "",
         });
-        setName("");
+        // A signed-in visitor keeps their handle in the name box for the next request.
+        setName(piUser ? `@${piUser.username}` : "");
         setContact("");
         setMessage("");
         setCallWanted(false);
