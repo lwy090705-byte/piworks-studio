@@ -31,11 +31,42 @@ declare global {
   }
 }
 
-const SHOTS = [
-  { img: "/shots/tarot_full.png", href: "https://www.destiny-tarot.kr" },
-  { img: "/shots/ham_full.png", href: "https://www.hamspang.com" },
-  { img: "/shots/robot_full.png", href: "https://global-robot-hub-pi.vercel.app" },
-  { img: "/shots/travel_lux.jpg", href: "https://world-travel-pi.vercel.app" },
+type Shot = {
+  /** Thumbnail of the Pi build (Pi Browser / ?mode=pi). */
+  imgPi: string;
+  /** Thumbnail of the store-facing build, with no Pi mark on screen. */
+  imgWeb: string;
+  /** Where a Pi Browser visitor tries the app. */
+  hrefPi: string;
+  /** Where a web / Play Store visitor tries the app. */
+  hrefWeb: string;
+};
+
+const SHOTS: Shot[] = [
+  {
+    imgPi: "/shots/tarot_full.png",
+    imgWeb: "/shots/tarot_web.png",
+    hrefPi: "https://www.destiny-tarot.kr",
+    hrefWeb: "https://destiny-tarot-playstore.vercel.app",
+  },
+  {
+    imgPi: "/shots/ham_full.png",
+    imgWeb: "/shots/ham_full.png",
+    hrefPi: "https://www.hamspang.com",
+    hrefWeb: "https://www.hamspang.com",
+  },
+  {
+    imgPi: "/shots/robot_full.png",
+    imgWeb: "/shots/robot_full.png",
+    hrefPi: "https://global-robot-hub-pi.vercel.app",
+    hrefWeb: "https://global-robot-app.vercel.app",
+  },
+  {
+    imgPi: "/shots/travel_lux.jpg",
+    imgWeb: "/shots/travel_web.png",
+    hrefPi: "https://world-travel-pi.vercel.app",
+    hrefWeb: "https://world-travel-pi.vercel.app",
+  },
 ];
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -550,29 +581,33 @@ export default function Studio({
             </span>
           </div>
           <div className="pf-grid">
-            {dict.pf.items.map((item, i) => (
-              <a
-                key={item.name}
-                className="pf-card"
-                href={SHOTS[i].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${item.name} — ${dict.pf.open}`}
-              >
-                <div className="pf-shot">
-                  <img src={SHOTS[i].img} alt={item.name} loading={i > 1 ? "lazy" : "eager"} />
-                  {i === 0 && <span className="pf-badge">{dict.pf.badge}</span>}
-                </div>
-                <div className="pf-body">
-                  <span className="pf-name">{item.name}</span>
-                  <span className="pf-desc">{item.desc}</span>
-                  <span className="pf-open">
-                    {dict.pf.open}
-                    <Icon name="ext" size={11} />
-                  </span>
-                </div>
-              </a>
-            ))}
+            {dict.pf.items.map((item, i) => {
+              const shot = SHOTS[i];
+              const img = piMode ? shot.imgPi : shot.imgWeb;
+              return (
+                <a
+                  key={item.name}
+                  className="pf-card"
+                  href={piMode ? shot.hrefPi : shot.hrefWeb}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.name} — ${dict.pf.open}`}
+                >
+                  <div className="pf-shot">
+                    <img src={img} alt={item.name} loading={i > 1 ? "lazy" : "eager"} />
+                    {i === 0 && <span className="pf-badge">{dict.pf.badge}</span>}
+                  </div>
+                  <div className="pf-body">
+                    <span className="pf-name">{item.name}</span>
+                    <span className="pf-desc">{item.desc}</span>
+                    <span className="pf-open">
+                      {dict.pf.open}
+                      <Icon name="ext" size={11} />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
 

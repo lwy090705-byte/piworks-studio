@@ -40,7 +40,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description: dict.meta.desc,
       siteName: brand.name,
       type: "website",
-      images: ["/shots/tarot_full.png"],
+      images: [piMode ? "/shots/tarot_full.png" : "/shots/tarot_web.png"],
     },
   };
 }
