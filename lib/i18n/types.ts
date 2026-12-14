@@ -121,6 +121,8 @@ export type Dict = {
     onlyNote: string;
     rateLive: string;
     rateFallback: string;
+    /** Pi mode shows fixed π prices, not a live-rate conversion. */
+    fixedPrice: string;
     payNote: string;
     needLogin: string;
     loginNote: string;

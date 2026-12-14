@@ -202,6 +202,7 @@ const ja: Dict = {
     onlyNote: "Pi Browser では π の価格だけを表示します",
     rateLive: "リアルタイム π 価格",
     rateFallback: "π 価格を読み込み中",
+    fixedPrice: "Pi エコシステム特別固定価格",
     payNote: "Pi 決済は準備中です。相談・見積りはそのまま受け付けます。",
     needLogin: "先に Pi でログインしてください。",
     loginNote: "Pi ログインは Pi Browser でのみ使えます。",

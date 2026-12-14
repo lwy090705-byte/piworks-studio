@@ -202,6 +202,7 @@ const zh: Dict = {
     onlyNote: "在 Pi Browser 中只显示 π 价格",
     rateLive: "实时 π 价格",
     rateFallback: "正在获取 π 价格",
+    fixedPrice: "Pi 生态特别固定价",
     payNote: "Pi 支付正在准备中，咨询和报价照常接单。",
     needLogin: "请先用 Pi 登录。",
     loginNote: "Pi 登录只能在 Pi Browser 中使用。",

@@ -202,6 +202,7 @@ const vi: Dict = {
     onlyNote: "Trong Pi Browser chỉ hiện giá bằng π",
     rateLive: "Giá π trực tiếp",
     rateFallback: "Đang tải giá π",
+    fixedPrice: "Giá cố định cho cộng đồng Pi",
     payNote: "Thanh toán Pi đang được chuẩn bị. Yêu cầu tư vấn vẫn nhận bình thường.",
     needLogin: "Hãy đăng nhập bằng Pi trước.",
     loginNote: "Đăng nhập Pi chỉ dùng được trong Pi Browser.",

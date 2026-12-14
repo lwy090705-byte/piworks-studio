@@ -202,6 +202,7 @@ const th: Dict = {
     onlyNote: "ใน Pi Browser จะแสดงเฉพาะราคาเป็น π",
     rateLive: "ราคา π สด",
     rateFallback: "กำลังโหลดราคา π",
+    fixedPrice: "ราคาคงที่พิเศษสำหรับชุมชน Pi",
     payNote: "ระบบจ่าย Pi กำลังเตรียมพร้อม ยังรับปรึกษาได้ตามปกติ",
     needLogin: "กรุณาเข้าสู่ระบบด้วย Pi ก่อน",
     loginNote: "เข้าสู่ระบบ Pi ได้เฉพาะใน Pi Browser",

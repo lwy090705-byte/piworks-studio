@@ -202,6 +202,7 @@ const ko: Dict = {
     onlyNote: "Pi Browser에서는 π 가격만 보입니다",
     rateLive: "실시간 π 시세",
     rateFallback: "π 시세를 불러오는 중",
+    fixedPrice: "파이 생태계 특별 고정가",
     payNote: "Pi 결제는 준비 중입니다. 상담·견적은 그대로 접수됩니다.",
     needLogin: "먼저 Pi로 로그인해 주세요.",
     loginNote: "Pi 로그인은 Pi Browser에서만 할 수 있어요.",

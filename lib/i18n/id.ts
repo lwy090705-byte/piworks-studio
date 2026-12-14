@@ -202,6 +202,7 @@ const id: Dict = {
     onlyNote: "Di Pi Browser hanya tampil harga π",
     rateLive: "Harga π langsung",
     rateFallback: "Memuat harga π",
+    fixedPrice: "Harga tetap khusus komunitas Pi",
     payNote: "Pembayaran Pi sedang disiapkan. Konsultasi tetap diterima.",
     needLogin: "Silakan masuk dengan Pi dulu.",
     loginNote: "Masuk dengan Pi hanya bisa di Pi Browser.",

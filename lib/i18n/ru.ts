@@ -202,6 +202,7 @@ const ru: Dict = {
     onlyNote: "В Pi Browser видны только цены в π",
     rateLive: "Курс π онлайн",
     rateFallback: "Загрузка курса π",
+    fixedPrice: "Фиксированная цена для сообщества Pi",
     payNote: "Оплата Pi готовится. Заявки принимаются как обычно.",
     needLogin: "Сначала войдите через Pi.",
     loginNote: "Вход через Pi работает только в Pi Browser.",

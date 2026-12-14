@@ -202,6 +202,7 @@ const es: Dict = {
     onlyNote: "En Pi Browser solo se muestran precios en π",
     rateLive: "Precio de π en vivo",
     rateFallback: "Cargando el precio de π",
+    fixedPrice: "Precio fijo especial comunidad Pi",
     payNote: "El pago con Pi se está preparando. Las consultas siguen entrando.",
     needLogin: "Primero entra con Pi.",
     loginNote: "El acceso con Pi solo funciona en Pi Browser.",

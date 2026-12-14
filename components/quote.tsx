@@ -2,17 +2,15 @@
 
 import { useState } from "react";
 import type { Dict } from "@/lib/i18n/types";
-import { QUOTE, addonPrice, krwPrice, piPrice } from "@/lib/prices";
+import { addonPrice, krwPrice, piPrice, quoteSteps } from "@/lib/prices";
 
 export default function QuoteCalculator({
   dict,
   piMode,
-  piKrw,
   onSend,
 }: {
   dict: Dict;
   piMode: boolean;
-  piKrw: number;
   onSend: (text: string) => void;
 }) {
   const q = dict.quote;
@@ -21,19 +19,21 @@ export default function QuoteCalculator({
   const [platform, setPlatform] = useState(0);
   const [features, setFeatures] = useState<boolean[]>([false, false, false, false]);
 
-  const platformAdd = QUOTE.platforms[platform] ?? 0;
-  const featureAdd = features.reduce((sum, on, i) => (on ? sum + QUOTE.features[i] : sum), 0);
-  const total = QUOTE.base + platformAdd + featureAdd;
+  // KRW steps on the web face, clean fixed π steps on the Pi face.
+  const steps = quoteSteps(piMode);
+  const platformAdd = steps.platforms[platform] ?? 0;
+  const featureAdd = features.reduce((sum, on, i) => (on ? sum + steps.features[i] : sum), 0);
+  const total = steps.base + platformAdd + featureAdd;
 
   /** Money for the active mode — π only in Pi mode, fiat only in web mode. */
   const totalMoney = (open = true) =>
-    piMode ? piPrice(total, piKrw, open) : krwPrice(total, dict.code, open);
-  const amount = (krw: number) => (piMode ? piPrice(krw, piKrw, false) : krwPrice(krw, dict.code, false));
-  const add = (krw: number) => addonPrice(krw, dict.code, piMode, piKrw);
+    piMode ? piPrice(total, open) : krwPrice(total, dict.code, open);
+  const amount = (value: number) => (piMode ? piPrice(value, false) : krwPrice(value, dict.code, false));
+  const add = (value: number) => addonPrice(value, dict.code, piMode);
 
   function buildQuoteText(): string {
     const picked = features
-      .map((on, i) => (on ? `${q.features[i]} (${add(QUOTE.features[i])})` : null))
+      .map((on, i) => (on ? `${q.features[i]} (${add(steps.features[i])})` : null))
       .filter(Boolean) as string[];
     const lines = [
       q.prefill.title,
@@ -61,7 +61,7 @@ export default function QuoteCalculator({
               onClick={() => setPlatform(i)}
             >
               <span className="calc-p-name">{name}</span>
-              <span className="calc-p-add">{add(QUOTE.platforms[i])}</span>
+              <span className="calc-p-add">{add(steps.platforms[i])}</span>
             </button>
           ))}
         </div>
@@ -91,7 +91,7 @@ export default function QuoteCalculator({
                   )}
                 </span>
                 <span className="calc-f-name">{name}</span>
-                <span className="calc-f-add">{add(QUOTE.features[i])}</span>
+                <span className="calc-f-add">{add(steps.features[i])}</span>
               </button>
             );
           })}
@@ -107,7 +107,7 @@ export default function QuoteCalculator({
           <b>{totalMoney(true)}</b>
         </div>
         <div className="calc-note">
-          {q.baseLabel} {amount(QUOTE.base)}
+          {q.baseLabel} {amount(steps.base)}
           {platformAdd > 0 && (
             <>
               {" + "}

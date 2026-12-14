@@ -7,14 +7,7 @@ import TrialModal, { type PiUser } from "@/components/trial";
 import { brandOf } from "@/lib/brand";
 import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
-import {
-  FALLBACK_PI_KRW,
-  KRW,
-  PKG_KEYS,
-  krwPrice,
-  piPrice,
-  type PkgKey,
-} from "@/lib/prices";
+import { KRW, PI, PKG_KEYS, krwPrice, piPrice, type PkgKey } from "@/lib/prices";
 
 declare global {
   interface Window {
@@ -283,19 +276,20 @@ function Icon({ name, size = 14 }: { name: string; size?: number }) {
 
 function Price({
   amount,
+  pi,
   open = true,
   dict,
   piMode,
-  piKrw,
 }: {
   amount: number;
+  /** Fixed π price for Pi mode — never converted at the live rate. */
+  pi: number;
   open?: boolean;
   dict: Dict;
   piMode: boolean;
-  piKrw: number;
 }) {
   if (piMode) {
-    return <div className="price-pi">{piPrice(amount, piKrw, open)}</div>;
+    return <div className="price-pi">{piPrice(pi, open)}</div>;
   }
   // Web mode: fiat only — no π reference at all.
   return (
@@ -323,7 +317,6 @@ export default function Studio({
 }) {
   const [lang, setLang] = useState(initialLang);
   const [piMode, setPiMode] = useState(initialPiMode);
-  const [price, setPrice] = useState<{ piKrw: number; piUsd: number } | null>(null);
 
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -352,23 +345,6 @@ export default function Studio({
   const base = getDict(lang);
   const dict = useMemo(() => forMode(base, piMode), [base, piMode]);
   const brand = brandOf(piMode);
-  const piKrw = price?.piKrw ?? FALLBACK_PI_KRW;
-
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/pi-price")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!alive || !d) return;
-        const k = Number(d.piKrw);
-        const u = Number(d.piUsd);
-        if (Number.isFinite(k) && k > 0) setPrice({ piKrw: k, piUsd: Number.isFinite(u) ? u : 0 });
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = dict.code;
@@ -769,7 +745,6 @@ export default function Studio({
         {piMode ? (
           <PiHome
             dict={dict}
-            hasPrice={Boolean(price)}
             pts={pts}
             checking={checking}
             onCheckin={() => void checkAttendance()}
@@ -782,9 +757,6 @@ export default function Studio({
           <div className="ring r1" aria-hidden="true" />
           <div className="ring r2" aria-hidden="true" />
           <div className="ring r3" aria-hidden="true" />
-          <span className="pi-ghost" aria-hidden="true">
-            {brand.mark}
-          </span>
 
           <div className="wrap hero-in">
             <span className="eyebrow">
@@ -804,6 +776,22 @@ export default function Studio({
               <span>{dict.hero.helper}</span>
             </p>
 
+            {/* The waving robot with the golden 'A' chest badge — the APPWORKS face of the
+                same hero art PIWORKS shows in Pi mode. */}
+            <div className="hero-art">
+              <picture>
+                <source srcSet="/images/appworks-hero-robot.webp" type="image/webp" />
+                <img
+                  src="/images/appworks-hero-robot.png"
+                  alt=""
+                  width={1024}
+                  height={1536}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </picture>
+            </div>
+
             <div className="hero-cta">
               <a className="btn btn-gold" href="#inquiry">
                 {dict.hero.cta1}
@@ -816,7 +804,7 @@ export default function Studio({
 
             <div className="rate">
               <span className="rate-dot" aria-hidden="true" />
-              {piMode ? <>{price ? dict.pi.rateLive : dict.pi.rateFallback}</> : <>{base.web.hero.note}</>}
+              {piMode ? <>{dict.pi.fixedPrice}</> : <>{base.web.hero.note}</>}
             </div>
 
             <div className="band">
@@ -896,15 +884,11 @@ export default function Studio({
             </div>
             <span className="sec-note">
               <Icon name="spark" size={11} />
-              {piMode
-                ? price
-                  ? dict.pi.rateLive
-                  : dict.pi.rateFallback
-                : base.web.quote.note}
+              {piMode ? dict.pi.fixedPrice : base.web.quote.note}
             </span>
           </div>
           <p className="sec-lead">{dict.quote.sub}</p>
-          <QuoteCalculator dict={dict} piMode={piMode} piKrw={piKrw} onSend={applyQuote} />
+          <QuoteCalculator dict={dict} piMode={piMode} onSend={applyQuote} />
         </section>
 
         <section className="sec wrap" id="packages">
@@ -931,7 +915,7 @@ export default function Studio({
                   )}
                 </div>
                 {key === "build" && <span className="pkg-dur pkg-dur-inline">{dict.pkg.durations[i]}</span>}
-                <Price amount={KRW[key]} dict={dict} piMode={piMode} piKrw={piKrw} />
+                <Price amount={KRW[key]} pi={PI[key]} dict={dict} piMode={piMode} />
                 <ul className="pkg-list">
                   {dict.pkg.descs[i].map((d) => (
                     <li key={d}>
@@ -958,7 +942,7 @@ export default function Studio({
             </div>
             <div className="addon-price">
               {piMode ? (
-                <span className="price-pi">{piPrice(KRW.revision, piKrw, false)}</span>
+                <span className="price-pi">{piPrice(PI.revision, false)}</span>
               ) : (
                 <span className="price-main addon-main">{krwPrice(KRW.revision, dict.code, false)}</span>
               )}
@@ -1306,14 +1290,12 @@ const PI_TILES: { href: string; icon: string; tone: string }[] = [
 
 function PiHome({
   dict,
-  hasPrice,
   pts,
   checking,
   onCheckin,
   onTrial,
 }: {
   dict: Dict;
-  hasPrice: boolean;
   pts: { points: number; streak: number; checkedToday: boolean } | null;
   checking: boolean;
   onCheckin: () => void;
@@ -1434,7 +1416,7 @@ function PiHome({
 
         <div className="rate phero-rate">
           <span className="rate-dot" aria-hidden="true" />
-          {hasPrice ? dict.pi.rateLive : dict.pi.rateFallback}
+          {dict.pi.fixedPrice}
         </div>
 
         <div className="stats">
