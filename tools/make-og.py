@@ -168,7 +168,7 @@ def card_appworks() -> Image.Image:
         d.text((cx + 20, cy + 11), text, font=f4, fill=(236, 222, 248))
         cx += tw + 56
 
-    d.text((x, 556), "appworks-studio.vercel.app", font=font(22), fill=(140, 128, 168))
+    d.text((x, 556), "piworks-studio.vercel.app", font=font(22), fill=(140, 128, 168))
     return img
 
 
