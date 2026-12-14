@@ -133,20 +133,20 @@ export default function LegalPage({
                   <span className="legal-n" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span>{((piMode && s.hPi) || s.h).replace(/^\d+\.\s*/, "")}</span>
+                  <span>{fillBrand(((piMode && s.hPi) || s.h).replace(/^\d+\.\s*/, ""), piMode)}</span>
                 </h2>
                 {(piMode && s.pPi ? s.pPi : s.p ?? []).map((t) => (
-                  <p key={t}>{t}</p>
+                  <p key={t}>{fillBrand(t, piMode)}</p>
                 ))}
                 {s.ul && (
                   <ul>
                     {(piMode && s.ulPi ? s.ulPi : s.ul).map((t) => (
-                      <li key={t}>{t}</li>
+                      <li key={t}>{fillBrand(t, piMode)}</li>
                     ))}
                   </ul>
                 )}
                 {s.p2?.map((t) => (
-                  <p key={t}>{t}</p>
+                  <p key={t}>{fillBrand(t, piMode)}</p>
                 ))}
               </section>
             ))}
