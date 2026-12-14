@@ -78,7 +78,7 @@ const ko: Dict = {
     title: "직접 만들어 운영 중인 앱",
     note: "카드를 눌러 실제로 확인해 보세요",
     open: "직접 체험",
-    badge: "Pi App Studio 8위",
+    badge: "Pi App Studio · 인기 실운영",
     items: [
       { name: "운명과 타로", desc: "사주·타로·꿈해몽을 12개국어로 보는 운세 앱" },
       { name: "햄찌팡!", desc: "1분 두뇌 게임과 미니게임을 모은 아케이드" },
@@ -205,6 +205,8 @@ const ko: Dict = {
     payNote: "Pi 결제는 준비 중입니다. 상담·견적은 그대로 접수됩니다.",
     needLogin: "먼저 Pi로 로그인해 주세요.",
     loginNote: "Pi 로그인은 Pi Browser에서만 할 수 있어요.",
+    sdkError: "Pi 연결 오류",
+    sdkTimeout: "Pi 응답이 없어요. Pi Browser에서 다시 열어 주세요.",
     payTitle: "추가 수정 1회 · Pi 결제",
     payCancel: "결제를 취소했습니다.",
     paySuccess: "결제가 완료되었습니다. 접수 순서대로 안내드릴게요.",
@@ -236,7 +238,8 @@ const ko: Dict = {
       featuresPh: "예: 로그인, 지도, 즐겨찾기, 12개국어",
       contact: "연락처 (이메일 · 텔레그램 · @핸들)",
       contactPh: "hello@example.com 또는 @telegram",
-      receiver: "접수 메일",
+      receiver: "접수처",
+      receiverValue: "PIWORKS STUDIO 공식 접수 · 24시간 내 답변",
       pay: "1 π 결제하고 신청하기",
       paying: "결제 확인 중…",
       close: "닫기",
@@ -275,7 +278,7 @@ const ko: Dict = {
       note: "누르면 바로 계산",
     },
     pf: {
-      badge: "앱 스튜디오 8위",
+      badge: "앱 스튜디오 · 인기 실운영",
       items: [
         { name: "운명과 타로", desc: "사주·타로·꿈해몽을 12개국어로 보는 운세 앱" },
         { name: "햄찌팡!", desc: "1분 두뇌 게임과 미니게임을 모은 아케이드" },

@@ -78,7 +78,7 @@ const en: Dict = {
     title: "Apps we built and run",
     note: "Tap a card to try it for real",
     open: "Try it",
-    badge: "Pi App Studio #8",
+    badge: "Pi App Studio · Featured",
     items: [
       { name: "Destiny & Tarot", desc: "Fortunes, tarot and dream readings in 12 languages" },
       { name: "Hamjjippang!", desc: "An arcade of 1-minute brain games and mini games" },
@@ -205,6 +205,8 @@ const en: Dict = {
     payNote: "Pi payment is being prepared. Inquiries still go through.",
     needLogin: "Please sign in with Pi first.",
     loginNote: "Pi sign-in works only in the Pi Browser.",
+    sdkError: "Pi connection error",
+    sdkTimeout: "No answer from Pi. Reopen the app in Pi Browser and try again.",
     payTitle: "One extra revision · pay with Pi",
     payCancel: "Payment cancelled.",
     paySuccess: "Payment complete. We'll follow up in queue order.",
@@ -236,7 +238,8 @@ const en: Dict = {
       featuresPh: "e.g. login, map, favorites, 12 languages",
       contact: "Contact (email · Telegram · @handle)",
       contactPh: "hello@example.com or @telegram",
-      receiver: "Request inbox",
+      receiver: "Request desk",
+      receiverValue: "PIWORKS STUDIO official inbox · reply within 24 hours",
       pay: "Pay 1 π and send",
       paying: "Checking payment…",
       close: "Close",
@@ -275,7 +278,7 @@ const en: Dict = {
       note: "Tap and it calculates",
     },
     pf: {
-      badge: "App Studio #8",
+      badge: "App Studio · Featured",
       items: [
         { name: "Destiny & Tarot", desc: "Fortunes, tarot and dream readings in 12 languages" },
         { name: "Hamjjippang!", desc: "An arcade of 1-minute brain games and mini games" },

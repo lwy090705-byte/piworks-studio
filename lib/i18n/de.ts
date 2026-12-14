@@ -78,7 +78,7 @@ const de: Dict = {
     title: "Apps, die wir selbst gebaut haben",
     note: "Karte antippen und direkt ausprobieren",
     open: "Ausprobieren",
-    badge: "Pi App Studio Platz 8",
+    badge: "Pi App Studio · Im Betrieb",
     items: [
       { name: "Schicksal & Tarot", desc: "Horoskop, Tarot und Traumdeutung in 12 Sprachen" },
       { name: "Hamjjippang!", desc: "Arcade mit 1-Minuten-Denkspielen und Minigames" },
@@ -205,6 +205,8 @@ const de: Dict = {
     payNote: "Die Pi-Zahlung wird vorbereitet. Anfragen laufen weiter.",
     needLogin: "Bitte zuerst mit Pi anmelden.",
     loginNote: "Die Pi-Anmeldung funktioniert nur im Pi Browser.",
+    sdkError: "Pi-Verbindungsfehler",
+    sdkTimeout: "Keine Antwort von Pi. Bitte in Pi Browser erneut öffnen.",
     payTitle: "Eine Änderung extra · mit Pi zahlen",
     payCancel: "Zahlung abgebrochen.",
     paySuccess: "Zahlung abgeschlossen. Wir melden uns in Reihenfolge.",
@@ -236,7 +238,8 @@ const de: Dict = {
       featuresPh: "z. B. Login, Karte, Favoriten, 12 Sprachen",
       contact: "Kontakt (E-Mail · Telegram · @Name)",
       contactPh: "hallo@beispiel.de oder @telegram",
-      receiver: "Eingang",
+      receiver: "Annahme",
+      receiverValue: "Offizieller Eingang von PIWORKS STUDIO · Antwort innerhalb von 24 Stunden",
       pay: "1 π zahlen und senden",
       paying: "Zahlung wird geprüft…",
       close: "Schließen",
@@ -275,7 +278,7 @@ const de: Dict = {
       note: "Antippen und rechnen",
     },
     pf: {
-      badge: "App Studio Platz 8",
+      badge: "App Studio · Im Betrieb",
       items: [
         { name: "Schicksal & Tarot", desc: "Horoskop, Tarot und Traumdeutung in 12 Sprachen" },
         { name: "Hamjjippang!", desc: "Arcade mit 1-Minuten-Denkspielen und Minigames" },

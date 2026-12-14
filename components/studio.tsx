@@ -7,6 +7,7 @@ import TrialModal, { type PiUser } from "@/components/trial";
 import { brandOf } from "@/lib/brand";
 import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
+import { escapeToTopIfFramed } from "@/lib/iframe-escape";
 import {
   FALLBACK_PI_KRW,
   KRW,
@@ -20,6 +21,7 @@ declare global {
   interface Window {
     Pi?: {
       init: (opts: { version: string; sandbox?: boolean }) => void;
+      /** `username` must be in the scope list, or `user.username` comes back empty. */
       authenticate: (
         scope: string[],
         onIncomplete: (p: { identifier: string }) => void,
@@ -29,7 +31,74 @@ declare global {
         callbacks: Record<string, (...args: string[]) => void>,
       ) => void;
     };
+    /** Pi.init may run only once per page; remember that it already did. */
+    __piInitDone?: boolean;
   }
+}
+
+/**
+ * The Pi bridge talks to its parent window, so it can be used only once this page sits at the
+ * top (Pi Browser). Inside PiNet the app is framed, where every Pi call fails — the callers
+ * escape first (see `lib/iframe-escape.ts`).
+ */
+function initPi(): boolean {
+  if (typeof window === "undefined" || !window.Pi) return false;
+  if (window.__piInitDone) return true;
+  try {
+    window.Pi.init({ version: "2.0", sandbox: false });
+  } catch {
+    /* already initialised elsewhere */
+  }
+  window.__piInitDone = true;
+  return true;
+}
+
+/** Waits for the SDK script when the click lands before it finished loading, then inits it. */
+async function ensurePi(timeoutMs = 4000): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  const started = Date.now();
+  while (!window.Pi && Date.now() - started < timeoutMs) {
+    await new Promise((r) => window.setTimeout(r, 120));
+  }
+  return initPi();
+}
+
+/** The real message from a rejected Pi call, so a failure is never guessed at. */
+function errText(e: unknown): string {
+  if (!e) return "";
+  if (typeof e === "string") return e.trim();
+  if (typeof e === "object") {
+    const m = (e as { message?: unknown }).message;
+    if (typeof m === "string" && m.trim()) return m.trim();
+    try {
+      const s = JSON.stringify(e);
+      return s && s !== "{}" ? s : "";
+    } catch {
+      return "";
+    }
+  }
+  return String(e);
+}
+
+/**
+ * The bridge can also stay silent forever when there is no host to answer (a plain browser,
+ * a half-loaded SDK). A silent spinner tells the visitor nothing, so the call gets a deadline.
+ */
+const PI_NO_ANSWER = "pi_no_answer";
+function withPiDeadline<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const id = window.setTimeout(() => reject(new Error(PI_NO_ANSWER)), ms);
+    p.then(
+      (v) => {
+        window.clearTimeout(id);
+        resolve(v);
+      },
+      (e) => {
+        window.clearTimeout(id);
+        reject(e);
+      },
+    );
+  });
 }
 
 type Shot = {
@@ -343,25 +412,14 @@ export default function Studio({
   // Pi SDK is loaded only where a Pi payment can happen (Pi Browser / ?mode=pi).
   useEffect(() => {
     if (!piMode) return;
-    if (window.Pi) {
-      try {
-        window.Pi.init({ version: "2.0", sandbox: false });
-      } catch {
-        /* already initialised */
-      }
-      return;
-    }
+    if (initPi()) return;
     const existing = document.getElementById("pi-sdk") as HTMLScriptElement | null;
     const script = existing ?? document.createElement("script");
     script.id = "pi-sdk";
     script.src = "https://sdk.minepi.com/pi-sdk.js";
     script.async = true;
     script.onload = () => {
-      try {
-        window.Pi?.init({ version: "2.0", sandbox: false });
-      } catch {
-        /* noop */
-      }
+      initPi();
     };
     if (!existing) document.head.appendChild(script);
   }, [piMode]);
@@ -422,12 +480,19 @@ export default function Studio({
 
   /** `window.Pi.authenticate` → remember the account → load its points. */
   async function piLogin(): Promise<PiUser | null> {
-    if (!window.Pi) {
+    // Before any await, while the click gesture is still alive: inside PiNet the Pi bridge is
+    // unreachable, so hand this page to the top window and let it run as a normal Pi Browser tab.
+    if (escapeToTopIfFramed()) return null;
+    if (!(await ensurePi())) {
       setToast(dict.pi.loginNote);
       return null;
     }
     try {
-      const auth = await window.Pi.authenticate(["payments"], completeIncomplete);
+      // `username` is required for `auth.user.username`; `payments` for the 1 π flow.
+      const auth = await withPiDeadline(
+        window.Pi!.authenticate(["username", "payments"], completeIncomplete),
+        20000,
+      );
       const username = auth?.user?.username || "";
       const uid = auth?.user?.uid || "";
       if (!uid || !username) {
@@ -438,14 +503,21 @@ export default function Studio({
       rememberUser(u);
       await loadPoints(u);
       return u;
-    } catch {
-      setToast(dict.pi.loginNote);
+    } catch (e) {
+      // Say what the Pi SDK actually answered instead of guessing "Pi Browser only".
+      if (errText(e) === PI_NO_ANSWER) {
+        setToast(dict.pi.sdkTimeout);
+        return null;
+      }
+      const detail = errText(e).slice(0, 120);
+      setToast(detail ? `${dict.pi.sdkError} · ${detail}` : dict.pi.loginNote);
       return null;
     }
   }
 
   /** Today's attendance: +10P, with +30P on every 7th consecutive day. */
   async function checkAttendance() {
+    if (escapeToTopIfFramed()) return;
     let user = piUser;
     if (!user) user = await piLogin();
     if (!user) return;
@@ -677,7 +749,10 @@ export default function Studio({
             pts={pts}
             checking={checking}
             onCheckin={() => void checkAttendance()}
-            onTrial={() => setTrialOpen(true)}
+            onTrial={() => {
+              if (escapeToTopIfFramed()) return;
+              setTrialOpen(true);
+            }}
           />
         ) : (
         <section className="hero">

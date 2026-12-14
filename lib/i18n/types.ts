@@ -124,6 +124,10 @@ export type Dict = {
     payNote: string;
     needLogin: string;
     loginNote: string;
+    /** Shown with the real SDK message when the Pi bridge itself answers with an error. */
+    sdkError: string;
+    /** Shown when the Pi bridge never answers at all (no reply, no error). */
+    sdkTimeout: string;
     payTitle: string;
     payCancel: string;
     paySuccess: string;
@@ -160,6 +164,8 @@ export type Dict = {
       contact: string;
       contactPh: string;
       receiver: string;
+      /** What the request desk line shows — never the owner's personal address. */
+      receiverValue: string;
       pay: string;
       paying: string;
       close: string;

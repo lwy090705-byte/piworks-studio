@@ -78,7 +78,7 @@ const ja: Dict = {
     title: "自分たちで作り、運営しているアプリ",
     note: "カードを押して実際に試せます",
     open: "ためす",
-    badge: "Pi App Studio 8 位",
+    badge: "Pi App Studio · 注目の実運用",
     items: [
       { name: "運命とタロット", desc: "四柱・タロット・夢占いを 12 言語で見る占いアプリ" },
       { name: "ハムチパン！", desc: "1 分脳トレとミニゲームを集めたアーケード" },
@@ -205,6 +205,8 @@ const ja: Dict = {
     payNote: "Pi 決済は準備中です。相談・見積りはそのまま受け付けます。",
     needLogin: "先に Pi でログインしてください。",
     loginNote: "Pi ログインは Pi Browser でのみ使えます。",
+    sdkError: "Pi 接続エラー",
+    sdkTimeout: "Pi から応答がありません。Pi Browser で開き直してください。",
     payTitle: "追加修正 1 回 · Pi 決済",
     payCancel: "決済をキャンセルしました。",
     paySuccess: "決済が完了しました。受付順にご案内します。",
@@ -236,7 +238,8 @@ const ja: Dict = {
       featuresPh: "例：ログイン、地図、お気に入り、12言語",
       contact: "連絡先（メール · Telegram · @ハンドル）",
       contactPh: "hello@example.com または @telegram",
-      receiver: "受付メール",
+      receiver: "受付窓口",
+      receiverValue: "PIWORKS STUDIO 公式受付 · 24時間以内に返信",
       pay: "1 π で決済して申請",
       paying: "決済を確認中…",
       close: "閉じる",
@@ -275,7 +278,7 @@ const ja: Dict = {
       note: "押すとすぐ計算",
     },
     pf: {
-      badge: "アプリスタジオ 8 位",
+      badge: "アプリスタジオ · 注目の実運用",
       items: [
         { name: "運命とタロット", desc: "四柱・タロット・夢占いを 12 言語で見る占いアプリ" },
         { name: "ハムチパン！", desc: "1 分脳トレとミニゲームを集めたアーケード" },

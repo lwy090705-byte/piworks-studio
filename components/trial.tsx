@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n/types";
+import { escapeToTopIfFramed } from "@/lib/iframe-escape";
 
-/** Where every 1 π request lands (the studio inbox). */
-export const TRIAL_RECEIVER = "lwy090705@gmail.com";
+/** Keeps the last contact on this device, so a repeat visitor types it once. */
 const CONTACT_KEY = "piworks-contact";
+/** Payment memo the studio recognises on the Pi side. */
 const TRIAL_MEMO = "PIWORKS 맞춤 시안 및 기획서 신청";
 
 export type PiUser = { uid: string; username: string };
@@ -99,6 +100,8 @@ export default function TrialModal({
 
   /** 2) after the intake is stored, the 1 π payment window opens. */
   function pay(ticket: string, uid: string, username: string) {
+    // PiNet iframe 안이면 결제 다리가 없다 → 최상위로 넘기고 여기서 멈춘다.
+    if (escapeToTopIfFramed()) return;
     if (!window.Pi) {
       setMsg(t.piOnly);
       setBusy(false);
@@ -110,6 +113,17 @@ export default function TrialModal({
       return;
     }
     setPaying(true);
+    // If the Pi bridge never calls back, the button must not stay on "paying" forever.
+    const guard = window.setTimeout(() => {
+      setPaying(false);
+      setBusy(false);
+      setMsg(dict.pi.sdkTimeout);
+    }, 45000);
+    const settle = () => {
+      window.clearTimeout(guard);
+      setPaying(false);
+      setBusy(false);
+    };
     try {
       window.Pi.createPayment(
         {
@@ -148,31 +162,31 @@ export default function TrialModal({
             } catch {
               setMsg(t.fail);
             }
-            setPaying(false);
-            setBusy(false);
+            settle();
           },
           onCancel: () => {
-            setPaying(false);
-            setBusy(false);
+            settle();
             setMsg(t.cancelMsg);
           },
-          onError: () => {
-            setPaying(false);
-            setBusy(false);
-            setMsg(t.fail);
+          onError: (error?: string) => {
+            settle();
+            const detail = typeof error === "string" ? error.trim() : "";
+            setMsg(detail ? `${t.fail} (${detail.slice(0, 120)})` : t.fail);
           },
         },
       );
-    } catch {
-      setPaying(false);
-      setBusy(false);
-      setMsg(t.fail);
+    } catch (e) {
+      settle();
+      const detail = e instanceof Error ? e.message : typeof e === "string" ? e : "";
+      setMsg(detail ? `${t.fail} (${detail.slice(0, 120)})` : t.fail);
     }
   }
 
   /** 1) the intake comes first: nothing is paid before we know what to build. */
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Click gesture, before any await: PiNet iframe이면 최상위 창으로 넘긴다.
+    if (escapeToTopIfFramed()) return;
     setMsg(null);
     if (!validate()) return;
     setBusy(true);
@@ -325,7 +339,7 @@ export default function TrialModal({
                 <span>1 π</span>
                 <em>{t.receiver}</em>
               </div>
-              <b>{TRIAL_RECEIVER}</b>
+              <b>{t.receiverValue}</b>
               <p>{t.priceNote}</p>
               {typeof balance === "number" && (
                 <p className="trial-balance">

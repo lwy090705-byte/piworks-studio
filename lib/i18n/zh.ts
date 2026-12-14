@@ -78,7 +78,7 @@ const zh: Dict = {
     title: "我们自己开发和运营的应用",
     note: "点开卡片就能亲自试一试",
     open: "亲自体验",
-    badge: "Pi App Studio 第 8 名",
+    badge: "Pi App Studio · 人气运营中",
     items: [
       { name: "命运与塔罗", desc: "十二种语言的八字、塔罗与解梦应用" },
       { name: "仓鼠帮！", desc: "集合一分钟脑力游戏和小游戏的游乐场" },
@@ -205,6 +205,8 @@ const zh: Dict = {
     payNote: "Pi 支付正在准备中，咨询和报价照常接单。",
     needLogin: "请先用 Pi 登录。",
     loginNote: "Pi 登录只能在 Pi Browser 中使用。",
+    sdkError: "Pi 连接错误",
+    sdkTimeout: "Pi 没有响应。请在 Pi Browser 中重新打开。",
     payTitle: "额外修改 1 次 · Pi 支付",
     payCancel: "已取消支付。",
     paySuccess: "支付完成，我们会按顺序联系您。",
@@ -236,7 +238,8 @@ const zh: Dict = {
       featuresPh: "例：登录、地图、收藏、12 种语言",
       contact: "联系方式（邮箱 · Telegram · @账号）",
       contactPh: "hello@example.com 或 @telegram",
-      receiver: "接收邮箱",
+      receiver: "受理处",
+      receiverValue: "PIWORKS STUDIO 官方受理 · 24 小时内回复",
       pay: "支付 1 π 并提交",
       paying: "正在确认支付…",
       close: "关闭",
@@ -275,7 +278,7 @@ const zh: Dict = {
       note: "点一下立即计算",
     },
     pf: {
-      badge: "应用工作室第 8 名",
+      badge: "应用工作室 · 人气运营中",
       items: [
         { name: "命运与塔罗", desc: "十二种语言的八字、塔罗与解梦应用" },
         { name: "仓鼠帮！", desc: "集合一分钟脑力游戏和小游戏的游乐场" },

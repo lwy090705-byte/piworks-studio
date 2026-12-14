@@ -78,7 +78,7 @@ const id: Dict = {
     title: "Aplikasi yang kami buat dan kelola",
     note: "Ketuk kartu untuk mencobanya",
     open: "Coba",
-    badge: "Pi App Studio peringkat 8",
+    badge: "Pi App Studio · Aktif",
     items: [
       { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 12 bahasa" },
       { name: "Hamjjippang!", desc: "Arkade game otak 1 menit dan minigame" },
@@ -205,6 +205,8 @@ const id: Dict = {
     payNote: "Pembayaran Pi sedang disiapkan. Konsultasi tetap diterima.",
     needLogin: "Silakan masuk dengan Pi dulu.",
     loginNote: "Masuk dengan Pi hanya bisa di Pi Browser.",
+    sdkError: "Kesalahan koneksi Pi",
+    sdkTimeout: "Tidak ada jawaban dari Pi. Buka ulang aplikasi di Pi Browser.",
     payTitle: "Satu revisi tambahan · bayar dengan Pi",
     payCancel: "Pembayaran dibatalkan.",
     paySuccess: "Pembayaran selesai. Kami akan menghubungi sesuai urutan.",
@@ -236,7 +238,8 @@ const id: Dict = {
       featuresPh: "mis. login, peta, favorit, 12 bahasa",
       contact: "Kontak (email · Telegram · @nama)",
       contactPh: "hello@example.com atau @telegram",
-      receiver: "Kotak masuk",
+      receiver: "Penerimaan",
+      receiverValue: "Penerimaan resmi PIWORKS STUDIO · dibalas dalam 24 jam",
       pay: "Bayar 1 π dan kirim",
       paying: "Memeriksa pembayaran…",
       close: "Tutup",
@@ -275,7 +278,7 @@ const id: Dict = {
       note: "Ketuk langsung dihitung",
     },
     pf: {
-      badge: "App Studio peringkat 8",
+      badge: "App Studio · Aktif",
       items: [
         { name: "Takdir & Tarot", desc: "Ramalan, tarot, dan arti mimpi dalam 12 bahasa" },
         { name: "Hamjjippang!", desc: "Arkade game otak 1 menit dan minigame" },

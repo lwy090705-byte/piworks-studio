@@ -78,7 +78,7 @@ const pt: Dict = {
     title: "Apps que criamos e mantemos",
     note: "Toque no cartão para experimentar",
     open: "Experimentar",
-    badge: "Pi App Studio nº 8",
+    badge: "Pi App Studio · Em destaque",
     items: [
       { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 12 idiomas" },
       { name: "Hamjjippang!", desc: "Arcade de jogos mentais de 1 minuto e minijogos" },
@@ -205,6 +205,8 @@ const pt: Dict = {
     payNote: "O pagamento com Pi está sendo preparado. As consultas continuam abertas.",
     needLogin: "Entre primeiro com Pi.",
     loginNote: "O login com Pi só funciona no Pi Browser.",
+    sdkError: "Erro de conexão com Pi",
+    sdkTimeout: "Sem resposta do Pi. Reabra o app no Pi Browser.",
     payTitle: "Um ajuste extra · pagar com Pi",
     payCancel: "Pagamento cancelado.",
     paySuccess: "Pagamento concluído. Falaremos com você por ordem de chegada.",
@@ -236,7 +238,8 @@ const pt: Dict = {
       featuresPh: "ex. login, mapa, favoritos, 12 idiomas",
       contact: "Contato (e-mail · Telegram · @usuário)",
       contactPh: "ola@exemplo.com ou @telegram",
-      receiver: "Caixa de entrada",
+      receiver: "Recepção",
+      receiverValue: "Recepção oficial da PIWORKS STUDIO · resposta em até 24 horas",
       pay: "Pagar 1 π e enviar",
       paying: "Verificando o pagamento…",
       close: "Fechar",
@@ -275,7 +278,7 @@ const pt: Dict = {
       note: "Toque e calcula",
     },
     pf: {
-      badge: "App Studio nº 8",
+      badge: "App Studio · Em destaque",
       items: [
         { name: "Destino e Tarô", desc: "Horóscopo, tarô e sonhos em 12 idiomas" },
         { name: "Hamjjippang!", desc: "Arcade de jogos mentais de 1 minuto e minijogos" },

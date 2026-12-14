@@ -78,7 +78,7 @@ const vi: Dict = {
     title: "Ứng dụng chúng tôi tự làm và vận hành",
     note: "Chạm vào thẻ để thử ngay",
     open: "Dùng thử",
-    badge: "Pi App Studio hạng 8",
+    badge: "Pi App Studio · Đang vận hành",
     items: [
       { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 12 ngôn ngữ" },
       { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
@@ -205,6 +205,8 @@ const vi: Dict = {
     payNote: "Thanh toán Pi đang được chuẩn bị. Yêu cầu tư vấn vẫn nhận bình thường.",
     needLogin: "Hãy đăng nhập bằng Pi trước.",
     loginNote: "Đăng nhập Pi chỉ dùng được trong Pi Browser.",
+    sdkError: "Lỗi kết nối Pi",
+    sdkTimeout: "Không có phản hồi từ Pi. Hãy mở lại ứng dụng trong Pi Browser.",
     payTitle: "Thêm 1 lần sửa · trả bằng Pi",
     payCancel: "Đã hủy thanh toán.",
     paySuccess: "Thanh toán xong. Chúng tôi sẽ liên hệ theo thứ tự.",
@@ -236,7 +238,8 @@ const vi: Dict = {
       featuresPh: "vd. đăng nhập, bản đồ, yêu thích, 12 ngôn ngữ",
       contact: "Liên hệ (email · Telegram · @tên)",
       contactPh: "hello@example.com hoặc @telegram",
-      receiver: "Hộp thư nhận",
+      receiver: "Nơi tiếp nhận",
+      receiverValue: "Kênh tiếp nhận chính thức của PIWORKS STUDIO · phản hồi trong 24 giờ",
       pay: "Thanh toán 1 π và gửi",
       paying: "Đang kiểm tra thanh toán…",
       close: "Đóng",
@@ -275,7 +278,7 @@ const vi: Dict = {
       note: "Chạm là tính ngay",
     },
     pf: {
-      badge: "App Studio hạng 8",
+      badge: "App Studio · Đang vận hành",
       items: [
         { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 12 ngôn ngữ" },
         { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },

@@ -78,7 +78,7 @@ const fr: Dict = {
     title: "Des apps que nous créons et gérons",
     note: "Touchez une carte pour l'essayer",
     open: "Essayer",
-    badge: "Pi App Studio n° 8",
+    badge: "Pi App Studio · En vedette",
     items: [
       { name: "Destin & Tarot", desc: "Horoscope, tarot et rêves en 12 langues" },
       { name: "Hamjjippang !", desc: "Une arcade de jeux cérébraux d'une minute" },
@@ -205,6 +205,8 @@ const fr: Dict = {
     payNote: "Le paiement Pi se prépare. Les demandes restent ouvertes.",
     needLogin: "Connectez-vous d'abord avec Pi.",
     loginNote: "La connexion Pi ne fonctionne que dans Pi Browser.",
+    sdkError: "Erreur de connexion Pi",
+    sdkTimeout: "Aucune réponse de Pi. Rouvrez l’app dans Pi Browser.",
     payTitle: "Une retouche en plus · paiement Pi",
     payCancel: "Paiement annulé.",
     paySuccess: "Paiement terminé. Nous revenons vers vous dans l'ordre d'arrivée.",
@@ -236,7 +238,8 @@ const fr: Dict = {
       featuresPh: "ex. connexion, carte, favoris, 12 langues",
       contact: "Contact (e-mail · Telegram · @pseudo)",
       contactPh: "bonjour@exemple.com ou @telegram",
-      receiver: "Boîte de réception",
+      receiver: "Réception",
+      receiverValue: "Réception officielle PIWORKS STUDIO · réponse sous 24 h",
       pay: "Payer 1 π et envoyer",
       paying: "Vérification du paiement…",
       close: "Fermer",
@@ -275,7 +278,7 @@ const fr: Dict = {
       note: "Touchez, c'est calculé",
     },
     pf: {
-      badge: "App Studio n° 8",
+      badge: "App Studio · En vedette",
       items: [
         { name: "Destin & Tarot", desc: "Horoscope, tarot et rêves en 12 langues" },
         { name: "Hamjjippang !", desc: "Une arcade de jeux cérébraux d'une minute" },

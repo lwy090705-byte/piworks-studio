@@ -18,17 +18,21 @@ Pi 앱 · 웹 · 플레이스토어 **앱 만들기 도우미** 랜딩 사이트
 
 ## 주요 기능
 
-- **Pi 로그인·포인트**: 헤더 `π 로그인` → `Pi.authenticate(["payments"])` → `@아이디 · 보유 XX P`
+- **Pi 로그인·포인트**: 헤더 `π 로그인` → `Pi.authenticate(["username", "payments"])` → `@아이디 · 보유 XX P`
+  - `username` 스코프가 있어야 `auth.user.username`이 항상 돌아온다(없으면 빈 값 → 로그인 실패로 보임)
+  - 실패하면 SDK가 준 실제 오류 문구를 `Pi 연결 오류 · …` 토스트로 보여 준다(`Pi Browser에서만`이라고 단정하지 않음)
   - 첫 로그인 웰컴 `+30P`(1회) · 매일 출석 `+10P` · 7일 연속마다 `+30P` 보너스
   - 포인트는 다음 패키지에서 **최대 30%**까지만 할인(100% 무료 불가) · 포인트로 대신 낼 수 없는 **최소 1 π 실결제** 필수
   - 저장: `GET/POST /api/points` (Vercel Blob 비공개 또는 `/tmp`, `POINTS_FILE`로 경로 지정)
+- **PiNet iframe 탈출**: `apppiworksstudio0106.pinet.com`은 앱을 iframe 안에 띄우고, 그 안에서는 Pi 브리지가 없어 로그인·결제가 실패한다. `π 로그인`·`매일 출석`·`1 π 맞춤 시안 신청`·`1 π 결제하고 신청하기` 클릭의 **동기 구간(await 전)** 에서 `lib/iframe-escape.ts`의 `escapeToTopIfFramed()`가 `window.top.location.replace(현재주소 + mode=pi)`로 최상위 창을 넘긴다.
 - **1 π 맞춤 시안 체험**: `1 π 맞춤 시안 신청` → **의뢰 내용 접수(앱 이름·필요 기능·연락처) 먼저** 저장 → 그다음 `Pi.createPayment`로 **1 π**(메모: `PIWORKS 맞춤 시안 및 기획서 신청`) → 완료 화면 "접수 및 1 π 결제 완료"
+  - 신청 시트에는 개인 메일 주소를 **화면에 표시하지 않는다** — `접수처: PIWORKS STUDIO 공식 접수 · 24시간 내 답변` 라벨만 보여 준다(실제 수신 주소는 서버 라우팅용)
 - 패키지·추가 수정 등 큰 결제는 **온라인 직접 결제 없이 상담·견적 접수만** (수동 검토 후 안내)
-- 포트폴리오 4종 실제 링크(『운명과 타로』에만 작은 `Pi App Studio 8위` 배지)
+- 포트폴리오 4종 실제 링크(카드 배지 문구는 순위가 아니라 `Pi App Studio · 인기 실운영` 같은 상시 문구 — 순위가 바뀌어도 낡지 않게)
 - 패키지 3종 + 추가 수정권 1회
 - 24시간 문의 폼 → `POST /api/inquiries` (접수번호 `PW-YYMMDD-XXXX`, 대기 순번, 통화 상담 희망 + 희망 시간 `callTime`)
   - 필수칸 누락 시 **어느 칸이 비었는지** 빨간 테두리·항목별 문구로 안내하고 그 칸으로 이동(로그인 상태면 이름은 `@아이디` 자동 입력)
-- Pi SDK: `Pi.authenticate` → `Pi.createPayment` → `/api/pi/approve` → `/api/pi/complete`
+- Pi SDK: `Pi.authenticate(["username", "payments"])` → `Pi.createPayment` → `/api/pi/approve` → `/api/pi/complete`, `Pi.init({ version: "2.0", sandbox: false })`는 페이지당 1회(`window.__piInitDone`)
 - `PI_API_KEY` 미설정 시 "Pi 결제는 준비 중입니다" 안내만 표시(사이트는 정상 동작)
 
 ## 환경 변수 (Vercel)
