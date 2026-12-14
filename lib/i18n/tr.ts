@@ -268,7 +268,7 @@ const tr: Dict = {
     nav: { sub: "Web siteleri, web uygulamaları ve Play Store uygulamaları" },
     hero: {
       eyebrow: "Kendi yaptığımız 4 canlı uygulama · Kod bilgisi gerekmez",
-      l2: "biz onu bitmiş bir site veya uygulamaya taşıyalım",
+      l2: "biz onu bitmiş bir site veya uygulamaya dönüştürelim",
       sub: "Tek sayfalık siteden randevu ve talepli web uygulamasına, Google Play yayınına kadar — planlama, tasarım, diller ve ödeme tek yerde.",
       helper: "Sadece kelimelerle anlatın — tasarımdan yayına kadar tek seferde!",
       note: "Ücretsiz fiyat · 7/24 açık",
