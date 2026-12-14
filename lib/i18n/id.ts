@@ -59,6 +59,19 @@ const id: Dict = {
       { n: "2", l: "revisi gratis" },
     ],
   },
+  home: {
+    l1: "Semua yang kamu bayangkan,",
+    l2: "jadi aplikasi sekarang!",
+    sub: "Dunia aplikasi baru bersama Pi.",
+    cta: "Mulai buat aplikasi",
+    tiles: [
+      { a: "Paket", b: "& templat" },
+      { a: "Portofolio", b: "populer" },
+      { a: "Estimasi", b: "1 menit" },
+      { a: "Ajukan", b: "proyek" },
+    ],
+    banner: { t: "Bersama PIWORKS STUDIO", s: "wujudkan idemu jadi aplikasi nyata." },
+  },
   pf: {
     eyebrow: "PORTFOLIO",
     title: "Aplikasi yang kami buat dan kelola",
@@ -122,6 +135,7 @@ const id: Dict = {
     eyebrow: "INQUIRY · 24H",
     title: "Konsultasi online 24 jam",
     intro: "Mengirim tengah malam pun tidak masalah. Kami balas dalam 24 jam sesuai urutan.",
+    tip: "Semakin detail yang kamu tulis — fitur yang diinginkan, aplikasi atau situs sebagai acuan, suasana desain — semakin sempurna aplikasimu.",
     name: "Nama / usaha",
     namePh: "Budi · Toko Saya",
     contact: "Email atau telepon",

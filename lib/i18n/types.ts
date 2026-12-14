@@ -31,6 +31,18 @@ export type Dict = {
     band: [string, string, string];
     stats: { n: string; l: string }[];
   };
+  /**
+   * The Pi-mode home screen (cosmic robot hero). Pi mode only — web mode keeps `hero`.
+   * Tile labels are two short lines so they stay on one screen in every language.
+   */
+  home: {
+    l1: string;
+    l2: string;
+    sub: string;
+    cta: string;
+    tiles: { a: string; b: string }[];
+    banner: { t: string; s: string };
+  };
   pf: {
     eyebrow: string;
     title: string;
@@ -59,6 +71,7 @@ export type Dict = {
     eyebrow: string;
     title: string;
     intro: string;
+    tip: string;
     name: string;
     namePh: string;
     contact: string;

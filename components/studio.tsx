@@ -158,6 +158,38 @@ const ICONS: Record<string, React.ReactNode> = {
     </>
   ),
   star: <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8Z" />,
+  bell: (
+    <>
+      <path d="M12 3.2a5.7 5.7 0 0 1 5.7 5.7v3.2l1.7 2.8H4.6l1.7-2.8V8.9A5.7 5.7 0 0 1 12 3.2Z" />
+      <path d="M9.6 18.2a2.4 2.4 0 0 0 4.8 0" />
+    </>
+  ),
+  gem: (
+    <>
+      <path d="M6.4 3.6h11.2L21 9l-9 11.4L3 9Z" />
+      <path d="M3 9h18M9.4 9 12 20.4 14.6 9M6.4 3.6 9.4 9M17.6 3.6 14.6 9" />
+    </>
+  ),
+  trophy: (
+    <>
+      <path d="M8 3.8h8v5.4a4 4 0 0 1-8 0Z" />
+      <path d="M8 5.4H4.6v1.9A3.4 3.4 0 0 0 8 10.7M16 5.4h3.4v1.9a3.4 3.4 0 0 1-3.4 3.4" />
+      <path d="M12 13.2v3.6M8.6 20.2h6.8M9.8 16.8h4.4Z" />
+    </>
+  ),
+  calc: (
+    <>
+      <rect x="4.6" y="3.2" width="14.8" height="17.6" rx="2.8" />
+      <path d="M8.2 7.6h7.6" />
+      <path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.2h.01M12 16.2h.01M15.5 16.2h.01" />
+    </>
+  ),
+  crown: (
+    <>
+      <path d="M3.2 8.4 7.4 12l4.6-6.4 4.6 6.4 4.2-3.6-1.7 9.8H4.9Z" />
+      <path d="M5.4 20.4h13.2" />
+    </>
+  ),
 };
 
 function Icon({ name, size = 14 }: { name: string; size?: number }) {
@@ -463,15 +495,28 @@ export default function Studio({
       <header className="top">
         <div className="wrap top-in">
           <a className="brand" href="#top" aria-label={brand.name}>
-            <span className="mark" aria-hidden="true">
+            <span className={piMode ? "mark mark-pi" : "mark"} aria-hidden="true">
               {brand.mark}
             </span>
             <span className="brand-txt">
-              <span className="brand-en">{brand.name}</span>
+              <span className="brand-en">
+                {piMode ? (
+                  <>
+                    <span className="bi-gold">PI</span>WORKS STUDIO
+                  </>
+                ) : (
+                  brand.name
+                )}
+              </span>
               <span className="brand-sub">{dict.nav.sub}</span>
             </span>
           </a>
           <div className="top-right">
+            {piMode && (
+              <a className="bell" href="#faq" aria-label={dict.tab.info} title={dict.tab.info}>
+                <Icon name="bell" size={15} />
+              </a>
+            )}
             <span className="live">
               <i aria-hidden="true" />
               {dict.nav.live}
@@ -504,6 +549,9 @@ export default function Studio({
       )}
 
       <main id="top">
+        {piMode ? (
+          <PiHome dict={dict} hasPrice={Boolean(price)} />
+        ) : (
         <section className="hero">
           <div className="hero-bg" aria-hidden="true" />
           <div className="hero-grid-bg" aria-hidden="true" />
@@ -568,6 +616,7 @@ export default function Studio({
             </div>
           </div>
         </section>
+        )}
 
         <section className="sec wrap" id="portfolio">
           <div className="sec-head">
@@ -746,6 +795,10 @@ export default function Studio({
             <div className="sec-eyebrow">{dict.form.eyebrow}</div>
             <h2>{dict.form.title}</h2>
             <p className="form-intro">{dict.form.intro}</p>
+            <p className="form-tip">
+              <Icon name="spark" size={12} />
+              <span>{dict.form.tip}</span>
+            </p>
 
             {done ? (
               <div className="done" role="status" aria-live="polite">
@@ -951,5 +1004,96 @@ export default function Studio({
         labels={[dict.tab.home, dict.tab.quote, dict.tab.inquiry, dict.tab.info]}
       />
     </>
+  );
+}
+
+/** The Pi-mode home screen: cosmic robot hero, one main CTA, four glass quick tiles. */
+const PI_TILES: { href: string; icon: string; tone: string }[] = [
+  { href: "#packages", icon: "gem", tone: "gem" },
+  { href: "#portfolio", icon: "trophy", tone: "gold" },
+  { href: "#quote", icon: "calc", tone: "cyan" },
+  { href: "#inquiry", icon: "crown", tone: "amber" },
+];
+
+function PiHome({ dict, hasPrice }: { dict: Dict; hasPrice: boolean }) {
+  return (
+    <section className="phero" aria-labelledby="phero-h">
+      <div className="phero-sky" aria-hidden="true" />
+      <div className="wrap phero-in">
+        <div className="phero-head">
+          <span className="eyebrow">
+            <span className="dot" aria-hidden="true" />
+            {dict.hero.eyebrow}
+          </span>
+          <h1 className="phero-h1" id="phero-h">
+            <span className="p1">{dict.home.l1}</span>
+            <span className="p2">{dict.home.l2}</span>
+          </h1>
+          <p className="phero-sub">{dict.home.sub}</p>
+        </div>
+
+        <div className="phero-art">
+          <picture>
+            <source srcSet="/images/pi-hero-robot.webp" type="image/webp" />
+            <img
+              src="/images/pi-hero-robot.png"
+              alt=""
+              width={1024}
+              height={1536}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
+        </div>
+
+        <a className="phero-cta" href="#quote">
+          <span className="phero-rocket" aria-hidden="true">
+            🚀
+          </span>
+          {dict.home.cta}
+        </a>
+
+        <nav className="ptiles" aria-label={dict.tab.label}>
+          {PI_TILES.map((tile, i) => (
+            <a className={`ptile tone-${tile.tone}`} href={tile.href} key={tile.href}>
+              <span className="ptile-ic" aria-hidden="true">
+                <Icon name={tile.icon} size={20} />
+              </span>
+              <span className="ptile-tx">
+                <b>{dict.home.tiles[i].a}</b>
+                <i>{dict.home.tiles[i].b}</i>
+              </span>
+            </a>
+          ))}
+        </nav>
+
+        <a className="pbanner" href="#inquiry">
+          <span className="pbanner-ic" aria-hidden="true">
+            <Icon name="star" size={15} />
+          </span>
+          <span className="pbanner-tx">
+            <b>{dict.home.banner.t}</b>
+            <i>{dict.home.banner.s}</i>
+          </span>
+          <span className="pbanner-go" aria-hidden="true">
+            <Icon name="arrow" size={13} />
+          </span>
+        </a>
+
+        <div className="rate phero-rate">
+          <span className="rate-dot" aria-hidden="true" />
+          {hasPrice ? dict.pi.rateLive : dict.pi.rateFallback}
+        </div>
+
+        <div className="stats">
+          {dict.hero.stats.map((s) => (
+            <div className="stat" key={s.l}>
+              <b>{s.n}</b>
+              <span>{s.l}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

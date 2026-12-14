@@ -29,12 +29,9 @@ export type LegalDict = {
   back: string;
   opTitle: string;
   opCompany: string;
-  opCeo: string;
   opBiz: string;
   opContact: string;
-  opOfficer: string;
   companyValue: string;
-  ceoValue: string;
   opContactValue: string;
   privacy: LegalDoc;
   terms: LegalDoc;

@@ -160,19 +160,9 @@ export default function LegalPage({
                 <dd>{dict.companyValue}</dd>
               </div>
               <div>
-                <dt>{dict.opCeo}</dt>
-                <dd>{dict.ceoValue}</dd>
-              </div>
-              <div>
                 <dt>{dict.opBiz}</dt>
                 <dd>293-88-02200</dd>
               </div>
-              {kind === "privacy" && (
-                <div>
-                  <dt>{dict.opOfficer}</dt>
-                  <dd>{dict.ceoValue}</dd>
-                </div>
-              )}
               <div>
                 <dt>{dict.opContact}</dt>
                 <dd>{withMail(dict.opContactValue)}</dd>

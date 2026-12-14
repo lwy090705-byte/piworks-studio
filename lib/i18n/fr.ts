@@ -59,6 +59,19 @@ const fr: Dict = {
       { n: "2", l: "retouches offertes" },
     ],
   },
+  home: {
+    l1: "Tout ce que vous imaginez,",
+    l2: "en appli, maintenant !",
+    sub: "Un nouveau monde d'applications avec Pi.",
+    cta: "Créer mon application",
+    tiles: [
+      { a: "Forfaits", b: "et modèles" },
+      { a: "Portfolio", b: "populaire" },
+      { a: "Devis", b: "en 1 min" },
+      { a: "Demander", b: "un projet" },
+    ],
+    banner: { t: "Avec PIWORKS STUDIO", s: "donnez vie à votre idée." },
+  },
   pf: {
     eyebrow: "PORTFOLIO",
     title: "Des apps que nous créons et gérons",
@@ -122,6 +135,7 @@ const fr: Dict = {
     eyebrow: "INQUIRY · 24H",
     title: "Demande en ligne 24 h/24",
     intro: "Un message tard le soir ne pose aucun problème. Nous répondons sous 24 h, dans l'ordre d'arrivée.",
+    tip: "Plus vous détaillez — fonctions souhaitées, application ou site de référence, ambiance graphique —, plus votre application sera aboutie.",
     name: "Nom / entreprise",
     namePh: "Marie Dupont · Ma boutique",
     contact: "E-mail ou téléphone",

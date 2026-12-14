@@ -59,6 +59,19 @@ const es: Dict = {
       { n: "2", l: "cambios gratis" },
     ],
   },
+  home: {
+    l1: "Todo lo que imaginas,",
+    l2: "¡ahora en una app!",
+    sub: "Un nuevo mundo de apps junto a Pi.",
+    cta: "Crear mi app ahora",
+    tiles: [
+      { a: "Paquetes", b: "y plantillas" },
+      { a: "Portafolio", b: "popular" },
+      { a: "Cotización", b: "en 1 min" },
+      { a: "Solicitar", b: "proyecto" },
+    ],
+    banner: { t: "Con PIWORKS STUDIO", s: "convierte tu idea en una app real." },
+  },
   pf: {
     eyebrow: "PORTFOLIO",
     title: "Apps que creamos y gestionamos",
@@ -122,6 +135,7 @@ const es: Dict = {
     eyebrow: "INQUIRY · 24H",
     title: "Consulta en línea 24 horas",
     intro: "Puedes escribir de noche. Respondemos en 24 horas por orden de llegada.",
+    tip: "Cuanto más detalle escribas —las funciones que necesitas, una app o web de referencia, el estilo que te gusta—, más completo será tu app.",
     name: "Nombre / empresa",
     namePh: "Ana García · Mi tienda",
     contact: "Correo o teléfono",

@@ -59,6 +59,19 @@ const vi: Dict = {
       { n: "2", l: "lần sửa miễn phí" },
     ],
   },
+  home: {
+    l1: "Mọi điều bạn tưởng tượng,",
+    l2: "thành ứng dụng ngay!",
+    sub: "Thế giới ứng dụng mới cùng Pi.",
+    cta: "Bắt đầu tạo ứng dụng",
+    tiles: [
+      { a: "Gói", b: "& mẫu" },
+      { a: "Ứng dụng", b: "nổi bật" },
+      { a: "Báo giá", b: "1 phút" },
+      { a: "Gửi yêu cầu", b: "làm app" },
+    ],
+    banner: { t: "Cùng PIWORKS STUDIO", s: "biến ý tưởng của bạn thành ứng dụng thật." },
+  },
   pf: {
     eyebrow: "PORTFOLIO",
     title: "Ứng dụng chúng tôi tự làm và vận hành",
@@ -122,6 +135,7 @@ const vi: Dict = {
     eyebrow: "INQUIRY · 24H",
     title: "Nhận tư vấn trực tuyến 24 giờ",
     intro: "Nhắn lúc đêm khuya cũng không sao. Chúng tôi trả lời trong 24 giờ theo thứ tự nhận.",
+    tip: "Bạn càng ghi chi tiết — chức năng mong muốn, ứng dụng hay trang web để tham khảo, phong cách thiết kế — thì ứng dụng càng hoàn thiện.",
     name: "Tên / tên cửa hàng",
     namePh: "Nguyễn An · Cửa hàng của tôi",
     contact: "Email hoặc số điện thoại",

@@ -20,6 +20,6 @@ export function getLegal(code: string | undefined | null): LegalDict {
   return LEGAL_DICTS.find((d) => d.code === c) ?? ko;
 }
 
-export const CONTACT_EMAIL = "lwy2016@naver.com";
+export const CONTACT_EMAIL = "lwy090705@gmail.com";
 
 export type { LegalDict, LegalDoc, LegalSection } from "./types";

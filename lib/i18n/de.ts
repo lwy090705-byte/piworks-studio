@@ -59,6 +59,19 @@ const de: Dict = {
       { n: "2", l: "freie Änderungen" },
     ],
   },
+  home: {
+    l1: "Alles, was du dir vorstellst,",
+    l2: "jetzt als App!",
+    sub: "Eine neue App-Welt mit Pi.",
+    cta: "App jetzt erstellen",
+    tiles: [
+      { a: "Pakete", b: "& Vorlagen" },
+      { a: "Beliebtes", b: "Portfolio" },
+      { a: "Angebot", b: "in 1 Min." },
+      { a: "Projekt", b: "anfragen" },
+    ],
+    banner: { t: "Mit PIWORKS STUDIO", s: "wird aus deiner Idee eine echte App." },
+  },
   pf: {
     eyebrow: "PORTFOLIO",
     title: "Apps, die wir selbst gebaut haben",
@@ -122,6 +135,7 @@ const de: Dict = {
     eyebrow: "INQUIRY · 24H",
     title: "Online-Anfrage, 24 Stunden",
     intro: "Auch spät in der Nacht ist in Ordnung. Wir antworten innerhalb von 24 Stunden in der Reihenfolge des Eingangs.",
+    tip: "Je mehr Sie schreiben — gewünschte Funktionen, eine App oder Website als Vorbild, die gewünschte Design-Stimmung —, desto stimmiger wird Ihre App.",
     name: "Name / Firma",
     namePh: "Anna Schmidt · Mein Laden",
     contact: "E-Mail oder Telefon",
