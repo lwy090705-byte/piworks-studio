@@ -1,7 +1,7 @@
 """Build the two social-share cards for the studio deployments.
 
 og-piworks.jpg  -> PIWORKS STUDIO (Pi face: the waving robot hero + π ecosystem wording)
-og-appworks.jpg -> APPWORKS STUDIO (store-facing face: no robot, no π reference)
+og-appworks.jpg -> APPWORKS STUDIO (web face: the same waving hero robot with the gold A, no π reference)
 Run from the repo root: python3 tools/make-og.py
 """
 from pathlib import Path
@@ -73,9 +73,9 @@ def backdrop() -> Image.Image:
     return Image.alpha_composite(img.convert("RGBA"), grid).convert("RGB")
 
 
-def robot_layer() -> Image.Image:
+def robot_layer(name: str = "pi-hero-robot.png") -> Image.Image:
     """The hero robot, scaled so head and body fill the right edge of the card."""
-    src = Image.open(PUB / "images" / "pi-hero-robot.png").convert("RGBA")
+    src = Image.open(PUB / "images" / name).convert("RGBA")
     height = 940
     width = round(src.width * height / src.height)
     art = src.resize((width, height), Image.LANCZOS)
@@ -140,36 +140,17 @@ def card_piworks() -> Image.Image:
     return img
 
 
-def ring(draw, box, color, width):
-    draw.ellipse(box, outline=color, width=width)
-
-
 def card_appworks() -> Image.Image:
     img = backdrop()
-    d0 = ImageDraw.Draw(img, "RGBA")
-
-    # Orbit rings + gold "A" monogram, the web face's own mark (no robot, no π).
-    ring(d0, (700, 40, 1330, 670), (214, 174, 96, 46), 2)
-    ring(d0, (800, 120, 1250, 570), (214, 174, 96, 34), 2)
-    ring(d0, (880, 190, 1180, 480), (214, 174, 96, 26), 2)
-
-    badge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(badge)
-    bd.rounded_rectangle((884, 205, 1164, 485), radius=44, fill=(255, 234, 196, 255))
-    glow = badge.filter(ImageFilter.GaussianBlur(34))
-    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
-    img = Image.alpha_composite(img.convert("RGBA"), badge).convert("RGB")
+    img = Image.alpha_composite(img.convert("RGBA"), robot_layer("appworks-hero-robot.png")).convert("RGB")
+    img = vignette(img)
     d = ImageDraw.Draw(img)
-
-    fa = font(190)
-    aw = d.textlength("A", font=fa)
-    d.text((1024 - aw / 2, 240), "A", font=fa, fill=(32, 22, 8))
 
     x = 84
     tracked(d, (x, 118), "WEB  ·  APP STUDIO", font(24), GOLD, 5.5)
 
     title = "APPWORKS STUDIO"
-    f = fit(d, title, 660, 96)
+    f = fit(d, title, 610, 96)
     d.text((x, 158), title, font=f, fill=(255, 248, 234), stroke_width=1, stroke_fill=(255, 248, 234))
 
     d.line([(x, 292), (x + 132, 292)], fill=GOLD_DEEP, width=4)
