@@ -339,6 +339,18 @@ const tr: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Kmong'da da varız",
+      title: "Aynı işi Kmong'da da sipariş edebilirsiniz",
+      sub: "Aynı hizmetler Kore'nin hizmet platformu Kmong'da da yayında. Kmong hesabınızla sipariş verip ödeyin, süreci oradan izleyin.",
+      items: [
+        { name: "Duyarlı web sitesi ve açılış sayfası" },
+        { name: "Özel hesaplayıcı ve otomasyon web araçları" },
+        { name: "Yapay zekâ sohbet botu ve bildirim botu" },
+      ],
+      cta: "Kmong profilini gör",
+      note: "Kmong'da 3 hizmet · gösterilen fiyatlar başlangıç fiyatıdır",
+    },
     footer: {
       tagline: "Web siteleri, web uygulamaları ve Play Store uygulamaları",
       disclaimer: "Bağımsız bir stüdyo. Google Play, Google LLC'nin ticari markasıdır.",

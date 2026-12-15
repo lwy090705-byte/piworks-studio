@@ -336,6 +336,18 @@ const en: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Also on Kmong",
+      title: "You can order the same work on Kmong",
+      sub: "The same services are listed on Kmong, Korea's service marketplace. Order and pay with your Kmong account and follow the work there.",
+      items: [
+        { name: "Responsive website & landing page" },
+        { name: "Custom calculator & automation web tools" },
+        { name: "AI chatbot & alert bot" },
+      ],
+      cta: "Open Kmong profile",
+      note: "3 Kmong services · prices shown are starting prices",
+    },
     footer: {
       tagline: "Websites, web apps and Play Store apps",
       disclaimer: "An independent studio. Google Play is a trademark of Google LLC.",

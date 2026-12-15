@@ -3709,3 +3709,101 @@ footer {
     height: 540px;
   }
 }
+
+/* ---------- Kmong market band (web mode only) ---------- */
+.market {
+  border: 1px solid rgba(240, 196, 128, 0.26);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(240, 196, 128, 0.13), transparent 62%),
+    rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 15px 14px 14px;
+}
+
+.market-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.market-head h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.market-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #241704;
+  background: linear-gradient(96deg, #ffeccb, #f2c889 60%, #e5ae58);
+  border-radius: 999px;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+
+.market-cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+.market-sub {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #bfb3d2;
+  overflow-wrap: anywhere;
+}
+
+.market-list {
+  list-style: none;
+  margin-top: 11px;
+  display: grid;
+  gap: 7px;
+}
+
+@media (min-width: 760px) {
+  .market-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+
+.market-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 10px 11px;
+  min-width: 0;
+}
+
+.market-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f2ebfb;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.market-price {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f0c880;
+  white-space: nowrap;
+}
+
+.market-note {
+  margin-top: 9px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+}

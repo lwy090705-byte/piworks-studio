@@ -33,6 +33,31 @@ export const SITE_URLS: { pi: string; web: string } = {
 /** The Pi deployment's address, also the host written in the original legal copy. */
 export const PI_SITE_HOST = "piworks-studio.vercel.app";
 
+/**
+ * The Kmong listings — web mode only. Kmong is a Korean marketplace that settles in won, so
+ * nothing here may appear on the Pi face (`isPiMode` guards every use).
+ *
+ * The profile address answers today. A service page (`/gig/{id}`) answers only after Kmong
+ * approves that listing, so every card points at the profile until `gigLinksLive` is turned on;
+ * then one flag makes each service open its own page.
+ */
+export const KMONG = {
+  profile: "https://kmong.com/@앱웍스스튜디오",
+  gigLinksLive: false,
+  /** In the same order as `web.market.items` in every language pack. */
+  services: [
+    { id: "922494", price: 30000 },
+    { id: "922626", price: 49000 },
+    { id: "926345", price: 59000 },
+  ],
+};
+
+/** Where service `i` opens: its own Kmong page once approved, the profile until then. */
+export function kmongHref(i: number): string {
+  const service = KMONG.services[i];
+  return KMONG.gigLinksLive && service ? `https://kmong.com/gig/${service.id}` : KMONG.profile;
+}
+
 /** Absolute address of the studio site, used in copy and metadata. */
 export const SITE_URL = SITE_URLS.pi;
 

@@ -336,6 +336,18 @@ const ja: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Kmongでも依頼できます",
+      title: "Kmongからも直接ご注文いただけます",
+      sub: "同じサービスを韓国のサービス市場Kmongにも出品しています。Kmongアカウントで注文・決済し、進み具合もKmongで確認できます。",
+      items: [
+        { name: "レスポンシブHP・ランディングページ" },
+        { name: "オーダーメイド計算機・業務自動化ウェブツール" },
+        { name: "AIチャットボット・通知ボット" },
+      ],
+      cta: "Kmongプロフィールを見る",
+      note: "Kmongサービス3種 · 表示価格は開始価格です",
+    },
     footer: {
       tagline: "ホームページ・Web アプリ・ストアアプリ制作サポート",
       disclaimer: "独立した制作スタジオです。Google Play は Google LLC の商標です。",

@@ -336,6 +336,18 @@ const id: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Juga ada di Kmong",
+      title: "Pekerjaan yang sama bisa dipesan di Kmong",
+      sub: "Layanan yang sama juga terpasang di Kmong, marketplace jasa Korea. Pesan dan bayar dengan akun Kmong, lalu pantau pekerjaannya di sana.",
+      items: [
+        { name: "Website & landing page responsif" },
+        { name: "Kalkulator khusus & alat web otomatisasi" },
+        { name: "Chatbot AI & bot notifikasi" },
+      ],
+      cta: "Lihat profil Kmong",
+      note: "3 layanan di Kmong · harga mulai",
+    },
     footer: {
       tagline: "Situs web, web app, dan aplikasi Play Store",
       disclaimer: "Studio independen. Google Play adalah merek dagang Google LLC.",

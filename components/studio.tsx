@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import QuoteCalculator from "@/components/quote";
 import TabBar from "@/components/tab-bar";
 import TrialModal, { type PiUser } from "@/components/trial";
-import { brandOf } from "@/lib/brand";
+import { brandOf, kmongHref, KMONG } from "@/lib/brand";
 import { forMode, getDict, LANGS } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/types";
 import { KRW, PI, PKG_KEYS, krwPrice, piPrice, type PkgKey } from "@/lib/prices";
@@ -971,6 +971,44 @@ export default function Studio({
             </ul>
           </div>
         </section>
+
+        {/* The same work can also be ordered on Kmong. Web mode only: Kmong settles in won and
+            is not part of the Pi ecosystem, so Pi mode never renders this band. */}
+        {!piMode && (
+          <section className="sec wrap" id="kmong">
+            <div className="market">
+              <div className="market-head">
+                <div>
+                  <div className="sec-eyebrow">{base.web.market.eyebrow}</div>
+                  <h2>{base.web.market.title}</h2>
+                </div>
+                <a
+                  className="market-cta"
+                  href={KMONG.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {base.web.market.cta}
+                  <Icon name="ext" size={12} />
+                </a>
+              </div>
+              <p className="market-sub">{base.web.market.sub}</p>
+              <ul className="market-list">
+                {base.web.market.items.map((item, i) => (
+                  <li key={item.name}>
+                    <a href={kmongHref(i)} target="_blank" rel="noopener noreferrer">
+                      <span className="market-name">{item.name}</span>
+                      <span className="market-price">
+                        {krwPrice(KMONG.services[i]?.price ?? 0, dict.code, true)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="market-note">{base.web.market.note}</p>
+            </div>
+          </section>
+        )}
 
         <section className="sec wrap" id="process">
           <div className="sec-head">

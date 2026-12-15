@@ -336,6 +336,18 @@ const vi: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Cũng có trên Kmong",
+      title: "Bạn cũng có thể đặt cùng công việc đó trên Kmong",
+      sub: "Các dịch vụ này cũng được đăng trên Kmong, sàn dịch vụ của Hàn Quốc. Đặt hàng và thanh toán bằng tài khoản Kmong, theo dõi tiến độ ngay tại đó.",
+      items: [
+        { name: "Website và landing page responsive" },
+        { name: "Công cụ tính toán riêng và web tự động hóa" },
+        { name: "Chatbot AI và bot thông báo" },
+      ],
+      cta: "Xem trang Kmong",
+      note: "3 dịch vụ trên Kmong · giá khởi điểm",
+    },
     footer: {
       tagline: "Website, web app và ứng dụng Play Store",
       disclaimer: "Studio độc lập. Google Play là thương hiệu của Google LLC.",

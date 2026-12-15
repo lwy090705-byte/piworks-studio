@@ -339,6 +339,18 @@ const tl: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Nasa Kmong din",
+      title: "Puwede ring i-order ang parehong trabaho sa Kmong",
+      sub: "Nakalathala rin ang parehong serbisyo sa Kmong, ang marketplace ng serbisyo sa Korea. Umorder at magbayad gamit ang Kmong account at doon subaybayan ang trabaho.",
+      items: [
+        { name: "Responsive na website at landing page" },
+        { name: "Custom na calculator at automation web tools" },
+        { name: "AI chatbot at alert bot" },
+      ],
+      cta: "Tingnan ang Kmong profile",
+      note: "3 serbisyo sa Kmong · panimulang presyo",
+    },
     footer: {
       tagline: "Website, web app at Play Store app",
       disclaimer: "Isang malayang studio. Ang Google Play ay trademark ng Google LLC.",

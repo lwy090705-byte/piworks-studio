@@ -205,6 +205,19 @@ export type WebCopy = {
   policy: { items: string[] };
   process: { steps: { t: string; d: string }[] };
   faq: { items: { q: string; a: string }[] };
+  /**
+   * The Kmong marketplace band: where else the same work can be ordered.
+   * Web mode only — Pi mode never shows a won price or an outside marketplace link.
+   */
+  market: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    /** The listed services, in the same order as `KMONG.services`. */
+    items: { name: string }[];
+    cta: string;
+    note: string;
+  };
   footer: { tagline: string; disclaimer: string };
 };
 

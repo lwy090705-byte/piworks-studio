@@ -333,6 +333,18 @@ const fr: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Aussi sur Kmong",
+      title: "Vous pouvez commander le même travail sur Kmong",
+      sub: "Les mêmes services sont proposés sur Kmong, la place de marché coréenne. Commandez et payez avec votre compte Kmong, et suivez le projet là-bas.",
+      items: [
+        { name: "Site web et landing page responsive" },
+        { name: "Calculateur sur mesure et outils web d'automatisation" },
+        { name: "Chatbot IA et bot de notifications" },
+      ],
+      cta: "Voir le profil Kmong",
+      note: "3 services Kmong · prix de départ",
+    },
     footer: {
       tagline: "Sites, web apps et apps Play Store",
       disclaimer: "Studio indépendant. Google Play est une marque de Google LLC.",

@@ -333,6 +333,18 @@ const zh: Dict = {
         },
       ],
     },
+    market: {
+      eyebrow: "Kmong 上也能找到我们",
+      title: "也可以直接在 Kmong 下单",
+      sub: "同样的服务也上架在韩国服务平台 Kmong。用 Kmong 账号下单、付款，并在这里查看进度。",
+      items: [
+        { name: "响应式官网·落地页" },
+        { name: "定制计算器·业务自动化网页工具" },
+        { name: "AI 聊天机器人·提醒机器人" },
+      ],
+      cta: "查看 Kmong 主页",
+      note: "Kmong 服务 3 项 · 显示价格为起价",
+    },
     footer: {
       tagline: "官网 · 网页应用 · 应用商店 App 制作帮手",
       disclaimer: "独立制作的工作室。Google Play 是 Google LLC 的商标。",
