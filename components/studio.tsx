@@ -974,7 +974,7 @@ export default function Studio({
 
         {/* The same work can also be ordered on Kmong. Web mode only: Kmong settles in won and
             is not part of the Pi ecosystem, so Pi mode never renders this band. */}
-        {!piMode && (
+        {!piMode && KMONG.show && (
           <section className="sec wrap" id="kmong">
             <div className="market">
               <div className="market-head">

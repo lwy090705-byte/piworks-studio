@@ -42,6 +42,8 @@ export const PI_SITE_HOST = "piworks-studio.vercel.app";
  * then one flag makes each service open its own page.
  */
 export const KMONG = {
+  /** One word to hide the whole band again, if the listings should wait for approval. */
+  show: true,
   profile: "https://kmong.com/@앱웍스스튜디오",
   gigLinksLive: false,
   /** In the same order as `web.market.items` in every language pack. */
