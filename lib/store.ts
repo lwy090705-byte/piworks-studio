@@ -18,7 +18,7 @@ export type Inquiry = {
 
 type StoredRecord = Inquiry & { createdAtKst: string };
 
-const FILE = process.env.INQUIRY_FILE || path.join("/tmp", "piworks-inquiries.jsonl");
+const FILE = process.env.INQUIRY_FILE || path.join("/tmp", "appworks-inquiries.jsonl");
 
 function dayKey(d = new Date()): string {
   // KST day key (YYYY-MM-DD)
@@ -113,7 +113,7 @@ async function notifyWebhook(record: StoredRecord): Promise<void> {
     await fetch(hook, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ source: "piworks-studio", ...record }),
+      body: JSON.stringify({ source: "appworks-studio", ...record }),
       cache: "no-store",
     });
   } catch {

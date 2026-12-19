@@ -2,7 +2,7 @@ export type Dict = {
   code: string;
   label: string;
   meta: { title: string; desc: string };
-  nav: { sub: string; live: string; piLogin: string; piLinked: string; viewPi: string; viewWeb: string };
+  nav: { sub: string; live: string };
   tab: { label: string; home: string; quote: string; inquiry: string; info: string };
   quote: {
     eyebrow: string;
@@ -19,6 +19,7 @@ export type Dict = {
     baseLabel: string;
     cta: string;
     prefill: { title: string; platform: string; features: string; total: string; none: string };
+    note: string;
   };
   hero: {
     eyebrow: string;
@@ -32,24 +33,16 @@ export type Dict = {
     cta2: string;
     band: [string, string, string];
     stats: { n: string; l: string }[];
-  };
-  /**
-   * The Pi-mode home screen (cosmic robot hero). Pi mode only — web mode keeps `hero`.
-   * Tile labels are two short lines so they stay on one screen in every language.
-   */
-  home: {
-    l1: string;
-    l2: string;
-    sub: string;
-    cta: string;
-    tiles: { a: string; b: string }[];
-    banner: { t: string; s: string };
+    note: string;
   };
   pf: {
     eyebrow: string;
     title: string;
     note: string;
     open: string;
+    /** Label on the in-page preview button (the app intro modal). */
+    preview: string;
+    close: string;
     badge: string;
     items: { name: string; desc: string }[];
   };
@@ -65,7 +58,6 @@ export type Dict = {
     addonTitle: string;
     addonDesc: string;
     addonUnit: string;
-    payWithPi: string;
   };
   policy: { title: string; items: string[] };
   process: { eyebrow: string; title: string; steps: { t: string; d: string }[] };
@@ -116,99 +108,7 @@ export type Dict = {
     terms: string;
     privacy: string;
   };
-  pi: {
-    modeBadge: string;
-    onlyNote: string;
-    rateLive: string;
-    rateFallback: string;
-    /** Pi mode shows fixed π prices, not a live-rate conversion. */
-    fixedPrice: string;
-    payNote: string;
-    needLogin: string;
-    loginNote: string;
-    /** Shown with the real SDK message when the Pi bridge itself answers with an error. */
-    sdkError: string;
-    /** Shown when the Pi bridge never answers at all (no reply, no error). */
-    sdkTimeout: string;
-    payTitle: string;
-    payCancel: string;
-    paySuccess: string;
-    payFail: string;
-    addonHint: string;
-  };
-  /**
-   * Pi mode only: the points (attendance) header, the top points banner and the
-   * 1 π custom mockup request. Web mode never shows these.
-   */
-  pts: {
-    login: string;
-    balance: string;
-    welcome: string;
-    checkin: string;
-    streak: string;
-    checked: string;
-    trial: string;
-    bannerTitle: string;
-    bannerSub: string;
-    gotCheckin: string;
-    gotWeek: string;
-    already: string;
-    needLogin: string;
-    loadFail: string;
-    saveFail: string;
-    form: {
-      title: string;
-      intro: string;
-      appName: string;
-      appNamePh: string;
-      features: string;
-      featuresPh: string;
-      contact: string;
-      contactPh: string;
-      receiver: string;
-      /** What the request desk line shows — never the owner's personal address. */
-      receiverValue: string;
-      pay: string;
-      paying: string;
-      close: string;
-      priceNote: string;
-      errAppName: string;
-      errFeatures: string;
-      errContact: string;
-      loginFirst: string;
-      piOnly: string;
-      sendFail: string;
-      successTitle: string;
-      successBody: string;
-      successNo: string;
-      fail: string;
-      cancelMsg: string;
-      pointsNote: string;
-      again: string;
-    };
-  };
-  /**
-   * Everything that reads differently in web mode (default site / Play Store build).
-   * Web mode carries no Pi reference at all, so every string that mentions Pi, π or the
-   * Pi rate lives in the base dict (Pi mode) and has a Pi-free twin here.
-   */
-  web: WebCopy;
-};
-
-export type WebCopy = {
-  meta: { title: string; desc: string };
-  nav: { sub: string };
-  hero: { eyebrow: string; l2: string; sub: string; helper: string; note: string };
-  quote: { platforms: [string, string, string]; features: [string, string, string, string]; note: string };
-  pf: { badge: string; items: { name: string; desc: string }[] };
-  pkg: { descs: [string[], string[], string[]] };
-  policy: { items: string[] };
-  process: { steps: { t: string; d: string }[] };
-  faq: { items: { q: string; a: string }[] };
-  /**
-   * The Kmong marketplace band: where else the same work can be ordered.
-   * Web mode only — Pi mode never shows a won price or an outside marketplace link.
-   */
+  /** The Kmong marketplace band: where else the same work can be ordered. */
   market: {
     eyebrow: string;
     title: string;
@@ -218,8 +118,4 @@ export type WebCopy = {
     cta: string;
     note: string;
   };
-  footer: { tagline: string; disclaimer: string };
 };
-
-/** A language pack: the Pi-mode dictionary completed with its web-mode overlay. */
-export type LocalizedDict = Dict;

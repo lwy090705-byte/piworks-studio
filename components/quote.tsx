@@ -2,15 +2,13 @@
 
 import { useState } from "react";
 import type { Dict } from "@/lib/i18n/types";
-import { addonPrice, krwPrice, piPrice, quoteSteps } from "@/lib/prices";
+import { addonPrice, krwPrice, QUOTE } from "@/lib/prices";
 
 export default function QuoteCalculator({
   dict,
-  piMode,
   onSend,
 }: {
   dict: Dict;
-  piMode: boolean;
   onSend: (text: string) => void;
 }) {
   const q = dict.quote;
@@ -19,17 +17,14 @@ export default function QuoteCalculator({
   const [platform, setPlatform] = useState(0);
   const [features, setFeatures] = useState<boolean[]>([false, false, false, false]);
 
-  // KRW steps on the web face, clean fixed π steps on the Pi face.
-  const steps = quoteSteps(piMode);
+  const steps = QUOTE;
   const platformAdd = steps.platforms[platform] ?? 0;
   const featureAdd = features.reduce((sum, on, i) => (on ? sum + steps.features[i] : sum), 0);
   const total = steps.base + platformAdd + featureAdd;
 
-  /** Money for the active mode — π only in Pi mode, fiat only in web mode. */
-  const totalMoney = (open = true) =>
-    piMode ? piPrice(total, open) : krwPrice(total, dict.code, open);
-  const amount = (value: number) => (piMode ? piPrice(value, false) : krwPrice(value, dict.code, false));
-  const add = (value: number) => addonPrice(value, dict.code, piMode);
+  const totalMoney = (open = true) => krwPrice(total, dict.code, open);
+  const amount = (value: number) => krwPrice(value, dict.code, false);
+  const add = (value: number) => addonPrice(value, dict.code);
 
   function buildQuoteText(): string {
     const picked = features

@@ -2,15 +2,7 @@
 
 import { LANGS } from "@/lib/i18n";
 
-export default function LegalLang({
-  value,
-  path,
-  mode,
-}: {
-  value: string;
-  path: string;
-  mode: string;
-}) {
+export default function LegalLang({ value, path }: { value: string; path: string }) {
   return (
     <div className="lang">
       <select
@@ -21,9 +13,8 @@ export default function LegalLang({
           url.pathname = path;
           url.search = "";
           url.searchParams.set("lang", e.target.value);
-          if (mode) url.searchParams.set("mode", mode);
           try {
-            localStorage.setItem("piworks-lang", e.target.value);
+            localStorage.setItem("appworks-lang", e.target.value);
           } catch {
             /* noop */
           }

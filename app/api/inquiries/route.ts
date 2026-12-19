@@ -5,7 +5,7 @@ import { listInquiries, saveInquiry } from "@/lib/store";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PKGS = new Set(["starter", "build", "full", "revision", "trial"]);
+const PKGS = new Set(["starter", "build", "full", "revision"]);
 const LANGS = new Set([
   "ko",
   "en",
@@ -56,7 +56,7 @@ function clean(value: unknown, max: number): string {
 function validContact(v: string): boolean {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const phone = /^[+()\d][\d\s()\-.]{6,}$/.test(v) && v.replace(/\D/g, "").length >= 7;
-  // A Telegram / social handle is a legitimate way to reach a Pi visitor.
+  // A Telegram / social handle is a legitimate way to reach a visitor.
   const handle = /^@[A-Za-z0-9_.]{3,40}$/.test(v);
   const telegramLink = /^(https?:\/\/)?(t\.me|telegram\.me)\/[A-Za-z0-9_]{3,40}$/.test(v);
   return email || phone || handle || telegramLink;
@@ -98,10 +98,8 @@ type MailInput = {
   pkg: string;
   callRequested: boolean;
   callTime: string;
-  piUser: string;
   message: string;
   lang: string;
-  mode: string;
   createdAt: string;
 };
 
@@ -122,10 +120,7 @@ async function notifyByMail(row: MailInput): Promise<boolean> {
   const t = mailer();
   if (!t) return false;
   try {
-    const trial = row.pkg === "trial";
-    const subject = trial
-      ? `[PIWORKS 1π 시안 신청] ${row.name} · ${row.ticket}`
-      : `[PIWORKS / APPWORKS 접수] ${row.pkg} · ${row.name}`;
+    const subject = `[APPWORKS STUDIO 접수] ${row.pkg} · ${row.name}`;
     const callLine = row.callRequested ? `예, ${row.callTime || "(시간 미지정)"}` : "아니오";
     const rows: [string, string][] = [
       ["접수번호 (id)", row.ticket],
@@ -134,8 +129,6 @@ async function notifyByMail(row: MailInput): Promise<boolean> {
       ["패키지 (pkg)", row.pkg],
       ["전화 상담 (call)", callLine],
       ["통화 희망 시간 (callTime)", row.callTime || "-"],
-      ["Pi 사용자 (piUser)", row.piUser || "-"],
-      ["모드 (mode)", row.mode === "pi" ? "Pi 앱 모드" : "웹 모드"],
       ["언어 (lang)", row.lang],
       ["접수 시각 (createdAt)", `${kstStamp(row.createdAt)} (${row.createdAt})`],
     ];
@@ -149,15 +142,13 @@ async function notifyByMail(row: MailInput): Promise<boolean> {
       `[접수 정보]`,
       ...rows.map(([k, v]) => `${k}: ${v}`),
       ``,
-      `— PIWORKS STUDIO · APPWORKS STUDIO 자동 알림`,
+      `— APPWORKS STUDIO 자동 알림`,
     ].join("\n");
 
     const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#0b0b12;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#f4f1ea">
 <div style="max-width:640px;margin:0 auto;background:#14141f;border:1px solid #2c2c3d;border-radius:14px;overflow:hidden">
 <div style="padding:18px 22px;background:linear-gradient(135deg,#2a1f4d,#14141f)">
-<div style="font-size:13px;letter-spacing:.14em;color:#c8b273;text-transform:uppercase">${
-      trial ? "PIWORKS 1π 시안 신청" : "PIWORKS · APPWORKS"
-    }</div>
+<div style="font-size:13px;letter-spacing:.14em;color:#c8b273;text-transform:uppercase">APPWORKS STUDIO</div>
 <div style="font-size:20px;font-weight:700;margin-top:6px">${esc(row.name)} 님의 상담 접수</div>
 <div style="font-size:13px;color:#9a9ab0;margin-top:4px">${esc(row.ticket)} · ${esc(kstStamp(row.createdAt))}</div>
 </div>
@@ -181,7 +172,7 @@ ${rows
 
     const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(row.contact) ? row.contact : undefined;
     const info = await t.sendMail({
-      from: `"PIWORKS STUDIO" <${GMAIL_USER}>`,
+      from: `"APPWORKS STUDIO" <${GMAIL_USER}>`,
       to: NOTIFY_TO,
       replyTo,
       subject,
@@ -232,11 +223,9 @@ export async function POST(request: Request) {
   const message = clean(body.message, 2000);
   const pkg = typeof body.pkg === "string" && PKGS.has(body.pkg) ? body.pkg : "build";
   const lang = typeof body.lang === "string" && LANGS.has(body.lang) ? body.lang : "ko";
-  const mode = body.mode === "pi" ? "pi" : "web";
+  const mode = "web";
   const callRequested = body.callRequested === true;
   const callTime = callRequested ? clean(body.callTime, 60) : "";
-  // The Pi handle is optional: it is only there when a Pi visitor is signed in.
-  const piUser = clean(body.piUser, 40);
 
   if (name.length < 1 || message.length < 5) {
     return NextResponse.json({ ok: false, code: "required" }, { status: 400 });
@@ -259,10 +248,8 @@ export async function POST(request: Request) {
     pkg,
     callRequested,
     callTime,
-    piUser,
     message,
     lang,
-    mode,
     createdAt: new Date().toISOString(),
   });
 

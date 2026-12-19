@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { SITE_URL } from "@/lib/brand";
+import { BRAND, SITE_URL } from "@/lib/brand";
 import "./globals.css";
 
 /**
  * Only the shared, mode-independent metadata lives here: each page sets its own title,
- * description and icon for the mode it was opened in (see app/page.tsx and the legal pages).
- * The site address follows the deployment actually serving the request, so the Pi address and
- * the store-facing address each describe themselves.
+ * description and icon. The site address follows the deployment actually serving the request.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();
@@ -16,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(base),
-    title: "APPWORKS STUDIO",
+    title: BRAND.name,
     alternates: { canonical: "/" },
     robots: { index: true, follow: true },
   };

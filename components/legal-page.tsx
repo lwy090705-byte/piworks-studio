@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL, type LegalDict } from "@/lib/legal";
-import { brandOf, fillBrand } from "@/lib/brand";
-import { forMode, getDict } from "@/lib/i18n";
+import { BRAND, fillBrand } from "@/lib/brand";
+import { getDict } from "@/lib/i18n";
 import LangSync from "./lang-sync";
 import LegalLang from "./legal-lang";
 
@@ -20,32 +20,15 @@ function withMail(text: string) {
   );
 }
 
-export default function LegalPage({
-  kind,
-  dict,
-  piMode,
-  modeParam,
-}: {
-  kind: Kind;
-  dict: LegalDict;
-  piMode: boolean;
-  modeParam: string;
-}) {
-  const site = forMode(getDict(dict.code), piMode);
-  const brand = brandOf(piMode);
+export default function LegalPage({ kind, dict }: { kind: Kind; dict: LegalDict }) {
+  const site = getDict(dict.code);
+  const brand = BRAND;
   const doc = kind === "privacy" ? dict.privacy : dict.terms;
-  // A Pi-only section (Pi login and payments) is left out of the store-facing web version.
-  const sections = piMode ? doc.sections : doc.sections.filter((s) => !s.piOnly);
+  const sections = doc.sections;
 
   const params = new URLSearchParams();
   params.set("lang", dict.code);
-  if (modeParam) params.set("mode", modeParam);
-  else if (piMode) params.set("mode", "pi");
   const qs = `?${params.toString()}`;
-
-  const modeParams = new URLSearchParams();
-  modeParams.set("lang", dict.code);
-  modeParams.set("mode", piMode ? "web" : "pi");
 
   return (
     <>
@@ -67,38 +50,15 @@ export default function LegalPage({
               <i aria-hidden="true" />
               {site.nav.live}
             </span>
-            <LegalLang value={dict.code} path={`/${kind}`} mode={modeParam} />
+            <LegalLang value={dict.code} path={`/${kind}`} />
           </div>
         </div>
       </header>
 
-      {piMode && (
-        <div className="modebar">
-          <svg
-            width={12}
-            height={12}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect x="2.8" y="5" width="18.4" height="14" rx="2.6" />
-            <path d="M2.8 10h18.4" />
-          </svg>
-          <span>
-            {site.pi.modeBadge} · {site.pi.onlyNote}
-          </span>
-        </div>
-      )}
-
       <main className="legal">
         <section className="legal-hero">
           <div className="legal-hero-bg" aria-hidden="true" />
-          <span className="pi-ghost" aria-hidden="true">
+          <span className="legal-mark" aria-hidden="true">
             {brand.mark}
           </span>
           <div className="wrap">
@@ -110,7 +70,7 @@ export default function LegalPage({
               {doc.eyebrow}
             </span>
             <h1 className="legal-title">{doc.title}</h1>
-            <p className="legal-lead">{fillBrand(doc.lead, piMode)}</p>
+            <p className="legal-lead">{fillBrand(doc.lead)}</p>
             <div className="legal-meta">
               <span className="legal-pill">{doc.updated}</span>
             </div>
@@ -133,20 +93,20 @@ export default function LegalPage({
                   <span className="legal-n" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span>{fillBrand(((piMode && s.hPi) || s.h).replace(/^\d+\.\s*/, ""), piMode)}</span>
+                  <span>{fillBrand(s.h.replace(/^\d+\.\s*/, ""))}</span>
                 </h2>
-                {(piMode && s.pPi ? s.pPi : s.p ?? []).map((t) => (
-                  <p key={t}>{fillBrand(t, piMode)}</p>
+                {(s.p ?? []).map((t) => (
+                  <p key={t}>{fillBrand(t)}</p>
                 ))}
                 {s.ul && (
                   <ul>
-                    {(piMode && s.ulPi ? s.ulPi : s.ul).map((t) => (
-                      <li key={t}>{fillBrand(t, piMode)}</li>
+                    {s.ul.map((t) => (
+                      <li key={t}>{fillBrand(t)}</li>
                     ))}
                   </ul>
                 )}
                 {s.p2?.map((t) => (
-                  <p key={t}>{fillBrand(t, piMode)}</p>
+                  <p key={t}>{fillBrand(t)}</p>
                 ))}
               </section>
             ))}
@@ -188,11 +148,6 @@ export default function LegalPage({
         <div className="foot-co">{site.footer.company}</div>
         <div className="foot-dis">{site.footer.disclaimer}</div>
         <div className="foot-co">{site.footer.copy}</div>
-        {piMode && (
-          <a className="foot-mode" href={`/?${modeParams.toString()}`}>
-            {site.nav.viewWeb}
-          </a>
-        )}
       </footer>
     </>
   );

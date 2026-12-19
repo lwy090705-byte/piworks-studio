@@ -2,7 +2,7 @@
   "name": "piworks-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "PIWORKS STUDIO — Pi 앱·플레이스토어 앱 만들기 도우미 (17개국어, Pi 결제)",
+  "description": "APPWORKS STUDIO — 홈페이지·웹앱·플레이스토어 앱 제작 도우미 (17개국어)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

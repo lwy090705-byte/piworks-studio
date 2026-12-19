@@ -1,7 +1,6 @@
-"""Build the two social-share cards for the studio deployments.
+"""Build the APPWORKS STUDIO social-share card.
 
-og-piworks.jpg  -> PIWORKS STUDIO (Pi face: the waving robot hero + π ecosystem wording)
-og-appworks.jpg -> APPWORKS STUDIO (web face: the same waving hero robot with the gold A, no π reference)
+og-appworks.jpg -> APPWORKS STUDIO (the waving hero robot with the gold A)
 Run from the repo root: python3 tools/make-og.py
 """
 from pathlib import Path
@@ -73,7 +72,7 @@ def backdrop() -> Image.Image:
     return Image.alpha_composite(img.convert("RGBA"), grid).convert("RGB")
 
 
-def robot_layer(name: str = "pi-hero-robot.png") -> Image.Image:
+def robot_layer(name: str = "appworks-hero-robot.png") -> Image.Image:
     """The hero robot, scaled so head and body fill the right edge of the card."""
     src = Image.open(PUB / "images" / name).convert("RGBA")
     height = 940
@@ -105,41 +104,6 @@ def vignette(img: Image.Image) -> Image.Image:
     return Image.alpha_composite(img.convert("RGBA"), v).convert("RGB")
 
 
-def card_piworks() -> Image.Image:
-    img = backdrop()
-    img = Image.alpha_composite(img.convert("RGBA"), robot_layer()).convert("RGB")
-    img = vignette(img)
-    d = ImageDraw.Draw(img)
-
-    x = 84
-    tracked(d, (x, 118), "PI ECOSYSTEM  ·  APP STUDIO", font(24), GOLD, 5.5)
-
-    title = "PIWORKS STUDIO"
-    f = fit(d, title, 575, 92)
-    d.text((x, 158), title, font=f, fill=(255, 248, 234), stroke_width=1, stroke_fill=(255, 248, 234))
-
-    d.line([(x, 292), (x + 132, 292)], fill=GOLD_DEEP, width=4)
-
-    f2 = font(33)
-    d.text((x, 328), "홈페이지 · 웹앱 · 플레이스토어 앱", font=f2, fill=INK_SOFT)
-    f3 = font(28)
-    d.text((x, 384), "π 결제 · 17개국어 · 24시간 접수", font=f3, fill=MUTED)
-
-    # Bottom chips.
-    chips = ["아이디어 → 출시까지", "직접 만든 앱 4종", "코딩 없이 OK"]
-    cx, cy = x, 476
-    f4 = font(22)
-    for text in chips:
-        tw = d.textlength(text, font=f4)
-        d.rounded_rectangle((cx, cy, cx + tw + 40, cy + 48), radius=24, fill=(22, 18, 38),
-                            outline=(78, 64, 110), width=1)
-        d.text((cx + 20, cy + 11), text, font=f4, fill=(236, 222, 248))
-        cx += tw + 56
-
-    d.text((x, 556), "apppiworksstudio0106.pinet.com", font=font(22), fill=(140, 128, 168))
-    return img
-
-
 def card_appworks() -> Image.Image:
     img = backdrop()
     img = Image.alpha_composite(img.convert("RGBA"), robot_layer("appworks-hero-robot.png")).convert("RGB")
@@ -168,16 +132,14 @@ def card_appworks() -> Image.Image:
         d.text((cx + 20, cy + 11), text, font=f4, fill=(236, 222, 248))
         cx += tw + 56
 
-    d.text((x, 556), "piworks-studio.vercel.app", font=font(22), fill=(140, 128, 168))
+    d.text((x, 556), "appworks-studio-play.vercel.app", font=font(22), fill=(140, 128, 168))
     return img
 
 
 def main() -> None:
-    card_piworks().save(PUB / "og-piworks.jpg", quality=90, optimize=True, progressive=True)
     card_appworks().save(PUB / "og-appworks.jpg", quality=90, optimize=True, progressive=True)
-    for name in ("og-piworks.jpg", "og-appworks.jpg"):
-        p = PUB / name
-        print(name, p.stat().st_size, "bytes")
+    p = PUB / "og-appworks.jpg"
+    print("og-appworks.jpg", p.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":

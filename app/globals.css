@@ -304,7 +304,7 @@ img {
   border-color: rgba(238, 199, 132, 0.08);
 }
 
-.pi-ghost {
+.legal-mark {
   position: absolute;
   right: -24px;
   top: 62px;
@@ -1502,7 +1502,7 @@ footer {
   text-underline-offset: 3px;
 }
 
-/* ---------- pi mode pill ---------- */
+/* ---------- mode pill (unused) ---------- */
 .modebar {
   display: flex;
   align-items: center;
@@ -2383,7 +2383,7 @@ footer {
   animation: quoteFlash 1.7s ease-out;
 }
 
-/* ---------- Pi mode home (cosmic robot hero) ---------- */
+/* ---------- (unused mode styles) ---------- */
 .bell {
   display: grid;
   place-items: center;
@@ -2836,7 +2836,7 @@ footer {
   }
 }
 
-/* ---------- Pi-mode header: π login / account + points chip ---------- */
+/* ---------- (unused mode styles kept out of the store build) ---------- */
 .acct {
   display: inline-flex;
   align-items: center;
@@ -2931,7 +2931,7 @@ footer {
   header.top .top-in {
     gap: 6px;
   }
-  /* Let the brand keep its full name while the π login chip shares the row. */
+  /* Let the brand keep its full name while the right-side controls share the row. */
   header.top .brand-en {
     font-size: 10.6px;
     letter-spacing: 0.07em;
@@ -2949,7 +2949,7 @@ footer {
   .acct .ac-name-inline {
     max-width: 86px;
   }
-  /* A long Pi handle shrinks before the brand name ever does. */
+  /* A long handle shrinks before the brand name ever does. */
   .acct .ac-name {
     max-width: 56px;
   }
@@ -2976,7 +2976,7 @@ footer {
   }
 }
 
-/* ---------- points banner (attendance · cap · 1 π trial) ---------- */
+/* ---------- (unused mode styles) ---------- */
 .pstrip {
   position: relative;
   display: flex;
@@ -3188,7 +3188,7 @@ footer {
   }
 }
 
-/* ---------- 1 π request sheet ---------- */
+/* ---------- (unused mode styles) ---------- */
 .trial-back {
   position: fixed;
   inset: 0;
@@ -3638,7 +3638,7 @@ footer {
 }
 
 /* ---------- APPWORKS hero robot (web face) ----------
-   The same hero art PIWORKS shows in Pi mode, with the golden 'A' chest badge instead of π.
+   The APPWORKS hero art: the waving robot with the golden 'A' chest badge.
    Phones and tablets keep it in the flow above the CTA; wide screens float it on the right,
    where the faint giant 'A' watermark used to sit. */
 .hero-art {
@@ -3806,4 +3806,105 @@ footer {
   font-size: 10px;
   color: var(--muted);
   line-height: 1.4;
+}
+
+
+/* ---------- portfolio: in-page app preview modal ---------- */
+button.pf-card {
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+.pf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 4, 10, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+.pf-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #17142a, #0f0d1b);
+  border: 1px solid rgba(240, 194, 134, 0.28);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+.pf-modal-x {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 8, 20, 0.72);
+  color: #f4f0fa;
+  cursor: pointer;
+}
+.pf-modal-shot {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #07060d;
+}
+.pf-modal-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pf-modal-body {
+  padding: 14px 8px 6px;
+}
+.pf-modal-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f0c286;
+  background: rgba(240, 194, 134, 0.12);
+  border: 1px solid rgba(240, 194, 134, 0.3);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+.pf-modal-body h3 {
+  margin: 10px 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #f6f2fb;
+}
+.pf-modal-body p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #cfc8dd;
+  word-break: keep-all;
+}
+.pf-modal-close {
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #241704;
+  background: linear-gradient(96deg, #ffeccb, #f2c889 60%, #e5ae58);
+  cursor: pointer;
 }

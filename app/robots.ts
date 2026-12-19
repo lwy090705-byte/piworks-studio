@@ -13,6 +13,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = await baseUrl();
   return {
     rules: [{ userAgent: "*", allow: "/" }],
+    host: base,
     sitemap: `${base}/sitemap.xml`,
   };
 }

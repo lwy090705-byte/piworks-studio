@@ -1,355 +1,275 @@
 import type { Dict } from "./types";
 
 const fr: Dict = {
-  code: "fr",
-  label: "Français",
-  meta: {
-    title: "{brand} — Aide pour créer des apps Pi",
-    desc: "De l'ajout de la connexion et des paiements Pi à l'enregistrement sur Pi. Vous apportez l'idée, nous la réalisons avec vous. 17 langues · Accueil en ligne 24 h/24.",
+  "code": "fr",
+  "label": "Français",
+  "meta": {
+    "title": "{brand} — Sites, web apps et apps Play Store",
+    "desc": "D'un site one-page ou d'une landing page à une web app sur mesure et une publication sur Google Play. Vous apportez l'idée, nous la réalisons avec vous. 17 langues · Accueil en ligne 24 h/24."
   },
-  nav: {
-    sub: "Aide pour créer des apps Pi et web",
-    live: "Accueil 24 h/24",
-    piLogin: "Connexion Pi",
-    piLinked: "Pi connecté",
-    viewPi: "Voir la version Pi",
-    viewWeb: "Voir la version web",
+  "nav": {
+    "sub": "Sites, web apps et apps Play Store",
+    "live": "Accueil 24 h/24"
   },
-  tab: {
-    label: "Navigation rapide",
-    home: "Accueil",
-    quote: "Devis",
-    inquiry: "Demande",
-    info: "Infos",
+  "tab": {
+    "label": "Navigation rapide",
+    "home": "Accueil",
+    "quote": "Devis",
+    "inquiry": "Demande",
+    "info": "Infos"
   },
-  quote: {
-    eyebrow: "QUICK QUOTE",
-    title: "Calculateur de devis en 1 minute",
-    sub: "Touchez seulement ce qu'il vous faut : l'estimation s'affiche aussitôt.",
-    platformLabel: "Plateforme",
-    platformHint: "Sous quelle forme ?",
-    platforms: ["App Pi uniquement", "Web responsive Pi", "Les deux"],
-    featureLabel: "Fonctions",
-    featureHint: "Uniquement le nécessaire",
-    features: ["Connexion et paiement Pi", "17 langues", "Emplacements pub", "Écran d'admin"],
-    totalLabel: "Total estimé",
-    totalNote: "sur 3 à 5 écrans",
-    baseLabel: "Base",
-    cta: "Envoyer ce devis",
-    prefill: {
-      title: "Devis en 1 minute",
-      platform: "Plateforme",
-      features: "Fonctions",
-      total: "Total estimé",
-      none: "aucune",
+  "quote": {
+    "eyebrow": "QUICK QUOTE",
+    "title": "Calculateur de devis en 1 minute",
+    "sub": "Touchez seulement ce qu'il vous faut : l'estimation s'affiche aussitôt.",
+    "platformLabel": "Plateforme",
+    "platformHint": "Sous quelle forme ?",
+    "platforms": [
+      "Site · landing",
+      "App Play Store",
+      "Site + app"
+    ],
+    "featureLabel": "Fonctions",
+    "featureHint": "Uniquement le nécessaire",
+    "features": [
+      "Formulaires réservation",
+      "17 langues",
+      "Emplacements pub",
+      "Écran d'admin"
+    ],
+    "totalLabel": "Total estimé",
+    "totalNote": "sur 3 à 5 écrans",
+    "baseLabel": "Base",
+    "cta": "Envoyer ce devis",
+    "prefill": {
+      "title": "Devis en 1 minute",
+      "platform": "Plateforme",
+      "features": "Fonctions",
+      "total": "Total estimé",
+      "none": "aucune"
     },
+    "note": "Touchez, c'est calculé"
   },
-  hero: {
-    eyebrow: "4 apps Pi développées et gérées par nous · Sans coder",
-    l1: "Vous apportez l'idée",
-    l2: "nous allons jusqu'à l'app Pi",
-    l3: "ensemble !",
-    sub: "Nous ajoutons la connexion et les paiements Pi à ce que vous avez déjà, enregistrons votre app sur Pi et transformons votre idée en app Pi : le plus difficile, réglé ensemble.",
-    helper: "Dites-nous votre idée : du design au lancement sur Pi, en une seule fois.",
-    cta1: "Devis gratuit 24 h/24",
-    cta2: "Voir les offres",
-    band: ["Accueil en ligne 24 h/24", "Dans l'ordre d'arrivée", "Appel possible"],
-    stats: [
-      { n: "4", l: "apps créées" },
-      { n: "17", l: "langues" },
-      { n: "2", l: "retouches offertes" },
+  "hero": {
+    "eyebrow": "4 apps développées et gérées par nous · Sans coder",
+    "l1": "Vous apportez l'idée",
+    "l2": "nous allons jusqu'au site ou à l'app finie",
+    "l3": "ensemble !",
+    "sub": "D'un site one-page à une web app avec réservation et formulaire de contact, puis une publication sur Google Play : projet, design, langues et paiement au même endroit.",
+    "helper": "Racontez-nous, tout simplement : du design au lancement, en une seule fois.",
+    "cta1": "Devis gratuit 24 h/24",
+    "cta2": "Voir les offres",
+    "band": [
+      "Accueil en ligne 24 h/24",
+      "Dans l'ordre d'arrivée",
+      "Appel possible"
     ],
-  },
-  home: {
-    l1: "Tout ce que vous imaginez,",
-    l2: "en appli, maintenant !",
-    sub: "Un nouveau monde d'applications avec Pi.",
-    cta: "Créer mon application",
-    tiles: [
-      { a: "Forfaits", b: "et modèles" },
-      { a: "Portfolio", b: "populaire" },
-      { a: "Devis", b: "en 1 min" },
-      { a: "Demander", b: "un projet" },
+    "stats": [
+      {
+        "n": "4",
+        "l": "apps créées"
+      },
+      {
+        "n": "17",
+        "l": "langues"
+      },
+      {
+        "n": "2",
+        "l": "retouches offertes"
+      }
     ],
-    banner: { t: "Avec PIWORKS STUDIO", s: "donnez vie à votre idée." },
+    "note": "Devis gratuit · accueil 24 h/24"
   },
-  pf: {
-    eyebrow: "PORTFOLIO",
-    title: "Des apps que nous créons et gérons",
-    note: "Touchez une carte pour l'essayer",
-    open: "Essayer",
-    badge: "Pi App Studio · En vedette",
-    items: [
-      { name: "Destin & Tarot", desc: "Horoscope, tarot et rêves en 17 langues" },
-      { name: "Hamjjippang !", desc: "Une arcade de jeux cérébraux d'une minute" },
-      { name: "Global Robot Hub", desc: "Choisissez des robots et comparez les devis" },
-      { name: "Pi World Travel", desc: "Trouvez des voyages avec le prix du Pi en direct" },
+  "pf": {
+    "eyebrow": "PORTFOLIO",
+    "title": "Des apps que nous créons et gérons",
+    "note": "Touchez une carte pour l'essayer",
+    "open": "Essayer",
+    "badge": "App Studio · En vedette",
+    "items": [
+      {
+        "name": "Destin & Tarot",
+        "desc": "Horoscope, tarot et rêves en 17 langues"
+      },
+      {
+        "name": "Hamjjippang !",
+        "desc": "Une arcade de jeux cérébraux d'une minute"
+      },
+      {
+        "name": "Global Robot Hub",
+        "desc": "Choisissez des robots et comparez les devis"
+      },
+      {
+        "name": "World Travel",
+        "desc": "Trouvez destinations et vols au même endroit"
+      }
     ],
+    "preview": "Aperçu",
+    "close": "Fermer"
   },
-  pkg: {
-    eyebrow: "PACKAGES",
-    title: "Trois formules",
-    sub: "Choisissez seulement ce qu'il vous faut. Chaque formule inclut 2 retouches de base.",
-    popular: "Recommandé",
-    names: ["Découverte", "Création", "Formule complète"],
-    descs: [
+  "pkg": {
+    "eyebrow": "PACKAGES",
+    "title": "Trois formules",
+    "sub": "Choisissez seulement ce qu'il vous faut. Chaque formule inclut 2 retouches de base.",
+    "popular": "Recommandé",
+    "names": [
+      "Découverte",
+      "Création",
+      "Formule complète"
+    ],
+    "descs": [
       [
-        "Nous ajoutons la connexion et le paiement Pi à votre site ou app existant",
-        "Nous transformons votre idée en app responsive Pi",
+        "Un site one-page ou une landing page, réalisé pour vous",
+        "Nous transformons votre site existant en app mobile"
       ],
       [
-        "Décrivez simplement : projet, design, 17 langues et paiement Pi, une app finie",
-        "Sans jargon : vous voyez les maquettes avant de commencer",
+        "Un site ou une web app sur mesure avec réservation, contact et 17 langues",
+        "Sans jargon : vous voyez les maquettes avant de commencer"
       ],
       [
-        "Réalisation conjointe d'une app Pi et d'un site responsive Pi",
-        "Emplacements publicitaires configurés",
-      ],
+        "Un site ou une web app publiés en même temps qu'une app Play Store",
+        "Emplacements pub et écran d'admin configurés"
+      ]
     ],
-    durations: ["Jour même – 1 jour", "2–4 jours", "3–5 jours (hors examen)"],
-    cta: "Demander cette formule",
-    addonTitle: "Une retouche en plus",
-    addonDesc: "Après les deux retouches incluses, les ajouts de fonctions ou de pages sont facturés à l'unité.",
-    addonUnit: "l'unité",
-    payWithPi: "Payer en Pi",
+    "durations": [
+      "Jour même – 1 jour",
+      "2–4 jours",
+      "3–5 jours (hors examen)"
+    ],
+    "cta": "Demander cette formule",
+    "addonTitle": "Une retouche en plus",
+    "addonDesc": "Après les deux retouches incluses, les ajouts de fonctions ou de pages sont facturés à l'unité.",
+    "addonUnit": "l'unité"
   },
-  policy: {
-    title: "Retouches et paiement",
-    items: [
+  "policy": {
+    "title": "Retouches et paiement",
+    "items": [
       "Chaque formule comprend 2 retouches de base",
-      "Ensuite, les ajouts sont facturés à l'unité en Pi",
+      "Ensuite, les ajouts sont facturés à l'unité",
       "Accueil 24 h/24 et travail dans l'ordre d'arrivée",
-      "Paiement Pi dans les apps Pi · wons ou dollars sur un site classique",
+      "Un site classique se paie en wons ou en dollars"
+    ]
+  },
+  "process": {
+    "eyebrow": "PROCESS",
+    "title": "Comment ça se passe : 4 étapes",
+    "steps": [
+      {
+        "t": "Accueil en ligne 24 h/24",
+        "d": "Écrivez quand vous voulez, même la nuit."
+      },
+      {
+        "t": "Devis et maquettes",
+        "d": "Vous voyez les écrans avant de payer."
+      },
+      {
+        "t": "Création et connexion des fonctions",
+        "d": "Chaque étape est vérifiée : réservation, paiement, langues."
+      },
+      {
+        "t": "Fin et publication",
+        "d": "Nous publions avec votre propre compte."
+      }
+    ]
+  },
+  "form": {
+    "eyebrow": "INQUIRY · 24H",
+    "title": "Demande en ligne 24 h/24",
+    "intro": "Un message tard le soir ne pose aucun problème. Nous répondons sous 24 h, dans l'ordre d'arrivée.",
+    "tip": "Plus vous détaillez — fonctions souhaitées, application ou site de référence, ambiance graphique —, plus votre application sera aboutie.",
+    "name": "Nom / entreprise",
+    "namePh": "Marie Dupont · Ma boutique",
+    "contact": "E-mail ou téléphone",
+    "contactPh": "bonjour@exemple.com · +33 6 00 00 00 00",
+    "call": "Je souhaite un appel — laissez un numéro, nous appelons d'abord",
+    "callTime": "Heure d'appel souhaitée",
+    "callTimes": [
+      "Tout de suite",
+      "10 h–12 h",
+      "13 h–17 h",
+      "18 h–20 h",
+      "Personnalisé"
     ],
-  },
-  process: {
-    eyebrow: "PROCESS",
-    title: "Comment ça se passe : 4 étapes",
-    steps: [
-      { t: "Accueil en ligne 24 h/24", d: "Écrivez quand vous voulez, même la nuit." },
-      { t: "Devis et maquettes", d: "Vous voyez les écrans avant de payer." },
-      { t: "Création et paiement Pi", d: "Chaque étape est vérifiée, jusqu'au paiement réel." },
-      { t: "Fin et publication", d: "Nous publions avec votre propre compte." },
+    "callTimePh": "ex. demain 9 h",
+    "pkgLabel": "Formule souhaitée",
+    "pkgOptions": [
+      "Découverte",
+      "Création",
+      "Formule complète",
+      "Retouche en plus"
     ],
+    "message": "L'app que vous voulez",
+    "messagePh": "Dites-nous ce que fait l'app et quelles fonctions sont essentielles. (Ex. : app de restaurants autour de moi, app de réservation pour ma boutique)",
+    "submit": "Envoyer la demande de devis gratuit",
+    "note": "Conseil et devis gratuits · réponse sous 24 h ouvrées",
+    "sending": "Envoi…",
+    "successTitle": "Bien reçu !",
+    "successBody": "Nous répondons à votre contact sous 24 h.",
+    "ticket": "Numéro de demande",
+    "queue": "Rang",
+    "callNote": "Vous avez demandé un appel : nous appellerons d'abord le numéro laissé.",
+    "again": "Envoyer une autre",
+    "errRequired": "Indiquez votre nom, votre contact et l'app souhaitée.",
+    "errContact": "Saisissez un e-mail ou un téléphone valide.",
+    "errShort": "Décrivez l'app un peu plus en détail.",
+    "errSend": "L'envoi n'a pas abouti. Réessayez dans un instant.",
+    "errName": "Indiquez votre nom.",
+    "errContactEmpty": "Indiquez un contact.",
+    "errMessage": "Décrivez l'app souhaitée (au moins 5 caractères)."
   },
-  form: {
-    eyebrow: "INQUIRY · 24H",
-    title: "Demande en ligne 24 h/24",
-    intro: "Un message tard le soir ne pose aucun problème. Nous répondons sous 24 h, dans l'ordre d'arrivée.",
-    tip: "Plus vous détaillez — fonctions souhaitées, application ou site de référence, ambiance graphique —, plus votre application sera aboutie.",
-    name: "Nom / entreprise",
-    namePh: "Marie Dupont · Ma boutique",
-    contact: "E-mail ou téléphone",
-    contactPh: "bonjour@exemple.com · +33 6 00 00 00 00",
-    call: "Je souhaite un appel — laissez un numéro, nous appelons d'abord",
-    callTime: "Heure d'appel souhaitée",
-    callTimes: ["Tout de suite", "10 h–12 h", "13 h–17 h", "18 h–20 h", "Personnalisé"],
-    callTimePh: "ex. demain 9 h",
-    pkgLabel: "Formule souhaitée",
-    pkgOptions: ["Découverte", "Création", "Formule complète", "Retouche en plus"],
-    message: "L'app que vous voulez",
-    messagePh: "Dites-nous ce que fait l'app et quelles fonctions sont essentielles. (Ex. : app de restaurants autour de moi, app de réservation pour ma boutique)",
-    submit: "Envoyer la demande de devis gratuit",
-    note: "Conseil et devis gratuits · réponse sous 24 h ouvrées",
-    sending: "Envoi…",
-    successTitle: "Bien reçu !",
-    successBody: "Nous répondons à votre contact sous 24 h.",
-    ticket: "Numéro de demande",
-    queue: "Rang",
-    callNote: "Vous avez demandé un appel : nous appellerons d'abord le numéro laissé.",
-    again: "Envoyer une autre",
-    errRequired: "Indiquez votre nom, votre contact et l'app souhaitée.",
-    errContact: "Saisissez un e-mail ou un téléphone valide.",
-    errShort: "Décrivez l'app un peu plus en détail.",
-    errSend: "L'envoi n'a pas abouti. Réessayez dans un instant.",
-    errName: "Indiquez votre nom.",
-    errContactEmpty: "Indiquez un contact.",
-    errMessage: "Décrivez l'app souhaitée (au moins 5 caractères).",
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "q": "Combien de temps pour une app ?",
+        "a": "Découverte le jour même ou 1 jour, Création 2–4 jours, Formule complète 3–5 jours. Le délai d'examen du store n'est pas inclus ; un projet complexe peut prendre un peu plus et nous confirmons le planning avant de commencer."
+      },
+      {
+        "q": "Combien de retouches ?",
+        "a": "Deux retouches de base dans chaque formule. Ensuite, les ajouts sont facturés à l'unité."
+      },
+      {
+        "q": "Comment payer ?",
+        "a": "Un site classique se paie en wons ou en dollars, par virement ou carte. Le montant exact et le planning sont confirmés lors du conseil."
+      },
+      {
+        "q": "À qui appartient l'app ?",
+        "a": "À vous. L'app et les comptes sont enregistrés avec votre compte et vous gardez le contrôle."
+      }
+    ]
   },
-  faq: {
-    eyebrow: "FAQ",
-    title: "Questions fréquentes",
-    items: [
+  "trust": [
+    "Paiements réels en service",
+    "17 langues",
+    "Maquettes avant paiement"
+  ],
+  "footer": {
+    "tagline": "Sites, web apps et apps Play Store",
+    "company": "The More Co., Ltd. (주식회사 더모아)",
+    "disclaimer": "Studio indépendant. Google Play est une marque de Google LLC.",
+    "copy": "© 2026 The More Co., Ltd.",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité"
+  },
+  "market": {
+    "eyebrow": "Aussi sur Kmong",
+    "title": "Vous pouvez commander le même travail sur Kmong",
+    "sub": "Les mêmes services sont proposés sur Kmong, la place de marché coréenne. Commandez et payez avec votre compte Kmong, et suivez le projet là-bas.",
+    "items": [
       {
-        q: "Combien de temps pour une app ?",
-        a: "Découverte le jour même ou 1 jour, Création 2–4 jours, Formule complète 3–5 jours. Le délai d'examen n'est pas inclus ; un projet complexe peut prendre un peu plus et nous confirmons le planning avant de commencer.",
+        "name": "Site web et landing page responsive"
       },
       {
-        q: "Combien de retouches ?",
-        a: "Deux retouches de base dans chaque formule. Ensuite, les ajouts sont facturés à l'unité en Pi.",
+        "name": "Calculateur sur mesure et outils web d'automatisation"
       },
       {
-        q: "Peut-on sans paiement Pi ?",
-        a: "Oui. Un site classique se paie en wons ou en dollars. Le paiement Pi n'est ajouté que pour une app Pi.",
-      },
-      {
-        q: "À qui appartient l'app ?",
-        a: "À vous. L'app et les comptes sont enregistrés avec votre compte et vous gardez le contrôle.",
-      },
+        "name": "Chatbot IA et bot de notifications"
+      }
     ],
-  },
-  trust: ["Paiements réels en service", "17 langues", "Maquettes avant paiement"],
-  footer: {
-    tagline: "Aide pour créer des apps Pi et web",
-    company: "The More Co., Ltd. (주식회사 더모아)",
-    disclaimer: "Studio indépendant, non partenaire officiel de Pi Network.",
-    copy: "© 2026 The More Co., Ltd.",
-    terms: "Conditions d'utilisation",
-    privacy: "Politique de confidentialité",
-  },
-  pi: {
-    modeBadge: "Mode Pi",
-    onlyNote: "Dans Pi Browser, seuls les prix en π s'affichent",
-    rateLive: "Prix du π en direct",
-    rateFallback: "Chargement du prix du π",
-    fixedPrice: "Tarif fixe spécial communauté Pi",
-    payNote: "Le paiement Pi se prépare. Les demandes restent ouvertes.",
-    needLogin: "Connectez-vous d'abord avec Pi.",
-    loginNote: "La connexion Pi ne fonctionne que dans Pi Browser.",
-    sdkError: "Erreur de connexion Pi",
-    sdkTimeout: "Aucune réponse de Pi. Rouvrez l’app dans Pi Browser.",
-    payTitle: "Une retouche en plus · paiement Pi",
-    payCancel: "Paiement annulé.",
-    paySuccess: "Paiement terminé. Nous revenons vers vous dans l'ordre d'arrivée.",
-    payFail: "Le paiement n'a pas abouti. Réessayez dans un instant.",
-    addonHint: "Les travaux supplémentaires se demandent ici : nous confirmons le périmètre, puis devis et paiement.",
-  },
-  pts: {
-    login: "Connexion",
-    balance: "Solde",
-    welcome: "Bonus de bienvenue +30P ajouté !",
-    checkin: "Pointage quotidien",
-    streak: "Bonus 7 jours +30P",
-    checked: "Déjà pointé aujourd'hui",
-    trial: "Maquette personnalisée 1 π",
-    bannerTitle: "Créez une app avec des points",
-    bannerSub: "(Pointage quotidien +10P · jusqu'à 30 % de remise · paiement min. 1 π)",
-    gotCheckin: "+10P ajoutés !",
-    gotWeek: "7 jours d'affilée ! Bonus +30P ajouté",
-    already: "Vous avez déjà pointé aujourd'hui.",
-    needLogin: "Connectez-vous d'abord avec π.",
-    loadFail: "Impossible de charger vos points. Réessayez.",
-    saveFail: "Impossible d'enregistrer le pointage. Réessayez.",
-    form: {
-      title: "Demande de maquette à 1 π",
-      intro: "Décrivez votre idée : nous vous envoyons une maquette et un plan personnalisés sous 24 h.",
-      appName: "Nom de l'app / idée",
-      appNamePh: "ex. Guide des restos du quartier",
-      features: "Fonctions clés",
-      featuresPh: "ex. connexion, carte, favoris, 17 langues",
-      contact: "Contact (e-mail · Telegram · @pseudo)",
-      contactPh: "bonjour@exemple.com ou @telegram",
-      receiver: "Réception",
-      receiverValue: "Réception officielle PIWORKS STUDIO · réponse sous 24 h",
-      pay: "Payer 1 π et envoyer",
-      paying: "Vérification du paiement…",
-      close: "Fermer",
-      priceNote: "Minimum 1 π : les points ne couvrent pas cette part",
-      errAppName: "Indiquez le nom de l'app ou l'idée.",
-      errFeatures: "Indiquez les fonctions nécessaires.",
-      errContact: "Ajoutez un contact (e-mail ou Telegram).",
-      loginFirst: "Connectez-vous avec π pour envoyer une demande à 1 π.",
-      piOnly: "Les paiements Pi fonctionnent uniquement dans Pi Browser.",
-      sendFail: "La demande n'a pas pu être enregistrée. Réessayez dans un instant.",
-      successTitle: "Demande reçue et 1 π payé !",
-      successBody: "Nous vous envoyons votre maquette sous 24 h.",
-      successNo: "N° de demande",
-      fail: "Le paiement n'a pas abouti. Réessayez dans un instant.",
-      cancelMsg: "Paiement annulé.",
-      pointsNote: "Les points offrent jusqu'à 30 % de remise sur votre prochain forfait.",
-      again: "OK",
-    },
-  },
-  web: {
-    meta: {
-      title: "{brand} — Sites, web apps et apps Play Store",
-      desc: "D'un site one-page ou d'une landing page à une web app sur mesure et une publication sur Google Play. Vous apportez l'idée, nous la réalisons avec vous. 17 langues · Accueil en ligne 24 h/24.",
-    },
-    nav: { sub: "Sites, web apps et apps Play Store" },
-    hero: {
-      eyebrow: "4 apps développées et gérées par nous · Sans coder",
-      l2: "nous allons jusqu'au site ou à l'app finie",
-      sub: "D'un site one-page à une web app avec réservation et formulaire de contact, puis une publication sur Google Play : projet, design, langues et paiement au même endroit.",
-      helper: "Racontez-nous, tout simplement : du design au lancement, en une seule fois.",
-      note: "Devis gratuit · accueil 24 h/24",
-    },
-    quote: {
-      platforms: ["Site · landing", "App Play Store", "Site + app"],
-      features: ["Formulaires réservation", "17 langues", "Emplacements pub", "Écran d'admin"],
-      note: "Touchez, c'est calculé",
-    },
-    pf: {
-      badge: "App Studio · En vedette",
-      items: [
-        { name: "Destin & Tarot", desc: "Horoscope, tarot et rêves en 17 langues" },
-        { name: "Hamjjippang !", desc: "Une arcade de jeux cérébraux d'une minute" },
-        { name: "Global Robot Hub", desc: "Choisissez des robots et comparez les devis" },
-        { name: "World Travel", desc: "Trouvez destinations et vols au même endroit" },
-      ],
-    },
-    pkg: {
-      descs: [
-        ["Un site one-page ou une landing page, réalisé pour vous", "Nous transformons votre site existant en app mobile"],
-        [
-          "Un site ou une web app sur mesure avec réservation, contact et 17 langues",
-          "Sans jargon : vous voyez les maquettes avant de commencer",
-        ],
-        ["Un site ou une web app publiés en même temps qu'une app Play Store", "Emplacements pub et écran d'admin configurés"],
-      ],
-    },
-    policy: {
-      items: [
-        "Chaque formule comprend 2 retouches de base",
-        "Ensuite, les ajouts sont facturés à l'unité",
-        "Accueil 24 h/24 et travail dans l'ordre d'arrivée",
-        "Un site classique se paie en wons ou en dollars",
-      ],
-    },
-    process: {
-      steps: [
-        { t: "Accueil en ligne 24 h/24", d: "Écrivez quand vous voulez, même la nuit." },
-        { t: "Devis et maquettes", d: "Vous voyez les écrans avant de payer." },
-        { t: "Création et connexion des fonctions", d: "Chaque étape est vérifiée : réservation, paiement, langues." },
-        { t: "Fin et publication", d: "Nous publions avec votre propre compte." },
-      ],
-    },
-    faq: {
-      items: [
-        {
-          q: "Combien de temps pour une app ?",
-          a: "Découverte le jour même ou 1 jour, Création 2–4 jours, Formule complète 3–5 jours. Le délai d'examen du store n'est pas inclus ; un projet complexe peut prendre un peu plus et nous confirmons le planning avant de commencer.",
-        },
-        {
-          q: "Combien de retouches ?",
-          a: "Deux retouches de base dans chaque formule. Ensuite, les ajouts sont facturés à l'unité.",
-        },
-        {
-          q: "Comment payer ?",
-          a: "Un site classique se paie en wons ou en dollars, par virement ou carte. Le montant exact et le planning sont confirmés lors du conseil.",
-        },
-        {
-          q: "À qui appartient l'app ?",
-          a: "À vous. L'app et les comptes sont enregistrés avec votre compte et vous gardez le contrôle.",
-        },
-      ],
-    },
-    market: {
-      eyebrow: "Aussi sur Kmong",
-      title: "Vous pouvez commander le même travail sur Kmong",
-      sub: "Les mêmes services sont proposés sur Kmong, la place de marché coréenne. Commandez et payez avec votre compte Kmong, et suivez le projet là-bas.",
-      items: [
-        { name: "Site web et landing page responsive" },
-        { name: "Calculateur sur mesure et outils web d'automatisation" },
-        { name: "Chatbot IA et bot de notifications" },
-      ],
-      cta: "Voir le profil Kmong",
-      note: "3 services Kmong · prix de départ",
-    },
-    footer: {
-      tagline: "Sites, web apps et apps Play Store",
-      disclaimer: "Studio indépendant. Google Play est une marque de Google LLC.",
-    },
-  },
+    "cta": "Voir le profil Kmong",
+    "note": "3 services Kmong · prix de départ"
+  }
 };
 
 export default fr;

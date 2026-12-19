@@ -1,358 +1,275 @@
 import type { Dict } from "./types";
 
 const vi: Dict = {
-  code: "vi",
-  label: "Tiếng Việt",
-  meta: {
-    title: "{brand} — Hỗ trợ làm ứng dụng Pi",
-    desc: "Từ gắn đăng nhập và thanh toán Pi đến đăng ký ứng dụng trên Pi. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 17 ngôn ngữ · Nhận yêu cầu 24/7.",
+  "code": "vi",
+  "label": "Tiếng Việt",
+  "meta": {
+    "title": "{brand} — Website, web app và ứng dụng Play Store",
+    "desc": "Từ website một trang hoặc landing page đến web app làm riêng và phát hành trên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 17 ngôn ngữ · Nhận yêu cầu 24/7."
   },
-  nav: {
-    sub: "Hỗ trợ làm ứng dụng Pi và web",
-    live: "Nhận 24/7",
-    piLogin: "Đăng nhập Pi",
-    piLinked: "Đã kết nối Pi",
-    viewPi: "Xem bản Pi",
-    viewWeb: "Xem bản web",
+  "nav": {
+    "sub": "Website, web app và ứng dụng Play Store",
+    "live": "Nhận 24/7"
   },
-  tab: {
-    label: "Đi nhanh",
-    home: "Trang chủ",
-    quote: "Báo giá",
-    inquiry: "Liên hệ",
-    info: "Thông tin",
+  "tab": {
+    "label": "Đi nhanh",
+    "home": "Trang chủ",
+    "quote": "Báo giá",
+    "inquiry": "Liên hệ",
+    "info": "Thông tin"
   },
-  quote: {
-    eyebrow: "QUICK QUOTE",
-    title: "Máy tính báo giá 1 phút",
-    sub: "Chỉ chọn thứ bạn cần — giá dự kiến hiện ra ngay.",
-    platformLabel: "Nền tảng",
-    platformHint: "Muốn dạng nào?",
-    platforms: ["Ứng dụng riêng Pi", "Web responsive Pi", "Cả hai"],
-    featureLabel: "Tính năng",
-    featureHint: "Chỉ thứ cần thiết",
-    features: ["Đăng nhập & thanh toán Pi", "17 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
-    totalLabel: "Tổng dự kiến",
-    totalNote: "theo 3–5 màn hình",
-    baseLabel: "Cơ bản",
-    cta: "Gửi báo giá này",
-    prefill: {
-      title: "Báo giá 1 phút",
-      platform: "Nền tảng",
-      features: "Tính năng",
-      total: "Tổng dự kiến",
-      none: "không có",
+  "quote": {
+    "eyebrow": "QUICK QUOTE",
+    "title": "Máy tính báo giá 1 phút",
+    "sub": "Chỉ chọn thứ bạn cần — giá dự kiến hiện ra ngay.",
+    "platformLabel": "Nền tảng",
+    "platformHint": "Muốn dạng nào?",
+    "platforms": [
+      "Website · landing",
+      "Ứng dụng Play Store",
+      "Website + ứng dụng"
+    ],
+    "featureLabel": "Tính năng",
+    "featureHint": "Chỉ thứ cần thiết",
+    "features": [
+      "Đặt lịch & liên hệ",
+      "17 ngôn ngữ",
+      "Vị trí quảng cáo",
+      "Trang quản trị"
+    ],
+    "totalLabel": "Tổng dự kiến",
+    "totalNote": "theo 3–5 màn hình",
+    "baseLabel": "Cơ bản",
+    "cta": "Gửi báo giá này",
+    "prefill": {
+      "title": "Báo giá 1 phút",
+      "platform": "Nền tảng",
+      "features": "Tính năng",
+      "total": "Tổng dự kiến",
+      "none": "không có"
     },
+    "note": "Chạm là tính ngay"
   },
-  hero: {
-    eyebrow: "Tự vận hành 4 ứng dụng Pi · Không cần biết lập trình",
-    l1: "Bạn chỉ cần đưa ý tưởng",
-    l2: "chúng ta đưa lên ứng dụng Pi",
-    l3: "cùng nhau!",
-    sub: "Chúng tôi gắn đăng nhập và thanh toán Pi vào thứ bạn đã có, đăng ký ứng dụng trên Pi và biến ý tưởng của bạn thành ứng dụng Pi — phần khó, cùng nhau giải quyết.",
-    helper: "Chỉ cần nói ý tưởng — từ thiết kế đến phát hành trên Pi, một lần là xong!",
-    cta1: "Báo giá miễn phí 24/7",
-    cta2: "Xem gói dịch vụ",
-    band: ["Nhận yêu cầu 24/7", "Làm theo thứ tự", "Có thể gọi điện"],
-    stats: [
-      { n: "4", l: "ứng dụng tự làm" },
-      { n: "17", l: "ngôn ngữ" },
-      { n: "2", l: "lần sửa miễn phí" },
+  "hero": {
+    "eyebrow": "Tự vận hành 4 ứng dụng · Không cần biết lập trình",
+    "l1": "Bạn chỉ cần đưa ý tưởng",
+    "l2": "chúng ta đưa đến website hoặc ứng dụng hoàn chỉnh",
+    "l3": "cùng nhau!",
+    "sub": "Từ website một trang đến web app có đặt lịch và liên hệ, rồi phát hành trên Google Play — kế hoạch, thiết kế, ngôn ngữ và thanh toán ở cùng một nơi.",
+    "helper": "Chỉ cần kể bằng lời — từ thiết kế đến phát hành, một lần là xong!",
+    "cta1": "Báo giá miễn phí 24/7",
+    "cta2": "Xem gói dịch vụ",
+    "band": [
+      "Nhận yêu cầu 24/7",
+      "Làm theo thứ tự",
+      "Có thể gọi điện"
     ],
-  },
-  home: {
-    l1: "Mọi điều bạn tưởng tượng,",
-    l2: "thành ứng dụng ngay!",
-    sub: "Thế giới ứng dụng mới cùng Pi.",
-    cta: "Bắt đầu tạo ứng dụng",
-    tiles: [
-      { a: "Gói", b: "& mẫu" },
-      { a: "Ứng dụng", b: "nổi bật" },
-      { a: "Báo giá", b: "1 phút" },
-      { a: "Gửi yêu cầu", b: "làm app" },
+    "stats": [
+      {
+        "n": "4",
+        "l": "ứng dụng tự làm"
+      },
+      {
+        "n": "17",
+        "l": "ngôn ngữ"
+      },
+      {
+        "n": "2",
+        "l": "lần sửa miễn phí"
+      }
     ],
-    banner: { t: "Cùng PIWORKS STUDIO", s: "biến ý tưởng của bạn thành ứng dụng thật." },
+    "note": "Tư vấn·báo giá miễn phí · nhận 24/7"
   },
-  pf: {
-    eyebrow: "PORTFOLIO",
-    title: "Ứng dụng chúng tôi tự làm và vận hành",
-    note: "Chạm vào thẻ để thử ngay",
-    open: "Dùng thử",
-    badge: "Pi App Studio · Đang vận hành",
-    items: [
-      { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 17 ngôn ngữ" },
-      { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
-      { name: "Global Robot Hub", desc: "Chọn robot và so sánh báo giá" },
-      { name: "Pi World Travel", desc: "Tìm chuyến đi cùng giá Pi trực tiếp" },
+  "pf": {
+    "eyebrow": "PORTFOLIO",
+    "title": "Ứng dụng chúng tôi tự làm và vận hành",
+    "note": "Chạm vào thẻ để thử ngay",
+    "open": "Dùng thử",
+    "badge": "App Studio · Đang vận hành",
+    "items": [
+      {
+        "name": "Vận mệnh & Tarot",
+        "desc": "Tử vi, tarot và giải mộng bằng 17 ngôn ngữ"
+      },
+      {
+        "name": "Hamjjippang!",
+        "desc": "Sân chơi game trí tuệ 1 phút và game nhỏ"
+      },
+      {
+        "name": "Global Robot Hub",
+        "desc": "Chọn robot và so sánh báo giá"
+      },
+      {
+        "name": "World Travel",
+        "desc": "Tìm điểm đến và vé máy bay ở một nơi"
+      }
     ],
+    "preview": "Xem trước",
+    "close": "Đóng"
   },
-  pkg: {
-    eyebrow: "PACKAGES",
-    title: "Ba gói dịch vụ",
-    sub: "Chỉ chọn thứ bạn cần. Mọi gói đều gồm 2 lần sửa cơ bản.",
-    popular: "Khuyên dùng",
-    names: ["Khởi đầu", "Sáng tạo", "Gói trọn bộ"],
-    descs: [
+  "pkg": {
+    "eyebrow": "PACKAGES",
+    "title": "Ba gói dịch vụ",
+    "sub": "Chỉ chọn thứ bạn cần. Mọi gói đều gồm 2 lần sửa cơ bản.",
+    "popular": "Khuyên dùng",
+    "names": [
+      "Khởi đầu",
+      "Sáng tạo",
+      "Gói trọn bộ"
+    ],
+    "descs": [
       [
-        "Gắn đăng nhập và thanh toán Pi vào trang web hoặc ứng dụng bạn đã có",
-        "Biến ý tưởng của bạn thành ứng dụng responsive Pi",
+        "Làm website một trang hoặc landing page cho bạn",
+        "Chuyển trang web hiện có thành ứng dụng điện thoại"
       ],
       [
-        "Chỉ cần mô tả bằng lời — kế hoạch, thiết kế, 17 ngôn ngữ và thanh toán Pi thành sản phẩm hoàn chỉnh",
-        "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu",
+        "Website hoặc web app làm riêng với đặt lịch, liên hệ và 17 ngôn ngữ",
+        "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu"
       ],
       [
-        "Làm cùng lúc ứng dụng Pi và web responsive Pi",
-        "Bố trí cả vị trí quảng cáo",
-      ],
+        "Website hoặc web app và ứng dụng Play Store phát hành cùng lúc",
+        "Cài sẵn vị trí quảng cáo và trang quản trị"
+      ]
     ],
-    durations: ["Trong ngày – 1 ngày", "2–4 ngày", "3–5 ngày (không gồm duyệt)"],
-    cta: "Hỏi về gói này",
-    addonTitle: "Thêm 1 lần sửa",
-    addonDesc: "Sau 2 lần sửa cơ bản, việc thêm tính năng hoặc đổi màn hình sẽ tính phí từng lần.",
-    addonUnit: "mỗi lần",
-    payWithPi: "Trả bằng Pi",
+    "durations": [
+      "Trong ngày – 1 ngày",
+      "2–4 ngày",
+      "3–5 ngày (không gồm duyệt)"
+    ],
+    "cta": "Hỏi về gói này",
+    "addonTitle": "Thêm 1 lần sửa",
+    "addonDesc": "Sau 2 lần sửa cơ bản, việc thêm tính năng hoặc đổi màn hình sẽ tính phí từng lần.",
+    "addonUnit": "mỗi lần"
   },
-  policy: {
-    title: "Sửa và thanh toán",
-    items: [
+  "policy": {
+    "title": "Sửa và thanh toán",
+    "items": [
       "Mọi gói đều gồm 2 lần sửa cơ bản",
-      "Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần bằng Pi",
+      "Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần",
       "Nhận yêu cầu 24/7 và làm theo thứ tự nhận",
-      "Thanh toán Pi trong ứng dụng Pi · won hoặc đô la trên web thường",
+      "Trang web thường trả bằng won hoặc đô la"
+    ]
+  },
+  "process": {
+    "eyebrow": "PROCESS",
+    "title": "Cách làm — 4 bước",
+    "steps": [
+      {
+        "t": "Nhận yêu cầu 24/7",
+        "d": "Gửi bất cứ lúc nào, kể cả ban đêm."
+      },
+      {
+        "t": "Báo giá và thiết kế",
+        "d": "Bạn xem thiết kế màn hình trước khi trả tiền."
+      },
+      {
+        "t": "Làm và gắn tính năng",
+        "d": "Kiểm tra từng bước: đặt lịch, thanh toán, ngôn ngữ."
+      },
+      {
+        "t": "Hoàn thiện và phát hành",
+        "d": "Chúng tôi đăng bằng chính tài khoản của bạn."
+      }
+    ]
+  },
+  "form": {
+    "eyebrow": "INQUIRY · 24H",
+    "title": "Nhận tư vấn trực tuyến 24 giờ",
+    "intro": "Nhắn lúc đêm khuya cũng không sao. Chúng tôi trả lời trong 24 giờ theo thứ tự nhận.",
+    "tip": "Bạn càng ghi chi tiết — chức năng mong muốn, ứng dụng hay trang web để tham khảo, phong cách thiết kế — thì ứng dụng càng hoàn thiện.",
+    "name": "Tên / tên cửa hàng",
+    "namePh": "Nguyễn An · Cửa hàng của tôi",
+    "contact": "Email hoặc số điện thoại",
+    "contactPh": "hello@example.com · 090 000 0000",
+    "call": "Muốn được gọi điện — để lại số, chúng tôi sẽ gọi trước",
+    "callTime": "Giờ muốn nhận cuộc gọi",
+    "callTimes": [
+      "Ngay bây giờ",
+      "10–12 giờ",
+      "13–17 giờ",
+      "18–20 giờ",
+      "Tự nhập"
     ],
-  },
-  process: {
-    eyebrow: "PROCESS",
-    title: "Cách làm — 4 bước",
-    steps: [
-      { t: "Nhận yêu cầu 24/7", d: "Gửi bất cứ lúc nào, kể cả ban đêm." },
-      { t: "Báo giá và thiết kế", d: "Bạn xem thiết kế màn hình trước khi trả tiền." },
-      { t: "Làm và gắn thanh toán Pi", d: "Kiểm tra từng bước, đến cả giao dịch thật." },
-      { t: "Hoàn thiện và phát hành", d: "Chúng tôi đăng bằng chính tài khoản của bạn." },
+    "callTimePh": "vd. 9 giờ sáng mai",
+    "pkgLabel": "Gói mong muốn",
+    "pkgOptions": [
+      "Khởi đầu",
+      "Sáng tạo",
+      "Gói trọn bộ",
+      "Sửa thêm"
     ],
+    "message": "Ứng dụng bạn muốn làm",
+    "messagePh": "Cho chúng tôi biết ứng dụng làm gì và tính năng nào quan trọng nhất. (Ví dụ: ứng dụng gợi ý quán ăn gần đây, ứng dụng đặt chỗ cho cửa hàng)",
+    "submit": "Gửi yêu cầu báo giá miễn phí",
+    "note": "Tư vấn và báo giá miễn phí · phản hồi trong 24 giờ làm việc",
+    "sending": "Đang gửi…",
+    "successTitle": "Đã nhận được!",
+    "successBody": "Chúng tôi sẽ phản hồi qua thông tin liên hệ trong 24 giờ.",
+    "ticket": "Mã tiếp nhận",
+    "queue": "Số thứ tự",
+    "callNote": "Bạn muốn được gọi điện — chúng tôi sẽ gọi số bạn để lại trước.",
+    "again": "Gửi thêm",
+    "errRequired": "Vui lòng nhập tên, liên hệ và ứng dụng bạn muốn.",
+    "errContact": "Vui lòng nhập email hoặc số điện thoại hợp lệ.",
+    "errShort": "Vui lòng mô tả ứng dụng rõ hơn một chút.",
+    "errSend": "Chưa gửi được. Vui lòng thử lại sau ít phút.",
+    "errName": "Vui lòng nhập tên.",
+    "errContactEmpty": "Vui lòng nhập liên hệ.",
+    "errMessage": "Mô tả ứng dụng bạn muốn (ít nhất 5 ký tự)."
   },
-  form: {
-    eyebrow: "INQUIRY · 24H",
-    title: "Nhận tư vấn trực tuyến 24 giờ",
-    intro: "Nhắn lúc đêm khuya cũng không sao. Chúng tôi trả lời trong 24 giờ theo thứ tự nhận.",
-    tip: "Bạn càng ghi chi tiết — chức năng mong muốn, ứng dụng hay trang web để tham khảo, phong cách thiết kế — thì ứng dụng càng hoàn thiện.",
-    name: "Tên / tên cửa hàng",
-    namePh: "Nguyễn An · Cửa hàng của tôi",
-    contact: "Email hoặc số điện thoại",
-    contactPh: "hello@example.com · 090 000 0000",
-    call: "Muốn được gọi điện — để lại số, chúng tôi sẽ gọi trước",
-    callTime: "Giờ muốn nhận cuộc gọi",
-    callTimes: ["Ngay bây giờ", "10–12 giờ", "13–17 giờ", "18–20 giờ", "Tự nhập"],
-    callTimePh: "vd. 9 giờ sáng mai",
-    pkgLabel: "Gói mong muốn",
-    pkgOptions: ["Khởi đầu", "Sáng tạo", "Gói trọn bộ", "Sửa thêm"],
-    message: "Ứng dụng bạn muốn làm",
-    messagePh: "Cho chúng tôi biết ứng dụng làm gì và tính năng nào quan trọng nhất. (Ví dụ: ứng dụng gợi ý quán ăn gần đây, ứng dụng đặt chỗ cho cửa hàng)",
-    submit: "Gửi yêu cầu báo giá miễn phí",
-    note: "Tư vấn và báo giá miễn phí · phản hồi trong 24 giờ làm việc",
-    sending: "Đang gửi…",
-    successTitle: "Đã nhận được!",
-    successBody: "Chúng tôi sẽ phản hồi qua thông tin liên hệ trong 24 giờ.",
-    ticket: "Mã tiếp nhận",
-    queue: "Số thứ tự",
-    callNote: "Bạn muốn được gọi điện — chúng tôi sẽ gọi số bạn để lại trước.",
-    again: "Gửi thêm",
-    errRequired: "Vui lòng nhập tên, liên hệ và ứng dụng bạn muốn.",
-    errContact: "Vui lòng nhập email hoặc số điện thoại hợp lệ.",
-    errShort: "Vui lòng mô tả ứng dụng rõ hơn một chút.",
-    errSend: "Chưa gửi được. Vui lòng thử lại sau ít phút.",
-    errName: "Vui lòng nhập tên.",
-    errContactEmpty: "Vui lòng nhập liên hệ.",
-    errMessage: "Mô tả ứng dụng bạn muốn (ít nhất 5 ký tự).",
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Câu hỏi thường gặp",
+    "items": [
+      {
+        "q": "Làm một ứng dụng mất bao lâu?",
+        "a": "Khởi đầu trong ngày – 1 ngày, Sáng tạo 2–4 ngày, Gói trọn bộ 3–5 ngày. Không gồm thời gian duyệt cửa hàng; việc phức tạp có thể lâu hơn và chúng tôi xác nhận lịch trước khi bắt đầu."
+      },
+      {
+        "q": "Được sửa mấy lần?",
+        "a": "Hai lần sửa cơ bản trong mọi gói. Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần."
+      },
+      {
+        "q": "Thanh toán thế nào?",
+        "a": "Trang web thường trả bằng won hoặc đô la, qua chuyển khoản hoặc thẻ. Số tiền và lịch chính xác được xác nhận khi tư vấn."
+      },
+      {
+        "q": "Ai là chủ ứng dụng?",
+        "a": "Là bạn. Ứng dụng và tài khoản đăng ký bằng tài khoản của bạn, quyền quản lý cũng thuộc về bạn."
+      }
+    ]
   },
-  faq: {
-    eyebrow: "FAQ",
-    title: "Câu hỏi thường gặp",
-    items: [
+  "trust": [
+    "Đang chạy thanh toán thật",
+    "Hỗ trợ 17 ngôn ngữ",
+    "Xem thiết kế trước khi trả tiền"
+  ],
+  "footer": {
+    "tagline": "Website, web app và ứng dụng Play Store",
+    "company": "The More Co., Ltd. (주식회사 더모아)",
+    "disclaimer": "Studio độc lập. Google Play là thương hiệu của Google LLC.",
+    "copy": "© 2026 The More Co., Ltd.",
+    "terms": "Điều khoản dịch vụ",
+    "privacy": "Chính sách quyền riêng tư"
+  },
+  "market": {
+    "eyebrow": "Cũng có trên Kmong",
+    "title": "Bạn cũng có thể đặt cùng công việc đó trên Kmong",
+    "sub": "Các dịch vụ này cũng được đăng trên Kmong, sàn dịch vụ của Hàn Quốc. Đặt hàng và thanh toán bằng tài khoản Kmong, theo dõi tiến độ ngay tại đó.",
+    "items": [
       {
-        q: "Làm một ứng dụng mất bao lâu?",
-        a: "Khởi đầu trong ngày đến 1 ngày, Sáng tạo 2–4 ngày, Gói trọn bộ 3–5 ngày. Không gồm thời gian duyệt; việc phức tạp có thể lâu hơn một chút và chúng tôi xác nhận lịch trước khi bắt đầu.",
+        "name": "Website và landing page responsive"
       },
       {
-        q: "Được sửa mấy lần?",
-        a: "Hai lần sửa cơ bản trong mọi gói. Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần bằng Pi.",
+        "name": "Công cụ tính toán riêng và web tự động hóa"
       },
       {
-        q: "Không dùng thanh toán Pi có được không?",
-        a: "Được. Trang web thường có thể trả bằng won hoặc đô la. Thanh toán Pi chỉ gắn khi làm ứng dụng Pi.",
-      },
-      {
-        q: "Ai là chủ ứng dụng?",
-        a: "Là bạn. Ứng dụng và tài khoản đăng ký bằng tài khoản của bạn, quyền quản lý cũng thuộc về bạn.",
-      },
+        "name": "Chatbot AI và bot thông báo"
+      }
     ],
-  },
-  trust: ["Đang chạy thanh toán thật", "Hỗ trợ 17 ngôn ngữ", "Xem thiết kế trước khi trả tiền"],
-  footer: {
-    tagline: "Hỗ trợ làm ứng dụng Pi và web",
-    company: "The More Co., Ltd. (주식회사 더모아)",
-    disclaimer: "Studio độc lập, không phải đối tác chính thức của Pi Network.",
-    copy: "© 2026 The More Co., Ltd.",
-    terms: "Điều khoản dịch vụ",
-    privacy: "Chính sách quyền riêng tư",
-  },
-  pi: {
-    modeBadge: "Chế độ Pi",
-    onlyNote: "Trong Pi Browser chỉ hiện giá bằng π",
-    rateLive: "Giá π trực tiếp",
-    rateFallback: "Đang tải giá π",
-    fixedPrice: "Giá cố định cho cộng đồng Pi",
-    payNote: "Thanh toán Pi đang được chuẩn bị. Yêu cầu tư vấn vẫn nhận bình thường.",
-    needLogin: "Hãy đăng nhập bằng Pi trước.",
-    loginNote: "Đăng nhập Pi chỉ dùng được trong Pi Browser.",
-    sdkError: "Lỗi kết nối Pi",
-    sdkTimeout: "Không có phản hồi từ Pi. Hãy mở lại ứng dụng trong Pi Browser.",
-    payTitle: "Thêm 1 lần sửa · trả bằng Pi",
-    payCancel: "Đã hủy thanh toán.",
-    paySuccess: "Thanh toán xong. Chúng tôi sẽ liên hệ theo thứ tự.",
-    payFail: "Thanh toán chưa xong. Vui lòng thử lại sau ít phút.",
-    addonHint: "Việc phát sinh xin gửi tại đây; chúng tôi xác nhận phạm vi rồi báo giá và thu tiền.",
-  },
-  pts: {
-    login: "Đăng nhập",
-    balance: "Số dư",
-    welcome: "Đã cộng thưởng chào mừng +30P!",
-    checkin: "Điểm danh mỗi ngày",
-    streak: "Thưởng 7 ngày +30P",
-    checked: "Hôm nay đã điểm danh",
-    trial: "Bản mẫu riêng 1 π",
-    bannerTitle: "Tạo ứng dụng bằng điểm",
-    bannerSub: "(Điểm danh mỗi ngày +10P · giảm tối đa 30% · thanh toán tối thiểu 1 π)",
-    gotCheckin: "Đã cộng +10P!",
-    gotWeek: "7 ngày liên tiếp! Đã cộng thưởng +30P",
-    already: "Bạn đã điểm danh hôm nay rồi.",
-    needLogin: "Vui lòng đăng nhập π trước.",
-    loadFail: "Không tải được điểm. Vui lòng thử lại.",
-    saveFail: "Không lưu được điểm danh. Vui lòng thử lại.",
-    form: {
-      title: "Yêu cầu bản mẫu 1 π",
-      intro: "Hãy ghi ý tưởng của bạn, trong 24 giờ chúng tôi gửi bản mẫu và kế hoạch riêng.",
-      appName: "Tên ứng dụng / ý tưởng",
-      appNamePh: "vd. Ứng dụng gợi ý quán ăn quanh đây",
-      features: "Tính năng cần có",
-      featuresPh: "vd. đăng nhập, bản đồ, yêu thích, 17 ngôn ngữ",
-      contact: "Liên hệ (email · Telegram · @tên)",
-      contactPh: "hello@example.com hoặc @telegram",
-      receiver: "Nơi tiếp nhận",
-      receiverValue: "Kênh tiếp nhận chính thức của PIWORKS STUDIO · phản hồi trong 24 giờ",
-      pay: "Thanh toán 1 π và gửi",
-      paying: "Đang kiểm tra thanh toán…",
-      close: "Đóng",
-      priceNote: "Tối thiểu 1 π — điểm không thay thế được phần này",
-      errAppName: "Vui lòng nhập tên ứng dụng hoặc ý tưởng.",
-      errFeatures: "Vui lòng nhập tính năng cần có.",
-      errContact: "Vui lòng nhập liên hệ (email hoặc Telegram).",
-      loginFirst: "Đăng nhập π để gửi yêu cầu 1 π.",
-      piOnly: "Thanh toán Pi chỉ dùng được trong Pi Browser.",
-      sendFail: "Không lưu được yêu cầu. Vui lòng thử lại sau.",
-      successTitle: "Đã nhận yêu cầu và thanh toán 1 π!",
-      successBody: "Chúng tôi sẽ gửi bản mẫu riêng trong 24 giờ.",
-      successNo: "Mã yêu cầu",
-      fail: "Thanh toán chưa hoàn tất. Vui lòng thử lại sau.",
-      cancelMsg: "Đã huỷ thanh toán.",
-      pointsNote: "Điểm giúp giảm tối đa 30% cho gói tiếp theo.",
-      again: "OK",
-    },
-  },
-  web: {
-    meta: {
-      title: "{brand} — Website, web app và ứng dụng Play Store",
-      desc: "Từ website một trang hoặc landing page đến web app làm riêng và phát hành trên Google Play. Bạn đưa ý tưởng, chúng tôi cùng bạn làm ra. 17 ngôn ngữ · Nhận yêu cầu 24/7.",
-    },
-    nav: { sub: "Website, web app và ứng dụng Play Store" },
-    hero: {
-      eyebrow: "Tự vận hành 4 ứng dụng · Không cần biết lập trình",
-      l2: "chúng ta đưa đến website hoặc ứng dụng hoàn chỉnh",
-      sub: "Từ website một trang đến web app có đặt lịch và liên hệ, rồi phát hành trên Google Play — kế hoạch, thiết kế, ngôn ngữ và thanh toán ở cùng một nơi.",
-      helper: "Chỉ cần kể bằng lời — từ thiết kế đến phát hành, một lần là xong!",
-      note: "Tư vấn·báo giá miễn phí · nhận 24/7",
-    },
-    quote: {
-      platforms: ["Website · landing", "Ứng dụng Play Store", "Website + ứng dụng"],
-      features: ["Đặt lịch & liên hệ", "17 ngôn ngữ", "Vị trí quảng cáo", "Trang quản trị"],
-      note: "Chạm là tính ngay",
-    },
-    pf: {
-      badge: "App Studio · Đang vận hành",
-      items: [
-        { name: "Vận mệnh & Tarot", desc: "Tử vi, tarot và giải mộng bằng 17 ngôn ngữ" },
-        { name: "Hamjjippang!", desc: "Sân chơi game trí tuệ 1 phút và game nhỏ" },
-        { name: "Global Robot Hub", desc: "Chọn robot và so sánh báo giá" },
-        { name: "World Travel", desc: "Tìm điểm đến và vé máy bay ở một nơi" },
-      ],
-    },
-    pkg: {
-      descs: [
-        [
-          "Làm website một trang hoặc landing page cho bạn",
-          "Chuyển trang web hiện có thành ứng dụng điện thoại",
-        ],
-        [
-          "Website hoặc web app làm riêng với đặt lịch, liên hệ và 17 ngôn ngữ",
-          "Không cần thuật ngữ lập trình: bạn xem bản thiết kế màn hình trước khi bắt đầu",
-        ],
-        ["Website hoặc web app và ứng dụng Play Store phát hành cùng lúc", "Cài sẵn vị trí quảng cáo và trang quản trị"],
-      ],
-    },
-    policy: {
-      items: [
-        "Mọi gói đều gồm 2 lần sửa cơ bản",
-        "Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần",
-        "Nhận yêu cầu 24/7 và làm theo thứ tự nhận",
-        "Trang web thường trả bằng won hoặc đô la",
-      ],
-    },
-    process: {
-      steps: [
-        { t: "Nhận yêu cầu 24/7", d: "Gửi bất cứ lúc nào, kể cả ban đêm." },
-        { t: "Báo giá và thiết kế", d: "Bạn xem thiết kế màn hình trước khi trả tiền." },
-        { t: "Làm và gắn tính năng", d: "Kiểm tra từng bước: đặt lịch, thanh toán, ngôn ngữ." },
-        { t: "Hoàn thiện và phát hành", d: "Chúng tôi đăng bằng chính tài khoản của bạn." },
-      ],
-    },
-    faq: {
-      items: [
-        {
-          q: "Làm một ứng dụng mất bao lâu?",
-          a: "Khởi đầu trong ngày – 1 ngày, Sáng tạo 2–4 ngày, Gói trọn bộ 3–5 ngày. Không gồm thời gian duyệt cửa hàng; việc phức tạp có thể lâu hơn và chúng tôi xác nhận lịch trước khi bắt đầu.",
-        },
-        {
-          q: "Được sửa mấy lần?",
-          a: "Hai lần sửa cơ bản trong mọi gói. Sau đó, thêm tính năng hoặc thay đổi sẽ trả từng lần.",
-        },
-        {
-          q: "Thanh toán thế nào?",
-          a: "Trang web thường trả bằng won hoặc đô la, qua chuyển khoản hoặc thẻ. Số tiền và lịch chính xác được xác nhận khi tư vấn.",
-        },
-        {
-          q: "Ai là chủ ứng dụng?",
-          a: "Là bạn. Ứng dụng và tài khoản đăng ký bằng tài khoản của bạn, quyền quản lý cũng thuộc về bạn.",
-        },
-      ],
-    },
-    market: {
-      eyebrow: "Cũng có trên Kmong",
-      title: "Bạn cũng có thể đặt cùng công việc đó trên Kmong",
-      sub: "Các dịch vụ này cũng được đăng trên Kmong, sàn dịch vụ của Hàn Quốc. Đặt hàng và thanh toán bằng tài khoản Kmong, theo dõi tiến độ ngay tại đó.",
-      items: [
-        { name: "Website và landing page responsive" },
-        { name: "Công cụ tính toán riêng và web tự động hóa" },
-        { name: "Chatbot AI và bot thông báo" },
-      ],
-      cta: "Xem trang Kmong",
-      note: "3 dịch vụ trên Kmong · giá khởi điểm",
-    },
-    footer: {
-      tagline: "Website, web app và ứng dụng Play Store",
-      disclaimer: "Studio độc lập. Google Play là thương hiệu của Google LLC.",
-    },
-  },
+    "cta": "Xem trang Kmong",
+    "note": "3 dịch vụ trên Kmong · giá khởi điểm"
+  }
 };
 
 export default vi;
