@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.appworksstudio.appworksstudio",
+      "sha256_cert_fingerprints": [
+        "77:FC:49:83:9A:01:D5:F8:9C:E4:E1:73:D8:B7:28:25:DB:0F:6B:28:A7:29:24:26:C5:42:09:FB:2D:C6:81:A2"
+      ]
+    }
+  }
+]
