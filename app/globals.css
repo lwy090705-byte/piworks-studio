@@ -274,36 +274,6 @@ img {
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 34%, transparent 74%);
 }
 
-.ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(238, 199, 132, 0.2);
-  pointer-events: none;
-}
-
-.r1 {
-  width: 330px;
-  height: 330px;
-  right: -118px;
-  top: -96px;
-}
-
-.r2 {
-  width: 238px;
-  height: 238px;
-  right: -72px;
-  top: -50px;
-  border-color: rgba(238, 199, 132, 0.11);
-}
-
-.r3 {
-  width: 150px;
-  height: 150px;
-  right: -28px;
-  top: -6px;
-  border-color: rgba(238, 199, 132, 0.08);
-}
-
 .legal-mark {
   position: absolute;
   right: -24px;

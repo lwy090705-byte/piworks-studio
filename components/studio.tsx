@@ -372,9 +372,6 @@ export default function Studio({ initialLang }: { initialLang: string }) {
         <section className="hero">
           <div className="hero-bg" aria-hidden="true" />
           <div className="hero-grid-bg" aria-hidden="true" />
-          <div className="ring r1" aria-hidden="true" />
-          <div className="ring r2" aria-hidden="true" />
-          <div className="ring r3" aria-hidden="true" />
 
           <div className="wrap hero-in">
             <span className="eyebrow">
